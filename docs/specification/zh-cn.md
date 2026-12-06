@@ -22,24 +22,23 @@ NovaSharp 是一门混合范式的编程语言，以强大的多场景适配能�
     - [2.2 空白与行终止](#22-空白与行终止)
     - [2.3 注释](#23-注释)
     - [2.4 标识符](#24-标识符)
-    - [2.5 标识符定义简写](#25-标识符定义简写)
-    - [2.6 关键字](#26-关键字)
-    - [2.7 字面量](#27-字面量)
-        - [2.7.1 整数](#271-整数)
-        - [2.7.2 数值字面量推断](#272-数值字面量推断)
-        - [2.7.3 字面量推断失败](#273-字面量推断失败)
-        - [2.7.4 浮点数](#274-浮点数)
-        - [2.7.5 布尔值](#275-布尔值)
-        - [2.7.6 字符](#276-字符)
-        - [2.7.7 字符与字符串](#277-字符与字符串)
-        - [2.7.8 字符串](#278-字符串)
-        - [2.7.9 编码与编码标注](#279-编码与编码标注)
-        - [2.7.10 转义序列](#2710-转义序列)
-        - [2.7.11 数组](#2711-数组)
-        - [2.7.12 函数](#2712-函数)
-        - [2.7.13 未初始化](#2713-未初始化)
-    - [2.8 语句终止](#28-语句终止)
-    - [2.9 语义映射表](#29-语义映射表)
+    - [2.5 关键字](#25-关键字)
+    - [2.6 字面量](#26-字面量)
+        - [2.6.1 整数](#261-整数)
+        - [2.6.2 数值字面量推断](#262-数值字面量推断)
+        - [2.6.3 字面量推断失败](#263-字面量推断失败)
+        - [2.6.4 浮点数](#264-浮点数)
+        - [2.6.5 布尔值](#265-布尔值)
+        - [2.6.6 字符](#266-字符)
+        - [2.6.7 字符与字符串](#267-字符与字符串)
+        - [2.6.8 字符串](#268-字符串)
+        - [2.6.9 编码与编码标注](#269-编码与编码标注)
+        - [2.6.10 转义序列](#2610-转义序列)
+        - [2.6.11 数组](#2611-数组)
+        - [2.6.12 函数](#2612-函数)
+        - [2.6.13 未初始化](#2613-未初始化)
+    - [2.7 语句终止](#27-语句终止)
+    - [2.8 语义映射表](#28-语义映射表)
 - [3. 类型](#3-类型)
     - [3.1 类型构造语法](#31-类型构造语法)
     - [3.2 基本类型](#32-基本类型)
@@ -104,33 +103,36 @@ NovaSharp 是一门混合范式的编程语言，以强大的多场景适配能�
         - [4.9.25 按位或表达式](#4925-按位或表达式)
         - [4.9.26 逻辑和表达式](#4926-逻辑和表达式)
         - [4.9.27 逻辑或表达式](#4927-逻辑或表达式)
-        - [4.9.28 空值合并表达式](#4928-空值合并表达式)
+        - [4.9.28 决策表达式](#4928-决策表达式)
         - [4.9.29 条件表达式](#4929-条件表达式)
+    - [4.10 操作](#410-操作)
+        - [4.10.1 操作定义](#4101-操作定义)
 - [5. 语句](#5-语句)
     - [5.1 代码块](#51-代码块)
-    - [5.2 内联汇编](#52-内联汇编)
-    - [5.3 local](#53-local)
-    - [5.4 fixed](#54-fixed)
-    - [5.5 heap](#55-heap)
-    - [5.6 linkable](#56-linkable)
-    - [5.7 use 语句](#57-use-语句)
-    - [5.8 赋值语句](#58-赋值语句)
-    - [5.9 dispose 语句](#59-dispose-语句)
-    - [5.10 逻辑控制流](#510-逻辑控制流)
-        - [5.10.1 逻辑控制流名称](#5101-逻辑控制流名称)
-        - [5.10.2 逻辑控制流规则](#5102-逻辑控制流规则)
-        - [5.10.3 if 语句](#5103-if-语句)
-        - [5.10.4 while 语句](#5104-while-语句)
-        - [5.10.5 do while 语句](#5105-do-while-语句)
-        - [5.10.6 for 语句](#5106-for-语句)
-        - [5.10.7 match 语句](#5107-match-语句)
-        - [5.10.8 break 语句](#5108-break-语句)
-        - [5.10.9 continue 语句](#5109-continue-语句)
-    - [5.11 控制流](#511-控制流)
-        - [5.11.1 异常处理](#5111-异常处理)
-        - [5.11.2 return 语句](#5112-return-语句)
-        - [5.11.3 throw 语句](#5113-throw-语句)
-        - [5.11.4 trap 语句](#5114-trap-语句)
+    - [5.2 Attribute](#52-attribute)
+    - [5.3 内联汇编](#53-内联汇编)
+    - [5.4 local](#54-local)
+    - [5.5 fixed](#55-fixed)
+    - [5.6 heap](#56-heap)
+    - [5.7 dispose 语句](#57-dispose-语句)
+    - [5.8 linkable](#58-linkable)
+    - [5.9 use 语句](#59-use-语句)
+    - [5.10 赋值语句](#510-赋值语句)
+    - [5.11 逻辑控制流](#511-逻辑控制流)
+        - [5.11.1 逻辑控制流名称](#5111-逻辑控制流名称)
+        - [5.11.2 逻辑控制流规则](#5112-逻辑控制流规则)
+        - [5.11.3 if 语句](#5113-if-语句)
+        - [5.11.4 while 语句](#5114-while-语句)
+        - [5.11.5 do while 语句](#5115-do-while-语句)
+        - [5.11.6 for 语句](#5116-for-语句)
+        - [5.11.7 match 语句](#5117-match-语句)
+        - [5.11.8 break 语句](#5118-break-语句)
+        - [5.11.9 continue 语句](#5119-continue-语句)
+    - [5.12 控制流](#512-控制流)
+        - [5.12.1 抛出值处理](#5121-抛出值处理)
+        - [5.12.2 return 语句](#5122-return-语句)
+        - [5.12.3 throw 语句](#5123-throw-语句)
+        - [5.12.4 trap 语句](#5124-trap-语句)
 - [6. 名称](#6-名称)
     - [6.1 作用域](#61-作用域)
     - [6.2 可访问性](#62-可访问性)
@@ -138,26 +140,25 @@ NovaSharp 是一门混合范式的编程语言，以强大的多场景适配能�
     - [6.4 遮蔽](#64-遮蔽)
 - [7. 模块](#7-模块)
 - [8. 函数](#8-函数)
-    - [8.1 函数定义语法糖](#81-函数定义语法糖)
+    - [8.1 函数定义](#81-函数定义)
     - [8.2 参数](#82-参数)
     - [8.3 实参](#83-实参)
     - [8.4 方法](#84-方法)
     - [8.5 重载决议](#85-重载决议)
 - [9. 修饰符](#9-修饰符)
-    - [9.1 可访问性修饰符](#91-可访问性修饰符)
-    - [9.2 public 修饰符](#92-public-修饰符)
-    - [9.3 private 修饰符](#93-private-修饰符)
-    - [9.4 protected 修饰符](#94-protected-修饰符)
-    - [9.5 scoped 修饰符](#95-scoped-修饰符)
-    - [9.6 readonly 修饰符](#96-readonly-修饰符)
+    - [9.1 manual 修饰符](#91-manual-修饰符)
+    - [9.2 可访问性修饰符](#92-可访问性修饰符)
+    - [9.3 public 修饰符](#93-public-修饰符)
+    - [9.4 private 修饰符](#94-private-修饰符)
+    - [9.5 protected 修饰符](#95-protected-修饰符)
+    - [9.6 scoped 修饰符](#96-scoped-修饰符)
     - [9.7 implicitable 修饰符](#97-implicitable-修饰符)
-    - [9.8 manual 修饰符](#98-manual-修饰符)
-    - [9.9 abstract 修饰符](#99-abstract-修饰符)
-    - [9.10 sealed 修饰符](#910-sealed-修饰符)
-    - [9.11 virtual 修饰符](#911-virtual-修饰符)
-    - [9.12 override 修饰符](#912-override-修饰符)
-    - [9.13 aligned(N) 修饰符](#913-alignedn-修饰符)
-    - [9.14 static 修饰符](#914-static-修饰符)
+    - [9.8 abstract 修饰符](#98-abstract-修饰符)
+    - [9.9 sealed 修饰符](#99-sealed-修饰符)
+    - [9.10 virtual 修饰符](#910-virtual-修饰符)
+    - [9.11 override 修饰符](#911-override-修饰符)
+    - [9.12 aligned(N) 修饰符](#912-alignedn-修饰符)
+    - [9.13 static 修饰符](#913-static-修饰符)
 - [10. 泛型](#10-泛型)
     - [10.1 泛型参数](#101-泛型参数)
     - [10.2 单态化表达式](#102-单态化表达式)
@@ -172,12 +173,12 @@ NovaSharp 是一门混合范式的编程语言，以强大的多场景适配能�
     - [11.8 编译期边界](#118-编译期边界)
     - [11.9 编译器 API](#119-编译器-api)
         - [11.9.1 类型查询](#1191-类型查询)
-        - [11.9.2 编译器诊断](#1192-编译器诊断)
-        - [11.9.3 环境查询](#1193-环境查询)
-        - [11.9.4 NOLAA API](#1194-nolaa-api)
+        - [11.9.2 Collect](#1192-collect)
+        - [11.9.3 编译器诊断](#1193-编译器诊断)
+        - [11.9.4 环境查询](#1194-环境查询)
 - [12. 内存模型](#12-内存模型)
-    - [12.1 内存分配](#121-内存分配)
-    - [12.2 NOLAA](#122-nolaa)
+    - [12.1 NOLAA](#121-nolaa)
+    - [12.2 内存管理](#122-内存管理)
 - [13. ABI](#13-abi)
     - [13.1 NovaSharp ABI](#131-novasharp-abi)
     - [13.2 名称修饰](#132-名称修饰)
@@ -202,7 +203,7 @@ NovaSharp 是一门混合范式的编程语言，以强大的多场景适配能�
 NovaSharp 遵循以下核心哲学：
 
 - **不依赖特定操作系统**：
-    - 在调用 `ExitBootService` 后的裸机环境中，全语法功能可用
+    - 在裸机环境中，全语法功能可用
 - **将控制权还给开发者**：
     - 编译器默认仅对语法错误与静态语义错误报错
 - **基本安全零认知代价**：
@@ -256,14 +257,14 @@ NovaSharp 遵循以下**设计原则**：
 
 有关抽象与成本：
 
-- **尽可能零成本抽象**：
+- **零成本抽象**：
     - 语法糖在编译期完全擦除
-    - 未使用的抽象尽可能不产生运行时开销
+    - 未使用的抽象必须不产生运行时开销
 
 有关函数与调用：
 
 - **函数是一等公民**：
-    - 将函数视作引用类型，由 Lambda 全权创建
+    - 将函数视作引用类型，由函数字面量全权创建
 - **函数调用方约定和被调用方约定分离**：
     - 函数类型负责描述调用行为
     - 函数字面量负责响应调用
@@ -271,15 +272,15 @@ NovaSharp 遵循以下**设计原则**：
 
 有关内存与安全：
 
-- **无默认内存分配方式**：
-    - 内存分配方式与类型无关
+- **无默认内存管理方式**：
+    - 内存管理方式与类型无关
 - **语法限制维护安全性**：
     - **若**运行时无此限制，**则**NovaSharp 依然**必须**在语法层面要求它
 
 有关标准库边界：
 
 - **剥离标准库**：
-    - NovaSharp 语法**不得**提供标准库
+    - 标准库由 Built-In Library 提供，语法经引用使用标准库
     - 语法**仅**提供 Built-In Library
     - 更多，见 [1.3](#13-built-in-library-设计原则)
 
@@ -366,29 +367,21 @@ Name             = ( "a" .. "z" | "A" .. "Z" | "_" ) { "a" .. "z" | "A" .. "Z" |
     - 名称中**不得**出现 `.`、`->`、`<`、`>`、`[`、`]`
 - 有关 `MemberAccessExpression`，见 [4.4.1](#441-成员访问表达式)
 
-有关特殊名称：
-
-- `Construct` 和 `Destruct` **仅允许**作为 `class`、`structure` **或** `interface` 的构造函数/析构函数名称，**或**抽象类的普通方法名称
-- 字段、访问器、`local`、`fixed`、`heap` 和其它成员**不得**采用 `Construct` **或** `Destruct` 作为名称
-- 自定义类型外**不得**采用 `Construct` **或** `Destruct` 作为名称
-- `enumeration`、`variant` 和 `union` **不得**定义**或**实现 `Construct` **或** `Destruct`
-
 有关语法：
 
-- 有关标识符定义简写，见 [2.5](#25-标识符定义简写)
 - 访问运算符**不得**与两侧的标识符**或**名称之间存在空白（见 [4.4](#44-访问表达式)）
 
 有关解析：
 
 - 有关 `@` 的不优化角色，见 [14.3.1](#1431-不优化标记)
 
-- 在关键字位置，**允许**使用 `@keyword` 强制关键字解析（见 [2.6](#26-关键字)）
+- 在关键字位置，**允许**使用 `@keyword` 强制关键字解析（见 [2.5](#25-关键字)）
     - `@` 与关键字拼写之间**不得**存在空白
     - `@` **不得**作为名称的一部分
-- **当** `@` 后为 `"` **时**，属于逐字字符串字面量，不适用本规则（见 [2.7.8](#278-字符串)）
+- **当** `@` 后为 `"` **时**，属于逐字字符串字面量，不适用本规则（见 [2.6.8](#268-字符串)）
 - 在声明名、代码块**或**表达式位置，`@` 的不优化角色见 [14.3.1](#1431-不优化标记)
-- 有关关键字解析，见 [2.6](#26-关键字)
-- 关键字拼写在关键字位置**必须**按关键字解析，**但**被同拼写名称遮蔽**时**除外
+- 有关关键字解析，见 [2.5](#25-关键字)
+- **当**关键字拼写在关键字位置**必须**按关键字解析，**但**被同拼写名称遮蔽**时**除外
 - **当**关键字拼写被同拼写名称遮蔽**时**，裸写**必须**按名称解析；在不能接受名称的位置**必须**报错
 - 关键字遮蔽规则见 [6.4](#64-遮蔽)
 
@@ -437,151 +430,37 @@ local x: @integer(4);
 // 错误：字符 @ 与关键字拼写之间不得存在空白
 ```
 
-### 2.5 标识符定义简写
-
-**标识符定义简写**是在标识符定义中以参数列表**或**维度列表替代 `Name ":" Type` 的语法形式，其格式如下：
-
-```ebnf
-IdentifierDefinitionShorthand = FunctionShorthand | ArrayShorthand .
-
-FunctionShorthand = Name [ GenericParameters ] "(" [ Parameters | "wildcard" ] [ ";" CallingConventionExpression ] ")" [ ":" Type ] .
-
-ArrayShorthand    = Name "[" ArrayDimension { "," ArrayDimension } "]" [ ":" Type ] .
-
-ArrayDimension    = Expression | Name ":" Type .
-```
-
-其中：
-
-- **定义** `IdentifierDefinitionShorthand` 为标识符定义简写
-- **定义** `FunctionShorthand` 为函数简写
-- **定义** `ArrayShorthand` 为数组简写
-- **定义** `ArrayDimension` 为数组维度
-- **定义** `Name` 为被定义标识符的名称（见 [2.4](#24-标识符)）
-- 有关 `GenericParameters`，见 [10.1](#101-泛型参数)
-- 有关 `Parameters`，见 [8.2](#82-参数)
-- 有关 `wildcard`，见 [3.7.3](#373-函数类型构造器)
-- 有关 `CallingConventionExpression`，见 [3.7.3](#373-函数类型构造器)
-- **定义** `Expression` 为数组维度表达式（见 [4](#4-表达式)）
-- **定义** `Type` 为被定义标识符的类型（见 [3.1](#31-类型构造语法)）
-
-有关适用：
-
-- 简写**必须**在类型检查前展开
-- 简写**允许**出现在所有带 `Name ":" Type` 的标识符定义位置
-    - 变量定义（见 [5.3](#53-local)）
-    - 常量定义（见 [5.4](#54-fixed)）
-    - 字段定义（见 [3.9.1](#391-字段)）
-    - 共同体成员（见 [3.8.7](#387-共同体)）
-    - variant 状态（见 [3.8.6](#386-变体)）
-    - 访问器定义（见 [3.9.2](#392-访问器)）
-    - 堆分配定义（见 [5.5](#55-heap)）
-    - 链接定义（见 [5.6](#56-linkable)）
-    - 函数参数与函数字面量参数（见 [8.2](#82-参数)、[2.7.12](#2712-函数)）
-    - `for` 迭代变量（见 [5.10.6](#5106-for-语句)）
-    - `catch` 绑定（见 [5.11.4](#5114-trap-语句)）
-    - 其它带类型的模式绑定
-- 运算符使用 [4.9](#49-运算符) 的运算符简写；本简写不适用于 `operator`
-- 简写**不得**用于类型声明名**或**模块名
-
-有关函数简写：
-
-- `Name(Parameters): Type` **必须**展开为 `Name: function(Parameters) Type`
-- `Name(Parameters)` **必须**展开为 `Name: function(Parameters)`
-    - **当**省略 `: Type` **时**，返回值类型**必须**为空类型
-- 参数列表**允许**包含泛型参数、`#` 参数、`&` 参数、默认值和 `wildcard`
-- 调用约定**允许**以 `;` 与参数列表分隔
-- 函数简写**不得**与数组简写组合
-
-有关数组简写：
-
-- `Name[ArrayDimension { "," ArrayDimension }]: Type` **必须**展开为 `Name: array(Expression { "," Expression }) Type`
-- **当** `ArrayDimension` 为 `Name ":" Type` **时**，该简写**必须**仅出现在函数类型构造器**或**函数字面量的参数列表中（见 [3.7.1](#371-数组类型构造器)）
-- **当** `ArrayDimension` 为 `Name ":" Type` **时**，该简写**必须**展开为数组参数展开语法糖（见 [3.7.1](#371-数组类型构造器)）
--  `: Type` **不得**省略
-    - **当**省略 `: Type` **时**，元素类型**必须**为空类型，**且**该简写**必须**报错
-- 数组简写**仅**提供维度，**不得**推断元素类型
-
-有关省略类型：
-
-- 简写**不得**因省略 `: Type` 而进行自动类型推断
-- **当**需要类型推断**时**，**必须**使用不带简写的定义，例如 `x = Expression`
-
-例如：
-
-```novasharp
-// 合法：函数简写
-fixed Main(): integer(4)
-{
-    return 0;
-}
-
-// 合法：零参数、空返回类型
-fixed Foo()
-{
-}
-
-// 非法：返回类型为空，return 0 类型不匹配
-// fixed Bad()
-// {
-//     return 0;
-// }
-
-// 合法：数组简写
-local a[5]: integer(4);
-local b[5, 5]: integer(4);
-
-// 非法：数组元素类型为空
-// local c[5];
-
-// 合法：需要推断时使用非简写定义
-local d = 0;
-
-// 非法：函数简写与数组简写组合
-// local e[5](): integer(4);
-
-// 合法：显式形式与简写等价
-fixed Explicit: function() integer(4) { return 0; }
-fixed Shorthand(): integer(4) { return 0; }
-
-// 合法：循环参数简写
-fixed IterateMatrix()
-{
-    local matrix: array(5) array(5) integer(4);
-
-    for row[5]: integer(4) in matrix
-    {
-        // row: array(5) integer(4)
-    }
-}
-```
-
-### 2.6 关键字
+### 2.5 关键字
 
 **关键字**是 NovaSharp 中具有默认固定语义的上下文关键字。由以下关键字组成：
 
 | 类别            | 语义                 | 关键字                                                                                                                                     |
 | ------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **标识符种类**     | 定义标识符的种类           | `class`、`structure`、`interface`、`enumeration`、`variant`、`union`、`module`、`local`、`fixed`、`accessor`、`heap`、`operator`、`linkable` |
-| **类型构造器**     | 声明高级类型             | `array`、`function`、`pointer`                                                                                                 |
-| **基本类型**      | 内置基础类型             | `integer`、`cardinal`、`float`、`boolean`                                                                                                  |
+| **标识符种类**     | 定义标识符的种类           | `class`、`structure`、`interface`、`enumeration`、`variant`、`union`、`module`、`local`、`fixed`、`heap`、`accessor`、`operate`、`linkable` |
+| **基本类型**      | 内置基础类型             | `integer`、`cardinal`、`float`、`decimal`、`boolean`                                                                                                  |
 | **基础可访问性修饰符** | 给出可访问对象的基础集合       | `public`、`private`、`protected`                                                                                                          |
 | **可访问性裁剪修饰符** | 以具名目标收窄基础集合        | `scoped`                                                                                                                                |
-| **行为限定修饰符**   | 限制行为               | `readonly`                                                                                                                              |
 | **行为激活修饰符**   | 允许行为               | `implicitable`                                                                                                                          |
 | **其它修饰符**     | -                  | `manual`、`abstract`、`virtual`、`override`、`sealed`、`aligned`、`static`                                                        |
 | **逻辑控制流**     | -                  | `if`、`else`、`while`、`do`、`for`、`in`、`match`、`case`、`break`、`continue`、`when`                                                                   |
 | **控制流**        | -                  | `return`、`throw`、`trap`、`catch`、`finally`                                                                                               |
-| **内存管理关键字**   | 定义主动内存分配/销毁行为      | `dispose`                                                                                                           |
 | **作用域访问关键字**  | 访问所属作用域中的成员        | `this`、`owner`、`base`                                                                                                                   |
 | **字符编码**      | 字符编码标注             | `ascii`、`utf8`、`utf16`、`utf32`、`ucs2`、`ucs4`                                                                                            |
+| **内联汇编上下文**   | 仅在内联汇编中有效           | `out`                                                                                                                   |
+| **内存管理关键字**   | 定义主动内存管理/销毁行为 | `dispose` |
 | **其它关键字**     | -                  | `wildcard`、`true`、`false`、`uninitialized`、`use`、`is`、`as`、`extension`、`basic`、`assembly`                                                 |
 
 其中：
 
-- 有关各关键字的语义，见 [2.9](#29-语义映射表)
+- 有关各关键字的语义，见 [2.8](#28-语义映射表)
 - 有关修饰符，见 [9](#9-修饰符)
 - 有关关键字的遮蔽与转义，见 [2.4](#24-标识符)
+
+有关内联汇编上下文：
+
+- `out` **仅允许**在内联汇编语句中作为上下文关键字
+- `in` 在汇编占位符中表示只读操作数
+- `out` 在其它位置**必须**按普通名称解析
 
 有关关键字解析：
 
@@ -592,7 +471,7 @@ fixed IterateMatrix()
 - 在关键字位置，**允许**使用 `@keyword` 强制关键字解析
     - `@` 与关键字拼写之间**不得**存在空白
     - `@` **不得**作为名称的一部分
-- **当** `@` 后为 `"` **时**，属于逐字字符串字面量（见 [2.7.8](#278-字符串)）
+- **当** `@` 后为 `"` **时**，属于逐字字符串字面量（见 [2.6.8](#268-字符串)）
 
 有关 `@`，见 [14.3.1](#1431-不优化标记)。
 
@@ -607,11 +486,11 @@ fixed IterateMatrix()
 有关模块：
 
 - 有关 `module`，见 [7](#7-模块)
-- 有关 `use`，见 [5.7](#57-use-语句)
+- 有关 `use`，见 [5.9](#59-use-语句)
 
-### 2.7 字面量
+### 2.6 字面量
 
-**字面量**是表示常量的语法形式，其格式如下：
+**字面量**是表示字面量实例的语法形式，其格式如下：
 
 ```ebnf
 Literal = IntegerLiteral
@@ -627,16 +506,27 @@ Literal = IntegerLiteral
 其中：
 
 - **定义** `Literal` 为字面量
-- 有关 `IntegerLiteral`，见 [2.7.1](#271-整数)
-- 有关 `FloatLiteral`，见 [2.7.4](#274-浮点数)
-- 有关 `ArrayLiteral`，见 [2.7.11](#2711-数组)
-- 有关 `CharacterLiteral`，见 [2.7.6](#276-字符)
-- 有关 `StringLiteral`，见 [2.7.8](#278-字符串)
-- 有关 `FunctionLiteral`，见 [2.7.12](#2712-函数)
-- 有关 `BooleanLiteral`，见 [2.7.5](#275-布尔值)
-- 有关 `UninitializedLiteral`，见 [2.7.13](#2713-未初始化)
+- 有关 `IntegerLiteral`，见 [2.6.1](#261-整数)
+- 有关 `FloatLiteral`，见 [2.6.4](#264-浮点数)
+- 有关 `ArrayLiteral`，见 [2.6.11](#2611-数组)
+- 有关 `CharacterLiteral`，见 [2.6.6](#266-字符)
+- 有关 `StringLiteral`，见 [2.6.8](#268-字符串)
+- 有关 `FunctionLiteral`，见 [2.6.12](#2612-函数)
+- 有关 `BooleanLiteral`，见 [2.6.5](#265-布尔值)
+- 有关 `UninitializedLiteral`，见 [2.6.13](#2613-未初始化)
 
-#### 2.7.1 整数
+有关实例：
+
+- 字面量的每个出现位置**必须**定义一个实例
+- 字面量表达式**必须**返回该实例
+- 同一出现位置重复求值**必须**返回同一实例
+- 不同出现位置**必须**为不同实例
+- 字面量实例**不得**与其它字面量实例合并
+- **当**字面量被 `&` 直接取地址**时**，编译器**必须**为其分配读写段存储
+- 上述存储期**必须**为整个程序
+- 通过指针写入**必须**修改该字面量实例
+
+#### 2.6.1 整数
 
 **整数字面量**是整数类型的字面量表示，其格式如下：
 
@@ -663,15 +553,15 @@ HexDigit = Digit | "A" .. "F" | "a" .. "f" .
 
 有关类型：
 
-- 有关数值字面量推断，见 [2.7.2](#272-数值字面量推断)
-- 整数字面量的类型可能为 `integer(N)`、`cardinal(N)` 或 `float(N)`
+- 有关数值字面量推断，见 [2.6.2](#262-数值字面量推断)
+- 整数字面量的类型**允许**为 `integer(N)`、`cardinal(N)`、`float(N)` **或** `decimal(N)`
 - 更多，见 [3.2](#32-基本类型)
 
 例如：
 
 ```novasharp
 // 合法：十进制整数字面量
-local decimal: integer(4) = 42;
+local decimalValue: integer(4) = 42;
 
 // 合法：带分隔符的十进制整数字面量
 local decimalWithSeparator: integer(4) = 1_000_000;
@@ -708,24 +598,26 @@ local define = 127;
 // 错误：256 超出类型 integer(1) 的取值范围
 ```
 
-#### 2.7.2 数值字面量推断
+#### 2.6.2 数值字面量推断
 
 **数值字面量推断**是整数字面量与浮点数字面量共有的类型推断规则。
 
 有关类型：
 
-- 整数字面量的类型**允许**为 `integer(N)`、`cardinal(N)` **或** `float(N)`
-- 浮点数字面量的类型**必须**为 `float(N)`
+- 整数字面量的类型**允许**为 `integer(N)`、`cardinal(N)`、`float(N)` **或** `decimal(N)`
+- 浮点数字面量的类型**允许**为 `float(N)` **或** `decimal(N)`
 - 具体类型**必须**由编译器根据语句上下文推断
-- 推断**不得**依赖字面量内容
+- 推断**不得**依赖字面量的书写形式
 - 推断**不得**单独导致编译错误
 
 有关推断失败：
 
 - **当**类型无法由上下文推断**时**，整数默认类型**必须**为 `integer(N)`
 - **当**类型无法由上下文推断**时**，浮点默认类型**必须**为 `float(N)`
+- **当**上下文中目标类型为 `decimal(N)` **时**，数值字面量的类型**必须**为 `decimal(N)`
+- **当**上下文中目标类型为 `decimal` **时**，N **必须为** 16
 - `N` **必须**为足以表示该字面量的最小合法字节数
-- 默认推断失败**时**，编译器**必须**报错
+- **当**默认推断失败**时**，编译器**必须**报错
 - `N` **必须**为合法值
 
 例如：
@@ -736,20 +628,20 @@ local a: integer(4) = 42;
 local b: float(4) = 1.0;
 ```
 
-#### 2.7.3 字面量推断失败
+#### 2.6.3 字面量推断失败
 
 **字面量推断失败**是无默认类型字面量在无法推断目标类型时的处理规则。
 
 有关适用：
 
-- 未初始化字面量（见 [2.7.13](#2713-未初始化)）
+- 未初始化字面量（见 [2.6.13](#2613-未初始化)）
 
 有关规则：
 
 - 上述字面量的类型**必须**由编译器根据语句上下文推断
 - **当**推断失败**时**，编译器**必须**报错
 
-#### 2.7.4 浮点数
+#### 2.6.4 浮点数
 
 **浮点数字面量**是浮点类型的字面量表示，其格式如下：
 
@@ -772,8 +664,8 @@ Exponent = ("e" | "E") [ "+" | "-" ] DecimalLiteral .
 
 有关类型：
 
-- 有关数值字面量推断，见 [2.7.2](#272-数值字面量推断)
-- 浮点数字面量的类型为 `float(N)`
+- 有关数值字面量推断，见 [2.6.2](#262-数值字面量推断)
+- 浮点数字面量的类型**允许**为 `float(N)` **或** `decimal(N)`
 - 更多，见 [3.2](#32-基本类型)
 
 例如：
@@ -801,7 +693,7 @@ local small: float(4) = 2.5e-3;
 // 错误：1.0e100 无法由 float(4) 表示
 ```
 
-#### 2.7.5 布尔值
+#### 2.6.5 布尔值
 
 **布尔值字面量**是布尔类型的字面量表示，其格式如下：
 
@@ -814,7 +706,7 @@ BooleanLiteral = "true" | "false" .
 - 布尔值字面量的类型为 `boolean`
 - 更多，见 [3.2](#32-基本类型)
 
-#### 2.7.6 字符
+#### 2.6.6 字符
 
 **字符字面量**是将字符映射为基数类型的值的字面量表示，其格式如下：
 
@@ -824,7 +716,7 @@ CharacterLiteral = "'" ( Character | EscapeSequence ) "'" [ ":" CharacterEncodin
 
 其中：
 
-- 有关字符与转义定义，见 [2.7.7](#277-字符与字符串)
+- 有关字符与转义定义，见 [2.6.7](#267-字符与字符串)
 
 有关语法：
 
@@ -834,12 +726,12 @@ CharacterLiteral = "'" ( Character | EscapeSequence ) "'" [ ":" CharacterEncodin
 
 - 字符字面量的类型为 `cardinal(N)`
 -  N **必须**为合法值
-- **当**包含显式编码标记时，N 由编码标注决定（见 [2.7.9](#279-编码与编码标注)）
+- **当**包含显式编码标记**时**，N 由编码标注决定（见 [2.6.9](#269-编码与编码标注)）
 - **当**不包含编码标记**时**：
     - 编码和 N 由编译器根据语句上下文推断
-        - 编码**必须**为编码标注表中"对于字符，需要显式标注"一栏为 "否" 的编码（见 [2.7.9](#279-编码与编码标注)）
+        - 编码**必须**为编码标注表中"对于字符，需要显式标注"一栏为 "否" 的编码（见 [2.6.9](#269-编码与编码标注)）
     - **当**推断失败**时**，编码**必须**采用 UTF-8，**且** N **必须为** 4
--  `Character` 和 `EscapeSequence` 的内容**必须**为当前字符字面量所用编码支持的内容（见 [2.7.9](#279-编码与编码标注)）
+-  `Character` 和 `EscapeSequence` 的内容**必须**为当前字符字面量所用编码支持的内容（见 [2.6.9](#269-编码与编码标注)）
 
 例如：
 
@@ -870,21 +762,21 @@ local c = '中';
 // 错误：内容超出 ascii 编码范围
 ```
 
-#### 2.7.7 字符与字符串
+#### 2.6.7 字符与字符串
 
 **字符与字符串**是字符字面量与字符串字面量共有的词法定义。
 
 有关字符：
 
 - **定义** `Character` 为任意字符
-- **定义** `EscapeSequence` 为转义序列（见 [2.7.10](#2710-转义序列)）
-- **定义** `CharacterEncodingTag` 为编码标注（见 [2.7.9](#279-编码与编码标注)）
+- **定义** `EscapeSequence` 为转义序列（见 [2.6.10](#2610-转义序列)）
+- **定义** `CharacterEncodingTag` 为编码标注（见 [2.6.9](#269-编码与编码标注)）
 
 有关转义：
 
-- 无法直接表达或在上下文中具有二义性的字符（例如换行符）**必须**通过转义序列表达（见 [2.7.10](#2710-转义序列)）
+- 无法直接表达或在上下文中具有二义性的字符（例如换行符）**必须**通过转义序列表达（见 [2.6.10](#2610-转义序列)）
 
-#### 2.7.8 字符串
+#### 2.6.8 字符串
 
 **字符串字面量**是将字符串映射为基数类型数组的字面量表示，其格式如下：
 
@@ -897,7 +789,7 @@ VerbatimStringLiteral = '@"' { Character | '""' } '"' [ ":" CharacterEncodingTag
 
 其中：
 
-- 有关字符与转义定义，见 [2.7.7](#277-字符与字符串)
+- 有关字符与转义定义，见 [2.6.7](#267-字符与字符串)
 - **定义** `NormalStringLiteral` 为普通字符串字面量
 - **定义** `VerbatimStringLiteral` 为逐字字符串字面量
     - 字符 `@` 与字符 `"` 之间**不得**存在空白
@@ -909,7 +801,6 @@ VerbatimStringLiteral = '@"' { Character | '""' } '"' [ ":" CharacterEncodingTag
 
 有关逐字字符串：
 
-
 - 逐字字符串内部出现换行符时，该换行符**必须**作为字符串内容保留
 - 上述换行符后紧跟的空白字符**必须**作为字符串内容保留
 - 编译器**必须**将逐字字符串内部两个连续的 `"` 解析为一个 `"` 字符
@@ -919,13 +810,15 @@ VerbatimStringLiteral = '@"' { Character | '""' } '"' [ ":" CharacterEncodingTag
 
 - 有关字面量池化，见 [14.3.3](#1433-体积优化)
 
-- 字符串字面量的类型为 `array(L / N) cardinal(N)`
-- **定义** `L` 为字符串编码后得到的字节序列长度（有关 `array(N)`，见 [3.7.1](#371-数组类型构造器)）
+- 字符串字面量**必须**定义字面量实例
+- 字符串字面量实例的存储**必须**在取地址时分配于读写段
+- 字符串字面量的类型为 `[L / N] cardinal(N)`
+- **定义** `L` 为字符串编码后得到的字节序列长度（有关 `[N]`，见 [3.7.1](#371-数组类型构造器)）
     - `L` **必须为** `N` 的倍数
 - 有关 N 合法值，见 [3.2](#32-基本类型)
-- **当**包含显式编码标记时，`N` 由编码标注决定（见 [2.7.9](#279-编码与编码标注)）
-- **当**不包含编码标记时，`N` 为 1，采用 UTF-8 编码
--  `Character` 和 `EscapeSequence` 的内容**必须**为当前字符串字面量所用编码支持的内容（见 [2.7.9](#279-编码与编码标注)）
+- **当**包含显式编码标记**时**，`N` 由编码标注决定（见 [2.6.9](#269-编码与编码标注)）
+- **当**不包含编码标记**时**，`N` 为 1，采用 UTF-8 编码
+-  `Character` 和 `EscapeSequence` 的内容**必须**为当前字符串字面量所用编码支持的内容（见 [2.6.9](#269-编码与编码标注)）
 
 > [!NOTE]
 > **NovaSharp 字符串字面量的返回值不以 `\0` 结尾，其长度由类型决定**
@@ -939,43 +832,43 @@ VerbatimStringLiteral = '@"' { Character | '""' } '"' [ ":" CharacterEncodingTag
 
 ```novasharp
 // 合法：基本字符串（默认 UTF-8）
-local hello[13]: cardinal(1) = "Hello, World!";
+local hello: [13] cardinal(1) = "Hello, World!";
 
 // 合法：普通字符串换行丢弃
-local singleLine[27]: cardinal(1) = "第一行，
+local singleLine: [27] cardinal(1) = "第一行，
     还是第一行";
 // 等价于 "第一行，还是第一行"
 // 注意：行终止符前的空白字符会被保留
 
 // 合法：转义序列
-local withNewline[19]: cardinal(1) = "第一行\n第二行";
+local withNewline: [19] cardinal(1) = "第一行\n第二行";
 
 // 合法：显式编码标注
-local explicitAscii[5]: cardinal(1) = "Hello":ascii;
+local explicitAscii: [5] cardinal(1) = "Hello":ascii;
 
 // 合法：逐字字符串换行保留
-local multiLine[33]: cardinal(1) = @"第一行,
+local multiLine: [33] cardinal(1) = @"第一行,
     不是第一行了";
 // 换行和缩进空白均保留
 
 // 合法：逐字字符串转义失效
-local path[13]: cardinal(1) = @"C:\Users\test";
+local path: [13] cardinal(1) = @"C:\Users\test";
 // 内容等价于 C:\Users\test，反斜杠不视为转义
 
 // 合法：逐字字符串连续引号
-local quote[15]: cardinal(1) = @"He said ""Hello""";
+local quote: [15] cardinal(1) = @"He said ""Hello""";
 // 内容等价于 He said "Hello"
 
 // 非法：逐字字符串中 @ 与 " 之间存在空白
-// local bad: array(5) cardinal(1) = @ "Hello";
+// local bad: [5] cardinal(1) = @ "Hello";
 // 错误：意外的字符：@
 
 // 非法：编码不支持的内容
-// local bad: array(1) cardinal(1) = "中":ascii;
+// local bad: [1] cardinal(1) = "中":ascii;
 // 错误：内容超出 ascii 编码范围
 ```
 
-#### 2.7.9 编码与编码标注
+#### 2.6.9 编码与编码标注
 
 **编码标注**是字符和字符串的字符集标注方式，其格式如下：
 
@@ -999,7 +892,7 @@ NovaSharp 的字符和字符串**仅**支持如下编码：
 | UCS-2  | 2          | 是               | 2           | 是                | `ucs2`  |
 | UCS-4  | 4          | 是               | 4           | 是                | `ucs4`  |
 
-#### 2.7.10 转义序列
+#### 2.6.10 转义序列
 
 **转义序列**是字符和字符串中表示特殊字符的字符组合，其格式如下：
 
@@ -1013,7 +906,7 @@ EscapeSequence = "\" ( "a" | "b" | "f" | "n" | "r" | "t" | "v" | "\" | '"' | "'"
 其中：
 
 - **定义** `EscapeSequence` 为转义序列
-- 有关 `HexDigit`，见 [2.7.1](#271-整数)
+- 有关 `HexDigit`，见 [2.6.1](#261-整数)
 
 NovaSharp 的字符和字符串**仅**支持如下转义序列：
 
@@ -1034,7 +927,7 @@ NovaSharp 的字符和字符串**仅**支持如下转义序列：
 | `\u` _hhhh_     | 四位十六进制 Unicode |
 | `\U` _hhhhhhhh_ | 八位十六进制 Unicode |
 
-#### 2.7.11 数组
+#### 2.6.11 数组
 
 **数组字面量**是数组类型的字面量表示，其格式如下：
 
@@ -1056,7 +949,7 @@ RangeElement  = "[" Expression [ ".." Expression ] RangeOperator Expression "]" 
     - **定义**其首个 `Expression` 为被重复的值
     - **定义**其第二个 `Expression` 为次数
 - **定义** `RangeElement` 为区间展开
-    - 有关 `RangeOperator`，见 [5.10.6](#5106-for-语句)
+    - 有关 `RangeOperator`，见 [5.11.6](#5116-for-语句)
     - **定义**其首个 `Expression` 为起始值
     - **定义**其第二个 `Expression` 为步长
     - **定义**其第三个 `Expression` 为终止值
@@ -1066,12 +959,12 @@ RangeElement  = "[" Expression [ ".." Expression ] RangeOperator Expression "]" 
 
 - 重复展开的次数、区间展开的起始值、步长与终止值都**必须**为编译期常量
 - 展开**必须**在编译期完成
-- 区间展开**必须**遵循 for 语句的区间闭开规则（见 [5.10.6](#5106-for-语句)）
-- **当**省略区间展开的步长**时**，**必须**按 for 语句的规则确定默认步长（见 [5.10.6](#5106-for-语句)）
+- 区间展开**必须**遵循 for 语句的区间闭开规则（见 [5.11.6](#5116-for-语句)）
+- **当**省略区间展开的步长**时**，**必须**按 for 语句的规则确定默认步长（见 [5.11.6](#5116-for-语句)）
 
 有关类型：
 
-- 数组字面量的类型为 `array(N) T`，其中：
+- 数组字面量的类型为 `[N] T`，其中：
     - **定义** `T` 为各元素展开后所得的值的公共可推断类型
     - **定义** `N` 为各元素展开后长度之和
 - 数组字面量的所有展开值**必须**满足以下**任一**条件：
@@ -1090,25 +983,25 @@ RangeElement  = "[" Expression [ ".." Expression ] RangeOperator Expression "]" 
 
 ```novasharp
 // 合法：基本数组
-local arr[3]: integer(1) = { 1, 2, 3 };
+local arr: [3] integer(1) = { 1, 2, 3 };
 
 // 合法：嵌套数组
-local nested[2, 2]: integer(1) = { { 1, 2 }, { 3, 4 } };
+local nested: [2, 2] integer(1) = { { 1, 2 }, { 3, 4 } };
 
 // 合法：尾随逗号
-local trailing[2]: integer(1) = { 1, 2, };
+local trailing: [2] integer(1) = { 1, 2, };
 
 // 合法：重复展开
-local filled[4]: integer(4) = { 1, [2: 3] }; // 1, 2, 2, 2
+local filled: [4] integer(4) = { 1, [2: 3] }; // 1, 2, 2, 2
 
 // 合法：区间展开
-local expanded[6]: integer(4) = { 1, [1..5] }; // 1, 1, 2, 3, 4, 5
+local expanded: [6] integer(4) = { 1, [1..5] }; // 1, 1, 2, 3, 4, 5
 
 // 合法：带步长的区间展开
-local stepped[6]: integer(4) = { [0..2..10] }; // 0, 2, 4, 6, 8, 10
+local stepped: [6] integer(4) = { [0..2..10] }; // 0, 2, 4, 6, 8, 10
 
 // 合法：空数组（有上下文约束）
-fixed TakeArray(empty[0]: integer(4)) { }
+fixed TakeArray: (empty: [0] integer(4)) { }
 TakeArray({});
 
 // 非法：空数组无上下文约束
@@ -1116,20 +1009,20 @@ TakeArray({});
 // 错误：无法推断元素类型
 
 // 非法：元素类型不兼容
-// local bad: array(2) integer(1) = { 1, 1.5 };
+// local bad: [2] integer(1) = { 1, 1.5 };
 // 错误：元素类型不可隐式转换
 
 // 定义：变量 count
 local count: cardinal(4) = 3;
 
 // 非法：展开参数不是编译期常量
-// local bad: array(4) integer(4) = { [0: count] };
+// local bad: [4] integer(4) = { [0: count] };
 // 错误：展开参数必须为编译期常量
 ```
 
-#### 2.7.12 函数
+#### 2.6.12 函数
 
-**函数字面量**实现被调用方的约定，是创建函数的唯一方式，其格式如下：
+**函数字面量**是创建函数并实现被调用方约定的语法形式。
 
 ```ebnf
 FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] ")" [ Type ] "=>" ( Block | VerbatimBlock ) .
@@ -1145,7 +1038,7 @@ FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] 
 
 有关类型：
 
-- 函数字面量的类型**必须为** `function(LiteralParameters, CallingConvention) Type`，其中：
+- 函数字面量的类型**必须为** `(LiteralParameters, CallingConvention) Type`，其中：
     - `LiteralParameters` 由参数列表决定
     - `Type` 为返回类型
 - **当**省略 `Type` **时**，返回值类型**必须为**空类型
@@ -1158,10 +1051,11 @@ FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] 
 
 有关参数：
 
-- 参数名**必须**出现
+- 参数列表**必须**全部有名，**或**全部无名
+- 参数名**必须**由预期函数类型提供；无预期函数类型时**必须**出现
+- 参数列表**不得**部分有名、部分无名
 - **允许**在参数类型可由期望的函数类型推断时省略参数类型（见 [8.2](#82-参数)）
 - **允许**参数携带 `#` 编译期常量约定；该参数在函数体内是编译期绑定（见 [8.2](#82-参数)、[11.5](#115-编译期常量参数)）
-- 参数类型**允许**使用 [2.5](#25-标识符定义简写)
 - **允许**参数名被在函数体内部定义的名称遮蔽（见 [6.4](#64-遮蔽)）
 - **若**名称 `this` **未**被遮蔽（见 [6.4](#64-遮蔽)），**则**允许经成员访问表达式直接访问其成员（见 [4.4.1](#441-成员访问表达式)）
     - **允许** this 参数访问其类型的私有成员，就像目标类型的成员一样
@@ -1176,39 +1070,39 @@ FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] 
 有关语法糖：
 
 - 有关数组参数展开语法糖，见 [3.7.1](#371-数组类型构造器)
-- 有关函数定义语法糖，见 [8.1](#81-函数定义语法糖)
+- 有关函数定义，见 [8.1](#81-函数定义)
 
 例如：
 
 ```novasharp
 // 定义：无参函数
-fixed GetAnswer(): integer(4) =
+fixed GetAnswer: () integer(4)=
     () integer(4) =>
     {
         return 42;
     };
 
 // 定义：多参函数
-fixed Add(a: integer(4), b: integer(4)): integer(4) =
+fixed Add: (a: integer(4), b: integer(4)) integer(4)=
     (a: integer(4), b: integer(4)) integer(4) =>
     {
         return a + b;
     };
 
 // 定义：显式调用约定
-fixed CCallback(; CDeclaration): integer(4) =
+fixed CCallback: (; CDeclaration) integer(4)=
     (; CDeclaration) integer(4) =>
     {
         return 0;
     };
 
 // 示例：按值捕获
-// 定义：函数 CaptureByValue（通过函数定义语法糖）
-fixed CaptureByValue()
+// 定义：函数 CaptureByValue（通过函数定义）
+fixed CaptureByValue: ()
 {
     local threshold: integer(4) = 10;
 
-    fixed IsAbove(value: integer(4)): boolean =
+    fixed IsAbove: (value: integer(4)) boolean=
         (value: integer(4)) boolean =>
         {
             // threshold 是值类型，捕获时复制数据
@@ -1226,13 +1120,13 @@ class Counter
 }
 
 // 示例：按引用捕获
-// 定义：函数 CaptureByReference（通过函数定义语法糖）
-fixed CaptureByReference()
+// 定义：函数 CaptureByReference（通过函数定义）
+fixed CaptureByReference: ()
 {
     local counter: Counter = Counter();
     counter.Count = 5;
 
-    fixed GetCount(): integer(4) =
+    fixed GetCount: () integer(4)=
         () integer(4) =>
         {
             // counter 是引用类型，捕获时复制引用
@@ -1246,22 +1140,22 @@ fixed CaptureByReference()
 // 示例：this 参数
 class Calculator
 {
-    private OffsetPointer: pointer integer(4);
+    private offsetPointer: &integer(4);
 
     extension
     {
         // 定义：函数 CreateGetter
-        public fixed CreateGetter(this: Calculator): function() integer(4) =
-            (this: Calculator) function() integer(4) =>
+        public fixed CreateGetter: (this: Calculator) () integer(4) =
+            (this: Calculator) () integer(4) =>
             {
-                return () integer(4) => { return *(this.OffsetPointer); };
+                return () integer(4) => { return *(this.offsetPointer); };
             };
     }
 
     // 非法：参数列表中出现两个 this
     // extension
     // {
-    //     fixed Bad: function(this: Calculator, this: Calculator) =
+    //     fixed Bad: (this: Calculator, this: Calculator) =
     //         (this: Calculator, this: Calculator) =>
     //         { }
     // }
@@ -1269,17 +1163,17 @@ class Calculator
 }
 
 // 定义：函数 CreateGetterByInstance
-public fixed CreateGetterByInstance(instance: Calculator): function() integer(4) =
-        (this: Calculator) function() integer(4) =>
+public fixed CreateGetterByInstance: (instance: Calculator) () integer(4) =
+        (this: Calculator) () integer(4) =>
         {
             // 调用者只负责传值
             // 调用者和被调用者的参数名称不同，不影响函数类型和调用行为
             // 被调用者依然可以正常以 this 参数的方式访问 Calculator 实例
-            return () integer(4) => { return *(this.OffsetPointer); };
+            return () integer(4) => { return *(this.offsetPointer); };
         };
 ```
 
-#### 2.7.13 未初始化
+#### 2.6.13 未初始化
 
 **未初始化字面量**是存储的未初始化表示，其格式如下：
 
@@ -1290,20 +1184,20 @@ UninitializedLiteral = "uninitialized" .
 其中：
 
 - **定义** `UninitializedLiteral` 为未初始化字面量
-- **定义**未初始化值为内存原有的数据（见 [12.1](#121-内存分配)）
--  `uninitialized` **必须仅**作为存储定义的初始值（见 [5.3](#53-local)、[3.9.1](#391-字段)、[5.5](#55-heap)、[3.9.2](#392-访问器)）
+- **定义**未初始化值为内存原有的数据（见 [12.2](#122-内存管理)）
+-  `uninitialized` **允许**作为存储定义**或**非固定字段常量的初始值（见 [5.4](#54-local)、[3.9.1](#391-字段)、[5.5](#55-fixed)、[3.9.2](#392-访问器)）
 - **判定**未初始化字面量在语法上为初始值
 
 有关类型：
 
 - 未初始化字面量的类型**必须**由编译器根据语句上下文推断
-- 有关推断失败，见 [2.7.3](#273-字面量推断失败)
+- 有关推断失败，见 [2.6.3](#263-字面量推断失败)
 
 有关行为：
 
 - 未初始化字面量**必须**产生未初始化值
 - 未初始化字面量**不得**写入任何存储
-- **当**存储以未初始化字面量作为初始值**时**，该存储**允许**在赋值之前被读取（见 [12.1](#121-内存分配)）
+- **当**存储以未初始化字面量作为初始值**时**，该存储**允许**在赋值之前被读取（见 [12.2](#122-内存管理)）
 
 > [!NOTE]
 > **语法上是初始值，语义上是存储原有数据**
@@ -1317,17 +1211,16 @@ local seed: integer(4) = uninitialized;
 local entropy: integer(4) = seed;
 
 // 合法：赋值后调用
-local callback() = uninitialized;
+local callback: () = uninitialized;
 callback = () => { };
 
-// 非法：作为常量初始值
-// fixed bad: integer(4) = uninitialized;
-// 错误：uninitialized 不得作为常量的初始值
+// 合法：作为非固定字段常量的初始值
+fixed config: integer(4) = uninitialized;
 ```
 
-### 2.8 语句终止
+### 2.7 语句终止
 
-**语句终止符**是用于分隔语句的字符集合。
+**语句终止符**是分隔语句的字符集合。
 
 语句终止符由以下**任一**字符组成：
 
@@ -1338,6 +1231,7 @@ callback = () => { };
 
 - **判定**分号为语句终止符，**当且仅当**满足如下**所有**条件：
     - **未**处于泛型上下文中
+    - **未**处于函数类型构造器的调用约定分隔位置
 - **判定**后大括号为语句终止符，**当且仅当**满足如下**所有**条件：
     - 在同一行中，后大括号之后**必须**仅包含空白字符（见 [2.2](#22-空白与行终止)）和（或）注释（见 [2.3](#23-注释)）
     - 在源代码文本文件（见 [2.1](#21-源代码文本文件)）中，**不得**处于任何表达式或未完成语句的内部
@@ -1347,21 +1241,20 @@ callback = () => { };
 
 - 语句终止符**必须**用于代码块（见 [5.1](#51-代码块)）内的语句
 - 语句终止符**必须**用于类型体成员与扩展块成员
+- `#if` 语句**必须**以最后一个分支的后方括号 `]` 终止
+- `#if` 语句**不得**要求分号或后大括号
 
 例如：
 
 ```novasharp
-// 定义：类 Counter
-class Counter
+// 定义：类 counter
+class counter
 {
     // 合法：分号终止
-    private Count: integer(4);
+    private count: integer(4);
 
-    extension
-    {
-        // 合法：后大括号终止，其后仅包含空白与注释
-        public fixed Value(): integer(4) { return Count; }
-    }
+    // 合法：分号终止
+    public fixed Value: () integer(4);
 }
 
 // 非法：后大括号之后存在其它内容
@@ -1369,7 +1262,7 @@ class Counter
 // 错误：后大括号之后仅可包含空白字符和（或）注释
 ```
 
-### 2.9 语义映射表
+### 2.8 语义映射表
 
 **语义映射表**是 NovaSharp 中关键字与符号的语义对照表。
 
@@ -1384,22 +1277,20 @@ NovaSharp 中的部分关键字与符号拥有其专门的**语义**。它们按
 | `variant`       | 变体；拥有多种形态的值                |
 | `union`         | 共同体；共用内存空间                 |
 | `module`        | 模块                         |
-| `local`      | 当前作用域内的变量                  |
-| `fixed`      | 常量                         |
-| `accessor`      | 访问器                        |
 | `heap`      | 堆分配并构造                     |
-| `operator`      | 运算符                        |
+| `dispose`    | 显式释放                       |
+| `manual`     | 手动管理                       |
+| `local`      | 当前作用域内的变量                  |
+| `fixed`      | 常量；固定字段                  |
+| `accessor`      | 访问器                        |
+| `operate`      | 操作定义                      |
 | `linkable`      | 符号对外可见的                    |
 | `extension`     | 为类型追加成员的声明                 |
 | `use`        | （将成员）引入（当前作用域）             |
-| `array`         | 数组                         |
-| `function`      | 函数                         |
-| `pointer`       | 指针                         |
 | `public`        | 公共的                        |
 | `private`       | 声明所在作用域内可见的                |
 | `protected`     | 声明所在作用域及其派生类型可见的           |
 | `scoped`        | 可被指定目标访问的                  |
-| `readonly`      | （内容确定后）只读的                 |
 | `implicitable`  | 允许隐式                       |
 | `abstract`      | 抽象类                        |
 | `virtual`       | 虚拟的，可被 `override` 的        |
@@ -1412,19 +1303,18 @@ NovaSharp 中的部分关键字与符号拥有其专门的**语义**。它们按
 | `while`         | 当                          |
 | `do`            | 先执行，再……                    |
 | `for`           | 对于                         |
-| `in`            | 属于                         |
+| `in`            | 属于；汇编只读操作数                 |
 | `match`         | 匹配                         |
 | `case`          | 情况                         |
 | `break`         | 打破                         |
 | `continue`      | 尝试从下一次/下一个的开头处继续（如果条件满足）   |
 | `return`        | 返回；携带值返回                   |
 | `assembly`      | 内联汇编语句                     |
+| `out`           | 汇编只写操作数                    |
 | `throw`         | 抛出一个值                      |
 | `trap`          | 拦截                         |
-| `catch`         | 尝试接住抛出的值                   |
+| `catch`         | 尝试拦截抛出的值                   |
 | `finally`       | 最终块；控制流退出前执行的最后代码           |
-| `manual`        | `heap` 的修饰符             |
-| `dispose`       | 销毁                         |
 | `this`          | 当前处理的                      |
 | `owner`         | 所有者；父                      |
 | `base`          | 基类成员访问                     |
@@ -1445,13 +1335,16 @@ NovaSharp 中的部分关键字与符号拥有其专门的**语义**。它们按
 | `integer`       | 整数类型                       |
 | `cardinal`      | 基数类型                           |
 | `float`         | 浮点类型                       |
+| `decimal`       | 十进制浮点类型                    |
 | `boolean`       | 布尔类型                       |
-| `@`             | 强制关键字解析；不优化标记；逐字字符串前缀 |
+| `[]`            | 插槽                         |
+| `@`             | 原来的；原本的 |
 | `:`             | 标记                         |
-| `&`             | 引用；按位与；引用标记                |
+| `&`             | 引用，指针；按位与                  |
 | `*`             | 乘法；解引用                     |
-| `??`            | 空值合并；决策                    |
-| `^`             | 按位异或；按位取反                  |
+| `??`            | 决策；替代                    |
+| `^`             | 按位异或                     |
+| `~`             | 按位取反                     |
 | `..`            | 自动方向左闭右闭区间             |
 | `..!`           | 自动方向左闭右开区间             |
 | `..<`           | 升序左闭右开区间                 |
@@ -1472,7 +1365,7 @@ NovaSharp 中的部分关键字与符号拥有其专门的**语义**。它们按
 | `>>>`           | 回环右移                         |
 | `<<<=`          | 回环左移赋值                     |
 | `>>>=`          | 回环右移赋值                     |
-| `#`             | 编译期执行前缀                     |
+| `#`             | 由编译器完成的                    |
 
 ## 3. 类型
 
@@ -1508,21 +1401,25 @@ Type = ConstructedType | BasicType | Identifier | MonomorphizationExpression .
 ```novasharp
 // 合法：基本类型
 local x: integer(4);
+local decimalValue: decimal(16);
 
 // 合法：构造类型
-local arr: array(5) integer(4);
+local arr: [5] integer(4);
 
 // 合法：嵌套构造类型
-local table: array(3) array(4) boolean;
+local table: [3] [4] boolean;
 
 // 合法：函数类型
-local f: function(value: integer(4));
+local f: (value: integer(4));
+
+// 定义：类 Box
+class Box<T> { }
 
 // 合法：带泛型实参的类型
 local box: Box<integer(4)>;
 
 // 非法：泛型参数出现在类型中
-// local bad: <T> function(value: T) T;
+// local bad: <T> (value: T) T;
 // 错误：泛型参数仅允许出现在声明中
 ```
 
@@ -1534,18 +1431,21 @@ local box: Box<integer(4)>;
 BasicType = IntegerType
           | CardinalType
           | FloatType
+          | DecimalType
           | BooleanType .
 
-IntegerType         = "integer" "(" IntegerLiteral ")" .
-CardinalType        = "cardinal" "(" IntegerLiteral ")" .
-FloatType           = "float" "(" IntegerLiteral ")" .
+IntegerType         = "integer" [ "(" IntegerLiteral ")" ] .
+CardinalType        = "cardinal" [ "(" IntegerLiteral ")" ] .
+FloatType           = "float" [ "(" IntegerLiteral ")" ] .
+DecimalType         = "decimal" [ "(" IntegerLiteral ")" ] .
 BooleanType         = "boolean" .
 ```
 
 其中：
 
 - **定义** N 为 `IntegerLiteral` 的值
-    - 有关 `IntegerLiteral`，见 [2.7.1](#271-整数)
+    - 有关 `IntegerLiteral`，见 [2.6.1](#261-整数)
+- **当**省略括号**时**，N **必须为** 4
 - **定义** `IntegerType` 为整数类型
     - 整数类型的 N **必须为** 1、2、4、8 或 16
     - **若**平台不支持某些值，**则**编译器**必须**模拟
@@ -1556,15 +1456,22 @@ BooleanType         = "boolean" .
 - **定义** `FloatType` 为 IEEE 754 浮点类型
     - 浮点类型的 N **必须为** 4 或 8
     - **若**平台不支持某些值，**则**编译器**必须**模拟
+- **定义** `DecimalType` 为 IEEE 754 十进制浮点类型
+    - 十进制浮点类型的 N **必须为** 4、8 或 16
+    - `decimal(4)`、`decimal(8)`、`decimal(16)` **必须**分别对应 decimal32、decimal64、decimal128
+    - **若**平台不支持某些值，**则**编译器**必须**模拟
 - **定义** `BooleanType` 为布尔类型
-- 基本类型的括号**不得**省略
-    - **若**省略括号，**则**不被识别为基本类型
+- 整数类型、基数类型与浮点类型的宽度括号**允许**省略
+- 省略其宽度括号**必须**等价于 N 为 4
+- 十进制浮点类型的宽度括号**允许**省略
+- 省略十进制浮点类型宽度括号**必须**等价于 N 为 16
+- 省略宽度括号**不得**改变类型的规范形式
 
 有关 N：
 
 - 字面量中的 N **必须**为合法值
 -  N 的单位**必须为**字节
-- 整数类型、基数类型和浮点类型的内存大小为 N
+- 整数类型、基数类型、浮点类型和十进制浮点类型的内存大小为 N
 
 有关浮点类型：
 
@@ -1582,22 +1489,29 @@ BooleanType         = "boolean" .
     - 基数类型为 `cardinal(1)`、`cardinal(2)`、`cardinal(4)`、`cardinal(8)`、`cardinal(16)`
 - 语言内置重载**必须**覆盖浮点类型的全部八个二元运算符和取负
     - 浮点类型为 `float(4)`、`float(8)`
+- 语言内置重载**必须**覆盖十进制浮点类型的全部八个二元运算符和取负
+    - 十进制浮点类型为 `decimal(4)`、`decimal(8)`、`decimal(16)`
 - 语言内置重载**必须**覆盖布尔类型的相等运算符；**禁止**覆盖布尔类型的其余运算符
-- 基本类型的算术语言内置重载的签名**必须为** `function(left: T, right: T) T`
-- 基本类型的比较语言内置重载的签名**必须为** `function(left: T, right: T) boolean`
+- 基本类型的算术语言内置重载的签名**必须为** `(left: T, right: T) T`
+- 基本类型的比较语言内置重载的签名**必须为** `(left: T, right: T) boolean`
 
 有关行为：
 
 - 整数类型的溢出行为**必须为**回绕
 - 整数类型的除法**必须**向零截断
 - 整数类型的求余的符号**必须**跟随左操作数
-- **当**整数类型的除法**或**求余的右操作数为 `0` **时**，**必须**产生 `DivideByZeroException` 运行时异常（见 [5.11.1](#5111-异常处理)）
+- **当**整数类型的除法**或**求余的右操作数为 `0` **时**，**必须**产生 `DivideByZeroError` 运行时抛出值（见 [5.12.1](#5121-抛出值处理)）
 - 逻辑左移和逻辑右移的计数**必须**按左操作数类型的位宽取模
 - 浮点运算的舍入**必须**为就近偶数
 - 浮点类型的比较**必须**遵循 IEEE 754，其中非数与任何值都不相等，包括其自身
-- 浮点类型的除法**必须**遵循 IEEE 754，其中除数为 `0` 时得无穷或非数，**不得**产生 `DivideByZeroException`
+- 浮点类型的除法**必须**遵循 IEEE 754，其中除数为 `0` 时得无穷或非数，**不得**产生 `DivideByZeroError`
 - 整数类型和基数类型的取负**必须**遵循回绕
 - 浮点类型的取负**必须**遵循 IEEE 754，其中 `-float(4).Infinite` 与 `-float(8).Infinite` 为负无穷
+- 十进制浮点类型的运算**必须**遵循 IEEE 754-2008 decimal
+- 十进制浮点类型的舍入**必须**为就近偶数
+- 十进制浮点类型的比较**必须**遵循 IEEE 754，其中非数与任何值都不相等，包括其自身
+- 十进制浮点类型的除法**必须**遵循 IEEE 754，其中除数为 `0` 时得无穷或非数，**不得**产生 `DivideByZeroError`
+- 十进制浮点类型的取负**必须**遵循 IEEE 754
 
 有关浮点特殊值，见 [3.3](#33-浮点特殊值)。
 
@@ -1606,7 +1520,9 @@ BooleanType         = "boolean" .
 - 基本类型间的类型转换**必须为**数值转换
 - 基本类型之间**不得**存在隐式转换（见 [1.2](#12-设计原则)）
 - **允许**基本类型之间**互相显式**转换
-- **当**从浮点类型转换为整数类型**且**其值超出该整数类型的范围**时**，**必须**回绕
+- **当**从浮点类型**或**十进制浮点类型转换为整数类型**且**其值超出该整数类型的范围**时**，**必须**回绕
+- 十进制浮点类型与其它基本类型之间的转换**必须**按 IEEE 754-2008 舍入
+- **当**十进制浮点类型转换为浮点类型**时**，**必须**按就近偶数舍入
 - **当**转换为布尔类型**时**，值为 `0` 的源值**必须**转换为 `false`，其余源值**必须**转换为 `true`
 - **当**从布尔类型转换**时**，`false` **必须**转换为 `0`，`true` **必须**转换为 `1`
 
@@ -1626,7 +1542,7 @@ local float64: float(8) = 3.14159;
 local flag: boolean = true;
 
 // 合法：空类型作为函数返回类型
-local DoNothing() = () => { };
+local DoNothing: () = () => { };
 
 // 合法：显式转换为浮点
 local i: integer(4) = 100;
@@ -1636,9 +1552,14 @@ local f: float(8) = i as float(8);
 local zero: integer(4) = 0;
 local b: boolean = zero as boolean; // false
 
-// 非法：省略括号
-// local bad: integer = 42;
-// 错误：不被识别为基本类型
+// 合法：省略括号，等价于 integer(4)
+local defaultInt: integer = 42;
+
+// 合法：省略括号，等价于 float(4)
+local defaultFloat: float = 1.0;
+
+// 合法：省略括号，等价于 cardinal(4)
+local defaultCardinal: cardinal = 1;
 
 // 非法：不支持的 N 值
 // local bad: integer(3) = 42;
@@ -1659,7 +1580,13 @@ local b: boolean = zero as boolean; // false
 
 ### 3.3 浮点特殊值
 
-**浮点特殊值**是 `float(4)` 与 `float(8)` 的类型成员。
+**浮点特殊值**是 `float(4)`、`float(8)`、`decimal(4)`、`decimal(8)` 与 `decimal(16)` 的类型成员。
+
+有关省略宽度：
+
+- `float` **必须**展开为 `float(4)`
+- `float.NotANumber` **必须**等价于 `float(4).NotANumber`
+- `float.Infinite` **必须**等价于 `float(4).Infinite`
 
 有关成员：
 
@@ -1671,12 +1598,24 @@ local b: boolean = zero as boolean; // false
 - `float(8).NotANumber` 与 `float(8).Infinite` 的类型**必须为** `float(8)`
 - `float(4)` 与 `float(8)` **不得**混用成员
 
+有关 decimal 成员：
+
+- `decimal(4).NotANumber` **必须**表示 IEEE 754 非数
+- `decimal(4).Infinite` **必须**表示 IEEE 754 正无穷
+- `decimal(8).NotANumber` **必须**表示 IEEE 754 非数
+- `decimal(8).Infinite` **必须**表示 IEEE 754 正无穷
+- `decimal(16).NotANumber` **必须**表示 IEEE 754 非数
+- `decimal(16).Infinite` **必须**表示 IEEE 754 正无穷
+- `decimal(N).NotANumber` 与 `decimal(N).Infinite` 的类型**必须为** `decimal(N)`
+- `decimal(4)`、`decimal(8)` 与 `decimal(16)` **不得**混用成员
+
 有关负无穷：
 
 - `-float(4).Infinite` **必须**表示 IEEE 754 负无穷
 - `-float(8).Infinite` **必须**表示 IEEE 754 负无穷
-- `float(4).NegativeInfinite` **不得**存在
-- `float(8).NegativeInfinite` **不得**存在
+- `-decimal(4).Infinite` **必须**表示 IEEE 754 负无穷
+- `-decimal(8).Infinite` **必须**表示 IEEE 754 负无穷
+- `-decimal(16).Infinite` **必须**表示 IEEE 754 负无穷
 
 有关比较：
 
@@ -1691,6 +1630,9 @@ local b: boolean = zero as boolean; // false
 - `is` 的浮点特殊目标**仅允许** `NotANumber`
 - `value is float(4).NotANumber` **必须**在 `value` 为非数时为 `true`
 - `value is float(8).NotANumber` **必须**在 `value` 为非数时为 `true`
+- `value is decimal(4).NotANumber` **必须**在 `value` 为非数时为 `true`
+- `value is decimal(8).NotANumber` **必须**在 `value` 为非数时为 `true`
+- `value is decimal(16).NotANumber` **必须**在 `value` 为非数时为 `true`
 - `value is float(4).Infinite` **不得**使用
 - `value is -float(4).Infinite` **不得**使用
 
@@ -1740,7 +1682,7 @@ local isNaN: boolean = nan is float(4).NotANumber; // true
 
 - **定义**值类型为标识符直接持有实例本体的类型
 - 值类型的标识符赋值操作**必须**复制实例本体
-- 有关赋值，见 [5.8](#58-赋值语句)
+- 有关赋值，见 [5.10](#510-赋值语句)
 
 ### 3.5 引用类型
 
@@ -1753,7 +1695,7 @@ local isNaN: boolean = nan is float(4).NotANumber; // true
 
 - **定义**引用类型为标识符存储实例引用的类型
 - 引用类型的标识符赋值操作**必须**复制引用
-- 有关赋值，见 [5.8](#58-赋值语句)
+- 有关赋值，见 [5.10](#510-赋值语句)
 - 更多，见 [3.6](#36-引用)
 
 ### 3.6 引用
@@ -1781,7 +1723,7 @@ local isNaN: boolean = nan is float(4).NotANumber; // true
 
 - 对引用的操作**必须**映射为对实例本体的操作
 - 引用**不得**被显式解引用
-- 有关赋值，见 [3.5](#35-引用类型)、[5.8](#58-赋值语句)
+- 有关赋值，见 [3.5](#35-引用类型)、[5.10](#510-赋值语句)
 
 例如：
 
@@ -1811,7 +1753,7 @@ another.Count = 5; // counter.Count 亦为 5
 **类型构造器**是构造复合类型的语法形式，用于将基本类型或已有类型扩展为新类型，其格式如下：
 
 ```ebnf
-ConstructedType = TypeConstructor [ ConstructTargetType ] .
+ConstructedType = TypeConstructor .
 
 TypeConstructor = ArrayTypeConstructor
                 | FunctionTypeConstructor
@@ -1841,7 +1783,7 @@ ConstructTargetType = BasicType | Type .
 - 函数类型构造器与指针类型构造器**允许**省略 `ConstructTargetType`（见 [3.7.3](#373-函数类型构造器)、[3.7.2](#372-指针类型构造器)）
 - 空类型**无**内存布局
 - 空类型**无**书写形式
-- 空类型**不得**作为变量类型（见 [5.3](#53-local)）
+- 空类型**不得**作为变量类型（见 [5.4](#54-local)）
 - 空类型**不得**作为字段类型（见 [3.9.1](#391-字段)）
 - 空类型**仅**用于函数返回、指针目标与变体状态载荷（见 [3.8.6](#386-变体)）
 
@@ -1851,12 +1793,12 @@ ConstructTargetType = BasicType | Type .
 
 #### 3.7.1 数组类型构造器
 
-**数组类型构造器**是构造数组类型的语法形式，数组类型是值类型（见 [3.4](#34-值类型)），用于表示固定长度的同类型元素序列，其格式如下：
+**数组类型构造器**是构造数组类型的语法形式，数组类型是引用类型（见 [3.5](#35-引用类型)），用于表示固定长度的同类型元素序列，其格式如下：
 
 ```ebnf
-ArrayTypeConstructor = "array(" Expression { "," Expression } ")" .
+ArrayTypeConstructor = "[" Expression { "," Expression } "]" ConstructTargetType .
 
-ArrayParameterExpansion = "array" "(" Name ":" Type ")" Type .
+ArrayParameterExpansion = "[" Name ":" Type "]" ConstructTargetType .
 ```
 
 其中：
@@ -1870,7 +1812,7 @@ ArrayParameterExpansion = "array" "(" Name ":" Type ")" Type .
 
 - **定义**元素类型为 `ConstructTargetType`（见 [3.7](#37-类型构造器)）
 - 数组大小**必须**为编译期可确定的值，**但**以下情况除外：
-    - 数组类型构造器出现在函数体中（见 [2.7.12](#2712-函数)）
+    - 数组类型构造器出现在函数体中（见 [2.6.12](#2612-函数)）
 - 数组大小是编译期元数据
     - 编译期元数据**必须**在编译器的编译产物中被剔除
 
@@ -1918,41 +1860,42 @@ ArrayParameterExpansion = "array" "(" Name ":" Type ")" Type .
 有关语法糖：
 
 - **定义**数组聚合语法糖为多维数组类型的简写形式
-    - `array(X) array(Y) T` 等价于 `array(X, Y) T`
+    - `[X] [Y] T` 等价于 `[X, Y] T`
     - 该语法糖可递归应用
 - **定义**数组参数展开语法糖为函数参数列表中数组类型的简写形式
-    - 其语法形式为 `array(Name: Type) T`
-    - 语法糖 `array(Name: Type) T` 等价于参数 `Name: Type`与 `pointer T`
+    - 其语法形式为 `[Name: Type] T`
+    - 语法糖 `[Name: Type] T` 等价于参数 `Name: Type`与 `&T`
         -  `Type` **必须为**基数类型（见 [3.2](#32-基本类型)）
         - 展开顺序**必须为**先指针后长度
-    - 上述语法糖**仅**适用于函数类型构造器（见 [3.7.3](#373-函数类型构造器)）与函数字面量（见 [2.7.12](#2712-函数)）的参数列表
+    - 上述语法糖**仅**适用于函数类型构造器（见 [3.7.3](#373-函数类型构造器)）与函数字面量（见 [2.6.12](#2612-函数)）的参数列表
     - **当**数组为多维数组**时**，**仅允许**展开第一维
-- 有关数组定义简写，见 [2.5](#25-标识符定义简写)
+- 数组参数 `list: [length]` **必须**绑定为单个指针参数与已有长度参数
+- 上述绑定**不得**新增数组对象、隐藏长度**或**描述符
 
 例如：
 
 ```novasharp
 // 合法：基本数组
-local arr: array(5) integer(4);
+local arr: [5] integer(4);
 
 // 合法：多维数组
-local matrix: array(3, 4) boolean;
-// 等价于：array(3) array(4) boolean
+local matrix: [3, 4] boolean;
+// 等价于：[3] [4] boolean
 
-// 合法：数组定义简写与数组参数展开语法糖叠加
-// 数组定义简写展开为 message: array(length: cardinal(4)) cardinal(1)
-fixed LogNote(message[length: cardinal(4)]: cardinal(1))
+// 合法：数组参数展开
+// 展开为 message: &cardinal(1) 与 length: cardinal(4)
+fixed LogNote: (message: [length: cardinal(4)] cardinal(1))
 {
 }
 
 // 合法：数组显式转指针
-local p: pointer integer(4) = arr as pointer integer(4);
+local p: &integer(4) = arr as &integer(4);
 
 // 合法：指针显式转定长数组
-local back: array(5) integer(4) = p as array(5) integer(4);
+local back: [5] integer(4) = p as [5] integer(4);
 
 // 非法：数组大小为负
-// local bad: array(-1) integer(4);
+// local bad: [-1] integer(4);
 // 错误：数组大小必须为非负整数
 ```
 
@@ -1961,7 +1904,7 @@ local back: array(5) integer(4) = p as array(5) integer(4);
 **指针类型构造器**是构造指针类型的语法形式，指针类型是值类型（见 [3.4](#34-值类型)），用于表示对内存地址的引用，其格式如下：
 
 ```ebnf
-PointerTypeConstructor = "pointer" .
+PointerTypeConstructor = "&" [ ConstructTargetType ] .
 ```
 
 有关指针类型：
@@ -1995,26 +1938,29 @@ PointerTypeConstructor = "pointer" .
 
 ```novasharp
 // 合法：基本指针
-local p: pointer integer(4);
+local target: integer(4) = 0;
+local p: &integer(4) = &target;
 
 // 合法：省略目标类型的指针
-local raw: pointer;
+local raw: &;
 
 // 合法：指针类型转换
-local pf: pointer float(4) = p as pointer float(4);
+local pf: &float(4) = p as &float(4);
 
 // 非法：省略目标类型的指针解引用
-// local pv: pointer;
+// local pv: &;
 // local x: integer(4) = *pv;
 // 错误：不得对省略目标类型的指针进行解引用
 ```
 
 #### 3.7.3 函数类型构造器
 
-**函数类型构造器**是构造函数类型的语法形式，函数类型是引用类型（见 [3.5](#35-引用类型)），用于描述调用方的调用行为，其格式如下：
+**函数类型构造器**是构造描述调用方调用行为的函数类型的语法形式。
+
+函数类型是引用类型（见 [3.5](#35-引用类型)）。
 
 ```ebnf
-FunctionTypeConstructor = "function" [ "(" [ ParameterList ] [ ";" CallingConventionExpression ] ")" ] .
+FunctionTypeConstructor = "(" [ ParameterList ] [ ";" CallingConventionExpression ] ")" [ ConstructTargetType ] .
 
 ParameterList = Parameters [ "," "wildcard" ] | "wildcard" .
 
@@ -2029,12 +1975,12 @@ CallingConventionExpression = Expression .
 - **定义** `CallingConventionExpression` 为调用约定表达式
     - 调用约定表达式是表达式（见 [4](#4-表达式)）
 - **定义** `wildcard` 为通配符标记，其**允许**匹配参数列表末尾的任意剩余实参
-    - 通配符标记是关键字（见 [2.6](#26-关键字)）
+    - 通配符标记是关键字（见 [2.5](#25-关键字)）
     - `wildcard` **必须**仅作为参数列表的最后一项
 
 > [!NOTE]
 > **默认值表达式是调用方行为**
-> 仅函数类型构造器支持默认值表达式；函数字面量（见 [2.7.12](#2712-函数)）不支持。
+> 仅函数类型构造器支持默认值表达式；函数字面量（见 [2.6.12](#2612-函数)）不支持。
 
 有关参数：
 
@@ -2043,8 +1989,10 @@ CallingConventionExpression = Expression .
     - 编译器**不得**校验 `wildcard` 匹配的剩余实参
 - `wildcard` **允许**单独出现，也**允许**跟在 `Parameters` 之后
 - `wildcard` **不得**出现在固定参数之前**或**中间
-- 参数名**必须**出现，**但**参数名在所在上下文中无用**时**允许省略
-    - 参数名需要为函数体绑定名称**时**，参数名**必须**出现（见 [8.1](#81-函数定义语法糖)）
+- 参数列表**必须**全部有名，**或**全部无名
+- **当**不存在预期函数类型**时**，参数名**必须**出现（见 [8.2](#82-参数)）
+- **当**存在预期函数类型**时**，无名参数的参数名**必须**由该预期函数类型按位置提供
+- 参数列表**不得**部分有名、部分无名
 - 调用约定表达式**不得**携带参数名，**且**与参数**必须**以分号 `;` 分隔
     - **当**参数列表为空**且**调用约定存在**时**，分号**必须**出现
 - 更多，见 [8.2](#82-参数)
@@ -2077,7 +2025,7 @@ CallingConventionExpression = Expression .
     - `F` 和 `L` 的调用约定相同
     - `F` 和 `L` 的返回值类型相同
 - 参数名的有无与默认值表达式**不得**参与类型相等
-- 引用标记 `&` **不是**独立类型，但属于函数类型契约，**必须**参与类型相等
+- 引用契约**不是**独立类型，但属于函数类型契约，**必须**参与类型相等
 - 编译期常量参数约定 `#` **必须**参与类型相等
 - 推断出的函数类型**必须**保留参数名；类型相等**不得**因此改变
 
@@ -2089,92 +2037,91 @@ CallingConventionExpression = Expression .
 - **禁止**函数类型之间的隐式转换
 - **当**函数类型之间显式转换**时**，编译器**应当**予以 Warning
 
-有关语法糖：
-
-- **定义**函数类型构造器括号省略语法糖为：**当**参数列表和调用约定可推断**且**未省略返回值类型**时**省略 `(...)` 部分
-- 有关数组参数展开语法糖，见 [3.7.1](#371-数组类型构造器)
-- 有关函数定义语法糖，见 [8.1](#81-函数定义语法糖)
-
 例如：
 
 ```novasharp
-// 合法：无名参数的类型
-local Callback: function(integer(4));
+// 合法：函数类型参数必须命名
+local Callback: (value: integer(4));
 
 // 合法：有名参数的类型
-local Named: function(value: integer(4));
+local Named: (value: integer(4));
 
 // 合法：返回整数
-local Safe: function() integer(4);
+local Safe: () integer(4);
 
 // 合法：携带默认值的参数必须携带参数名
-local WithDefault: function(value: integer(4) = 0) integer(4);
+local WithDefault: (value: integer(4) = 0) integer(4);
 
-// 合法：无名引用参数
-local WithRef: function(&integer(4));
+// 合法：引用参数必须命名
+local WithRef: (&value: integer(4));
 
 // 合法：有名引用参数
-local NamedRef: function(value: &integer(4));
+local NamedRef: (&value: integer(4));
 
-// 合法：无名编译期常量参数
-local CompileTime: function(#integer(4));
+// 合法：编译期常量参数必须命名
+local CompileTime: (#value: integer(4));
 
 // 合法：有名编译期常量参数
-local NamedCompileTime: function(#value: integer(4));
+local NamedCompileTime: (#value: integer(4));
 
 // 非法：编译期常量参数与普通参数的类型不同
-// local Bad: function(integer(4)) = CompileTime;
+// local Bad: (value: integer(4)) = CompileTime;
+// 错误：编译期常量参数与普通参数的类型不同
 
 // 定义：类 MyClass
+class MyClass
+{
+}
+
 // 合法：this 参数
-local WithThis: function(this: MyClass);
+local WithThis: (this: MyClass);
 
 // 合法：wildcard 单独作为最后一项
-local AnyArgs: function(wildcard);
+local AnyArgs: (wildcard);
 
 // 合法：wildcard 跟在固定参数之后
-local PrefixedAny: function(value: integer(4), wildcard);
+local PrefixedAny: (value: integer(4), wildcard);
 
 // 合法：固定参数前缀与调用约定
-local PrefixedAnyC: function(value: integer(4), wildcard; CDeclaration);
+local PrefixedAnyC: (value: integer(4), wildcard; CDeclaration);
 
 // 合法：显式调用约定
-local Cdecl: function(value: integer(4); CDeclaration);
+local Cdecl: (value: integer(4); CDeclaration);
 
 // 合法：空参数列表与调用约定
-local CdeclEmpty: function(; CDeclaration);
+local CdeclEmpty: (; CDeclaration);
 
-// 合法：将 function(wildcard) 类型转换为 function(boolean) 类型
-local Foo: function(value: boolean) = AnyArgs as function(boolean);
+// 合法：将 (wildcard) 类型转换为 (boolean) 类型
+local Foo: (value: boolean) = AnyArgs as (boolean);
 // 危险：该转换不校验目标签名
 
 // 合法：推断出的函数类型保留参数名
-fixed anotherFunction(a: integer(4)): integer(4)
+fixed anotherFunction: (a: integer(4)) integer(4)
 {
     return a;
 }
 
-local foo = anotherFunction as function(a: integer(4));
-// foo 的类型为 function(a: integer(4))
+local foo = anotherFunction as (a: integer(4));
+// foo 的类型为 (a: integer(4))
 
 // 非法：省略参数类型标注
-// local Bad: function(value);
+// local Bad: (value);
 // 错误：函数类型构造器的参数类型必须出现
 
 // 非法：无名参数携带默认值
-// local Bad: function(integer(4) = 0);
+// local Bad: (integer(4) = 0);
 // 错误：默认值表达式不得在参数名省略时出现
 
 // 非法：携带默认值表达式的参数后出现无默认值表达式的参数
-// local Bad: function(value: integer(4) = 0, flag: boolean) integer(4);
+// local Bad: (value: integer(4) = 0, flag: boolean) integer(4);
 // 错误：在有默认值参数后发现意外的无默认值参数
 
 // 非法：wildcard 不是最后一项
-// local Bad: function(wildcard, value: integer(4));
+// local Bad: (wildcard, value: integer(4));
 // 错误：wildcard 必须仅作为参数列表的最后一项
 
 // 非法：wildcard 位于参数中间
-// local Bad: function(value: integer(4), wildcard, flag: boolean);
+// local Bad: (value: integer(4), wildcard, flag: boolean);
 // 错误：wildcard 必须仅作为参数列表的最后一项
 ```
 
@@ -2182,10 +2129,10 @@ local foo = anotherFunction as function(a: integer(4));
 
 #### 3.8.1 类
 
-**类**是引用类型（见 [3.5](#35-引用类型)），无默认内存分配方式（见 [12.1](#121-内存分配)），支持单继承、多接口实现、多态和方法重写，其格式如下：
+**类**是引用类型（见 [3.5](#35-引用类型)），无默认内存管理方式（见 [12.2](#122-内存管理)），支持单继承、多接口实现、多态和方法重写，其格式如下：
 
 ```ebnf
-ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] Block .
+ClassDeclaration = { Attribute } { Modifier } "class" Name [ GenericParameters ] [ BaseList ] Block .
 ```
 
 其中：
@@ -2201,33 +2148,31 @@ ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] 
 有关类声明：
 
 - 修饰符列表**必须**位于 `class` 之前
-- 类声明的修饰符列表**必须仅**包含：
-    - 可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-    - `sealed` 修饰符（见 [9.10](#910-sealed-修饰符)）
-    - `abstract` 修饰符（见 [9.9](#99-abstract-修饰符)）
-    - `static` 修饰符（见 [9.14](#914-static-修饰符)）
+- 类声明的修饰符列表**必须仅**包含如下：
+    - 可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
+    - `sealed` 修饰符（见 [9.9](#99-sealed-修饰符)）
+    - `abstract` 修饰符（见 [9.8](#98-abstract-修饰符)）
+    - `static` 修饰符（见 [9.13](#913-static-修饰符)）
 - 类声明体**必须**为声明序列体（见 [5.1](#51-代码块)）
-- 类声明体**必须仅**直接包含：
+- 类声明体**必须仅**直接包含如下：
     - 字段定义（见 [3.9.1](#391-字段)）
     - 扩展声明（见 [3.9.3](#393-扩展)）
-    - 模块声明，且该模块**仅**用于标识符整理（见 [7](#7-模块)）
 
 有关成员：
 
-- 类成员**必须仅**支持：
-    - 可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-    - `virtual` 修饰符（仅方法，见 [9.11](#911-virtual-修饰符)）
-    - `override` 修饰符（仅方法，见 [9.12](#912-override-修饰符)）
-    - `static` 修饰符（见 [9.14](#914-static-修饰符)）
+- 类成员**必须仅**支持如下：
+    - 可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
+    - `virtual` 修饰符（仅方法，见 [9.10](#910-virtual-修饰符)）
+    - `override` 修饰符（仅方法，见 [9.11](#911-override-修饰符)）
+    - `static` 修饰符（见 [9.13](#913-static-修饰符)）
     - 成员自身支持的其它修饰符
-- 类声明体内**不得**定义变量（见 [5.3](#53-local)）
+- 类声明体内**不得**定义变量（见 [5.4](#54-local)）
 
 有关内存布局：
 
-- 以下成员**不得**进入内存布局：
-    - `static` 成员（见 [9.14](#914-static-修饰符)）
-    - 方法（见 [8.4](#84-方法)）
-    - 访问器（见 [3.9.2](#392-访问器)）
+- 类实例的内存布局**必须仅**包含类及其基类的字段
+- 扩展成员属于行为成员
+- 布局成员为字段与 `fixed` 字段
 - 类实例**必须**携带类型信息和虚表
 - 有关全程序去虚化与元数据最小化，见 [14.3.2](#1432-编译优化总则)
 
@@ -2243,35 +2188,36 @@ ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] 
 
 有关构造函数：
 
-- **定义**构造函数为名为 `Construct`、返回值类型为空类型的方法
-- **定义**静态构造函数为名为 `Construct`、返回值类型为空类型、参数列表为空**且**以 `static` 修饰的常量（见 [9.14](#914-static-修饰符)）
+- **定义**构造函数为名为 `construct`、返回值类型为空类型的构造操作定义
+- **定义**静态构造函数为名为 `construct`、返回值类型为空类型、参数列表为空**且**以 `static` 修饰的构造操作定义（见 [9.13](#913-static-修饰符)）
 - **当**基类构造函数参数列表非空**或**函数体非空**时**，构造函数**必须**于第一条语句调用基类构造函数
 - **当**基类构造函数参数列表非空**或**函数体非空**时**，类**不得**省略构造函数
-- 成员初始化**必须**跟随实例的内存分配方式，**不得**指定独立内存分配方式
+- 成员初始化**必须**跟随实例的内存管理方式，**不得**指定独立内存管理方式
 
 有关析构函数：
 
-- **定义**析构函数为名为 `Destruct`、返回值类型为空类型、参数列表为空的方法
-- 析构函数**允许**抛出
-- **当**析构函数抛出**时**，其**必须**终止执行，**且**其后的销毁指令**不得**执行（见 [5.11.3](#5113-throw-语句)）
-- **当**析构函数未完成**时**，其实例的堆存储**不得**被释放
-- **当**实例为作用域存储期**时**，其存储**必须**随栈指针恢复而释放（见 [12.1](#121-内存分配)）
+- **定义**析构函数为名为 `destruct`、返回值类型为空类型、参数列表为空的析构操作定义
+- 析构函数中的 `throw` 适用 [5.12.3](#5123-throw-语句) 的位置规则
+- **当**析构函数未完成**时**，其实例的存储**不得**被显式释放
+- **当**实例为作用域存储期**时**，其存储**必须**随栈指针恢复而释放（见 [12.2](#122-内存管理)）
 
-有关特殊身份：
+有关自动调用：
 
-- 实例构造函数与析构函数**必须**为方法（见 [8.4](#84-方法)）
-- 实例构造函数与析构函数与普通方法的唯一区别为：在构造/析构时被自动调用
-- **当**其所属类型可被构造**或**销毁**时**，实例构造函数与析构函数**必须**具有特殊身份；**否则**它们是普通方法
+- 实例构造函数与析构函数**必须**为构造操作定义**或**析构操作定义（见 [4.10.1](#4101-操作定义)）
+- 实例构造函数与析构函数与普通操作定义的唯一区别为：在构造/析构时被自动调用
+- **当**其所属类型可被构造**或**销毁**时**，实例构造函数与析构函数**必须**被自动调用；**否则**它们不是构造函数/析构函数
 
 有关语法糖：
 
 - **定义**默认构造函数语法糖为：**当**类**不为**抽象类**且**未声明任何构造函数**且**不存在参数列表非空**或**函数体非空的基类构造函数**时**隐式创建具有如下**所有**特性的空构造函数：
-    - 名称为 `Construct`
+    - 名称为 `construct`
+    - 以 `operate` 声明
     - 返回值类型为空类型
     - `this` 参数的类型为该类
     - 参数列表为空，调用约定为 `CallingConvention.PlatformDefault`
-- **定义**默认析构函数语法糖为当类未声明任何析构函数**且**该类支持析构函数**时**隐式创建具有如下**所有**特性的空析构函数：
-    - 名称为 `Destruct`
+- **定义**默认析构函数语法糖为**当**类未声明任何析构函数**且**该类支持析构函数**时**隐式创建具有如下**所有**特性的空析构函数：
+    - 名称为 `destruct`
+    - 以 `operate` 声明
     - 返回值类型为空类型
     - `this` 参数的类型为该类
     - 参数列表为空，调用约定为 `CallingConvention.PlatformDefault`
@@ -2281,31 +2227,31 @@ ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] 
 - 一个类**必须最多**继承一个类
 - 继承目标**必须为**未声明 `sealed` 的类
 - **定义**基类为被继承的类
-- **定义** `base` 为访问基类成员的标识符
-    - `base` 是关键字（见 [2.6](#26-关键字)）
+- **定义** `base` 为访问基类成员和调用基类构造的标识符
+    - `base` 是关键字（见 [2.5](#25-关键字)）
     - **当** `base` 被遮蔽**时**，**允许**使用 `@base` 访问（见 [2.4](#24-标识符)）
     - **当**无歧义**时**，**允许**省略 `base`
+- `base` 后接实参列表**必须**为基类构造调用
+- 基类构造调用**必须仅**出现在 `construct` 操作定义中
 - 沿继承链向上访问的基类成员基础可访问性**必须**大于等于 `protected`
 
 有关继承列表：
 
 - **当**包含接口**时**，**必须**实现目标接口（见 [3.8.3](#383-接口)）
 - **当**包含类**时**，**必须**继承目标类
-- 实现非空接口**时**，类体内**必须**提供一个**或**多个扩展块，共同实现全部接口成员（见 [3.9.3](#393-扩展)）
+- **当**实现非空接口**时**，类体内**必须**提供一个**或**多个扩展块，共同实现全部接口成员（见 [3.9.3](#393-扩展)）
 - 继承列表**不得**包含当前类自身
-- 泛型类被继承或实现**时****必须**经单态化表达式提供泛型实参（见 [10.2](#102-单态化表达式)）
+- **当**泛型类被继承或实现**时****必须**经单态化表达式提供泛型实参（见 [10.2](#102-单态化表达式)）
 
 有关方法重写：
 
-- 重写基类虚方法**必须**使用 `override` 修饰符（见 [9.12](#912-override-修饰符)）
+- 重写基类虚方法**必须**使用 `override` 修饰符（见 [9.11](#911-override-修饰符)）
 - 重写方法**必须**满足如下**所有**条件：
     - 沿继承链往上**不得**出现被密封的、重写同一虚方法的方法
     - 名称与被重写方法相同
     - 类型与被重写方法相同，**但**以下情况除外：
         - `this` 参数的目标类型**允许**协变替换
-    - 行为限定修饰符均无、相同或更少
     - 行为激活修饰符均无、相同或更多
-    - 优化修饰符均无或相同
     - 可访问性大于等于被重写方法
     - `this` 参数在参数列表中的出现位置相同
 
@@ -2314,6 +2260,7 @@ ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] 
 - **当**通过基类或接口类型的标识符调用虚方法**时**，**必须**执行该标识符所承载实例的实际类型的最具体重写方法
 - **当**通过 `base` 访问成员**时**，**必须**执行基类中的实现，**不得**触发动态分派（见 [4.4.1](#441-成员访问表达式)）
 - **当**调用非虚方法**时**，**必须**执行标识符声明类型中的方法
+- **当**通过接口类型调用方法契约**时**，**必须**执行实现类型中实现该契约的方法
 
 有关类型转换：
 
@@ -2337,7 +2284,7 @@ abstract class Animal
 {
     extension
     {
-        public virtual fixed Speak(this: Animal)
+        public virtual fixed Speak: (this: Animal)
         {
 
         }
@@ -2345,11 +2292,12 @@ abstract class Animal
 }
 
 // 合法：继承与重写
+// 定义：class Cat
 class Cat: Animal
 {
     extension
     {
-        public override fixed Speak(this: Cat)
+        public override fixed Speak: (this: Cat)
         {
             // 合法：绕过分派，调用基类方法
             base.Speak();
@@ -2362,7 +2310,7 @@ sealed class Ragdoll: Cat
 {
     extension
     {
-        public override fixed Speak(this: Ragdoll)
+        public override fixed Speak: (this: Ragdoll)
         {
 
         }
@@ -2370,13 +2318,14 @@ sealed class Ragdoll: Cat
 }
 
 // 合法：隐式继承 Object
+// 定义：class Simple
 class Simple
 {
 
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：动态分派
     local animal: Animal = Cat();
@@ -2389,6 +2338,9 @@ fixed Main(): integer(4)
 // class Bad: Ragdoll { }
 // 错误：不得继承 sealed 类
 
+// 定义：泛型类 Box
+class Box<T> { }
+
 // 非法：未提供泛型实参
 // class Bad: Box { }
 // 错误：泛型类被继承时必须提供泛型实参
@@ -2398,7 +2350,7 @@ fixed Main(): integer(4)
 // {
 //     extension
 //     {
-//         public override fixed Speak: function(this: Bad) integer(4) { return 0; }
+//         public override fixed Speak: (this: Bad) integer(4) { return 0; }
 //     }
 // }
 // 错误：重写方法类型必须与被重写方法相同
@@ -2413,10 +2365,10 @@ fixed Main(): integer(4)
 
 #### 3.8.2 结构体
 
-**结构体**是值类型（见 [3.4](#34-值类型)），无默认内存分配方式（见 [12.1](#121-内存分配)），其格式如下：
+**结构体**是值类型（见 [3.4](#34-值类型)），无默认内存管理方式（见 [12.2](#122-内存管理)），其格式如下：
 
 ```ebnf
-StructureDeclaration = { Modifier } "structure" Name [ GenericParameters ] Block .
+StructureDeclaration = { Attribute } { Modifier } "structure" Name [ GenericParameters ] Block .
 ```
 
 其中：
@@ -2430,32 +2382,30 @@ StructureDeclaration = { Modifier } "structure" Name [ GenericParameters ] Block
 有关结构体声明：
 
 - 修饰符列表**必须**位于 `structure` 之前
-- 结构体声明的修饰符列表**必须仅**包含：
-    - 可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-    - `aligned(N)` 修饰符（见 [9.13](#913-alignedn-修饰符)）
+- 结构体声明的修饰符列表**必须仅**包含如下：
+    - 可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
+    - `aligned(N)` 修饰符（见 [9.12](#912-alignedn-修饰符)）
 - 结构体**不得**携带继承列表
 - 结构体声明体**必须**为声明序列体（见 [5.1](#51-代码块)）
-- 结构体声明体**必须仅**直接包含：
+- 结构体声明体**必须仅**直接包含如下：
     - 字段定义（见 [3.9.1](#391-字段)）
     - 扩展声明（见 [3.9.3](#393-扩展)）
-    - 模块声明，且该模块**仅**用于标识符整理（见 [7](#7-模块)）
 
 有关成员：
 
-- 结构体成员**必须仅**支持：
-    - 可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-    - `aligned(N)` 修饰符（见 [9.13](#913-alignedn-修饰符)）
-    - `static` 修饰符（见 [9.14](#914-static-修饰符)）
+- 结构体成员**必须仅**支持如下：
+    - 可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
+    - `aligned(N)` 修饰符（见 [9.12](#912-alignedn-修饰符)）
+    - `static` 修饰符（见 [9.13](#913-static-修饰符)）
     - 成员自身支持的其它修饰符
-- 结构体成员**不得**以 `virtual` 修饰（见 [9.11](#911-virtual-修饰符)）
-- 结构体声明体内**不得**定义变量（见 [5.3](#53-local)）
+- 结构体成员**不得**以 `virtual` 修饰（见 [9.10](#910-virtual-修饰符)）
+- 结构体声明体内**不得**定义变量（见 [5.4](#54-local)）
 
 有关内存布局：
 
-- 以下成员**不得**进入内存布局：
-    - `static` 成员（见 [9.14](#914-static-修饰符)）
-    - 方法（见 [8.4](#84-方法)）
-    - 访问器（见 [3.9.2](#392-访问器)）
+- 结构体实例的内存布局**必须仅**包含结构体声明体直接声明的字段
+- 扩展成员属于行为成员
+- 布局成员为字段与 `fixed` 字段
 - 结构体**不得**携带虚表**或**运行时类型标识
 - 结构体内存**必须**严格按照成员定义顺序布局
 - 结构体声明的 `aligned(N)` 仅改变字段的默认对齐与偏移计算，**不得**改变字段顺序
@@ -2484,26 +2434,28 @@ StructureDeclaration = { Modifier } "structure" Name [ GenericParameters ] Block
 - **当**初始化**时**，**必须**计算成员的初始化表达式，**并**将成员赋值为各自的初始化值
 - 编译器**必须**调整初始化顺序
     - **当**上述调整失败**时**，编译器**必须**报 Warning
-- 成员初始化**必须**跟随实例的内存分配方式，**不得**指定独立内存分配方式
+- 成员初始化**必须**跟随实例的内存管理方式，**不得**指定独立内存管理方式
 
 有关构造函数：
 
-- **定义**构造函数为名为 `Construct`、返回值类型为空类型的方法
+- **定义**构造函数为名为 `construct`、返回值类型为空类型的构造操作定义
 
 有关析构函数：
 
-- **定义**析构函数为名为 `Destruct`、返回值类型为空类型、参数列表为空的方法
+- **定义**析构函数为名为 `destruct`、返回值类型为空类型、参数列表为空的析构操作定义
 - 有关析构函数的行为，见 [3.8.1](#381-类)
 
 有关语法糖：
 
 - **定义**默认构造函数语法糖为：**当**结构体未声明任何构造函数**时**隐式创建具有如下**所有**特性的空构造函数：
-    - 名称为 `Construct`
+    - 名称为 `construct`
+    - 以 `operate` 声明
     - 返回值类型为空类型
     - `this` 参数的类型为该结构体
     - 参数列表为空，调用约定为 `CallingConvention.PlatformDefault`
-- **定义**默认析构函数语法糖为当结构体未声明任何析构函数**时**隐式创建具有如下**所有**特性的空析构函数：
-    - 名称为 `Destruct`
+- **定义**默认析构函数语法糖为**当**结构体未声明任何析构函数**时**隐式创建具有如下**所有**特性的空析构函数：
+    - 名称为 `destruct`
+    - 以 `operate` 声明
     - 返回值类型为空类型
     - `this` 参数的类型为该结构体
     - 参数列表为空，调用约定为 `CallingConvention.PlatformDefault`
@@ -2512,6 +2464,7 @@ StructureDeclaration = { Modifier } "structure" Name [ GenericParameters ] Block
 
 ```novasharp
 // 合法：基本结构体
+// 定义：structure Vector2D
 structure Vector2D
 {
     public X: float(4) = 0;
@@ -2527,31 +2480,34 @@ aligned(0) structure Compact
 }
 
 // 合法：对齐修饰
+// 定义：structure CEFHeader
 structure CEFHeader
 {
-    public Identifier[4]: integer(1);
+    public Identifier: [4] integer(1);
     public Type: integer(1);
     public Arch: integer(2);
-    public Offset: pointer integer(1);
+    public Offset: &integer(1);
     public aligned(4) Length: integer(4);
 }
 
 // 合法：泛型结构体
+// 定义：structure Box
 structure Box<T>
 {
     public Value: T;
 }
 
 // 合法：值类型方法，this 参数必须为引用
+// 定义：structure Counter
 structure Counter
 {
-    private _count: integer(4);
+    private count: integer(4);
 
     extension
     {
-        public fixed Increment(this: &Counter)
+        public fixed Increment: (&this: Counter)
         {
-            this._count = this._count + 1;
+            this.count = this.count + 1;
         }
     }
 }
@@ -2565,7 +2521,7 @@ structure Counter
 // {
 //     extension
 //     {
-//         public virtual fixed Foo: function(this: &Bad) { }
+//         public virtual fixed Foo: (&this: Bad) { }
 //     }
 // }
 // 错误：结构体成员不得以 virtual 修饰
@@ -2576,7 +2532,7 @@ structure Counter
 **接口**是对扩展内容的 API 契约，必须仅被 `class` 实现，其格式如下：
 
 ```ebnf
-InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ BaseList ] Block .
+InterfaceDeclaration = { Attribute } { Modifier } "interface" Name [ GenericParameters ] [ BaseList ] Block .
 ```
 
 其中：
@@ -2592,34 +2548,30 @@ InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ Bas
 有关接口声明：
 
 - 修饰符列表**必须**位于 `interface` 之前
-- 接口的修饰符列表**必须仅**包含可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
+- 接口的修饰符列表**必须仅**包含可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
 - 接口声明体**必须**为声明序列体（见 [5.1](#51-代码块)）
 - 接口声明体**不得**包含扩展声明；接口成员直接声明为契约（见 [3.9.3](#393-扩展)）
 
 有关成员：
 
 - **定义**接口成员为实现契约，不产生运行时实体
-- 接口声明体**必须仅**包含：
-    - 常量定义（见 [5.4](#54-fixed)），**且**常量**不得**被初始化
+- 接口声明体**必须仅**包含如下：
+    - 函数常量定义（见 [5.5](#55-fixed)），**且**该函数常量**必须**为方法契约
     - 访问器定义（见 [3.9.2](#392-访问器)）
-    - 运算符定义（见 [4.9](#49-运算符)）
-    - 模块声明，且该模块**仅**用于标识符整理，**且**其体内**不得**约定字段（见 [7](#7-模块)）
-- 接口成员**不得**以 `static` 修饰（见 [9.14](#914-static-修饰符)）
-- 接口成员**必须**显式声明 `public`（见 [9.2](#92-public-修饰符)）
+    - 操作定义（见 [4.10.1](#4101-操作定义)）
+- 接口成员**不得**以 `static` 修饰（见 [9.13](#913-static-修饰符)）
+- 接口成员**必须**显式声明 `public`（见 [9.3](#93-public-修饰符)）
     - **当**省略基础可访问性修饰符**时**，编译器**必须**报错
     - 接口中的运算符契约除外；其基础可访问性**必须为** `public`，且**不得**携带可访问性修饰符
 
-有关常量：
+有关函数常量：
 
-- 接口值常量**必须**为实例契约成员
-- 接口值常量**不得**被初始化
-- 接口值常量**必须**以 `fixed` 声明
-- 接口值常量**不得**以 `static` 修饰
-- 接口值常量**必须**通过接口实例访问
-- 接口值常量**必须**按运行期类型派发
-- 接口函数常量**必须**为方法
-- 接口函数常量**必须**携带 `this` 参数
-- 接口常量**不得**进入实例内存布局
+- 接口函数常量**必须**为方法契约
+- 方法契约**允许**直接声明于接口声明体
+- 接口函数常量**允许**省略 `this` 参数
+- 省略的 `this` 参数**必须**插入为参数列表首位
+- 省略的 `this` 参数类型**必须为**接口类型
+- **当**方法契约显式声明 `this` 参数**时**，其类型**必须为**接口类型
 
 有关实现：
 
@@ -2636,16 +2588,15 @@ InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ Bas
     - 种类相同
     - 类型相同，**但**以下情况除外：
         - `this` 参数的目标类型**允许**协变替换
-    - 行为限定修饰符均无、相同或更少
     - 行为激活修饰符均无、相同或更多
-    - 优化修饰符均无或相同
     - 可访问性大于等于接口成员
     - 方法的 `this` 参数在参数列表中的出现位置相同
     - 访问器的成员相同或更多
     - 访问器的成员可访问性大于等于接口访问器成员
-    - 接口值常量的实现**必须**为 `fixed`
-    - 接口值常量的实现**不得**为 `static fixed`
-    - 接口函数常量的实现**必须**为方法
+    - 接口方法契约的实现**必须**为方法
+    - 实现方法**允许**省略 `this` 参数
+    - 实现方法省略的 `this` 参数类型**必须为**实现类型
+    - **当**接口方法契约的显式 `this` 不在首位**时**，实现**不得**省略 `this`
 
 有关空接口：
 
@@ -2658,7 +2609,7 @@ InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ Bas
     - 被继承接口的成员成为当前接口成员
     - 实现当前接口的类实例可被以被继承接口类型承载
 - 继承列表**不得**包含当前接口自身
-- 泛型接口被继承或实现**时****必须**经单态化表达式提供泛型实参（见 [10.2](#102-单态化表达式)）
+- **当**泛型接口被继承或实现**时****必须**经单态化表达式提供泛型实参（见 [10.2](#102-单态化表达式)）
 
 有关类型转换：
 
@@ -2672,16 +2623,18 @@ InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ Bas
 
 ```novasharp
 // 合法：泛型接口
+// 定义：interface IValue
 interface IValue<T>
 {
-    public fixed Get(this: IValue<T>): T;
+    public fixed Get: (this: IValue<T>) T;
     public accessor Value: T { get; }
 }
 
 // 合法：继承接口
-interface IArray<T>: IValue<pointer T>
+// 定义：interface IArray
+interface IArray<T>: IValue<&T>
 {
-    public fixed Length(this: IArray<T>): integer(8);
+    public fixed Length: (this: IArray<T>) integer(8);
 }
 
 // 定义：类 Box
@@ -2692,7 +2645,7 @@ class Box: IValue<integer(4)>
 
     extension
     {
-        public fixed Get(this: Box): integer(4)
+        public fixed Get: (this: Box) integer(4)
         {
             return Data;
         }
@@ -2705,6 +2658,7 @@ class Box: IValue<integer(4)>
 local value: IValue<integer(4)> = Box();
 
 // 合法：空接口不要求扩展块
+// 定义：interface Empty
 interface Empty { }
 class EmptyBox: Empty { }
 
@@ -2726,21 +2680,14 @@ class EmptyBox: Empty { }
 // 非法：接口成员以 static 修饰
 // interface Bad
 // {
-//     public static fixed Value: function() integer(4);
+//     public static fixed Value: () integer(4);
 // }
 // 错误：接口成员不得以 static 修饰
-
-// 非法：接口成员被初始化
-// interface Bad
-// {
-//     public fixed Value: integer(4) = 0;
-// }
-// 错误：接口内的常量不得被初始化
 
 // 非法：实现成员位于扩展块之外
 // class Bad: IValue<integer(4)>
 // {
-//     public fixed Get: function(this: Bad) integer(4) { return 0; }
+//     public fixed Get: (this: Bad) integer(4) { return 0; }
 // }
 // 错误：接口成员必须在类型体扩展块中实现
 ```
@@ -2750,7 +2697,7 @@ class EmptyBox: Empty { }
 **枚举**是值类型（见 [3.4](#34-值类型)），提供标识符与底层类型值的映射，其格式如下：
 
 ```ebnf
-EnumerationDeclaration = { Modifier } "enumeration" Name ":" BasicType "{" { EnumerationMemberDeclaration | ExtensionDeclaration } "}" .
+EnumerationDeclaration = { Attribute } { Modifier } "enumeration" Name ":" BasicType "{" { EnumerationMemberDeclaration | ExtensionDeclaration } "}" .
 
 EnumerationMemberDeclaration = Name "=" Expression ";" .
 ```
@@ -2769,7 +2716,7 @@ EnumerationMemberDeclaration = Name "=" Expression ";" .
 有关枚举声明：
 
 - 修饰符列表**必须**位于 `enumeration` 之前
-- 有关可访问性修饰符，见 [9.1](#91-可访问性修饰符)
+- 有关可访问性修饰符，见 [9.2](#92-可访问性修饰符)
 - 底层类型**不得**省略
 - 枚举**不得**携带泛型参数（见 [10.1](#101-泛型参数)）
 - 枚举的体**必须**为类型体（见 [5.1](#51-代码块)）
@@ -2796,12 +2743,13 @@ EnumerationMemberDeclaration = Name "=" Expression ";" .
 
 - 枚举的短形式为 `Name`（见 [3.8.5](#385-类型名省略语法糖)）
 - 调用约定表达式**允许**作为枚举的目标类型来源（见 [3.7.3](#373-函数类型构造器)）
-- 有关值相等模式目标类型，见 [5.10.7](#5107-match-语句)
+- 有关值相等模式目标类型，见 [5.11.7](#5117-match-语句)
 
 例如：
 
 ```novasharp
 // 合法：基本枚举
+// 定义：enumeration Status
 enumeration Status: integer(4)
 {
     Pending = 0;
@@ -2810,7 +2758,7 @@ enumeration Status: integer(4)
 
     extension
     {
-        public fixed IsDone(this: &Status): boolean
+        public fixed IsDone: (&this: Status) boolean
         {
             return this == Status.Completed;
         }
@@ -2874,15 +2822,15 @@ local another: Status = 2 as Status;
 
 - **定义**目标类型为由上下文提供的期望类型
 - 目标类型**必须**由以下之一给出：
-    - 显式类型标注的变量、常量、字段定义（见 [5.3](#53-local)、[5.4](#54-fixed)、[3.9.1](#391-字段)）
-    - 显式类型标注的堆分配定义（见 [5.5](#55-heap)）
-    - 赋值**或**复合赋值的目标（见 [5.8](#58-赋值语句)）
-    - 函数、方法、运算符、函数字面量的参数（见 [8.2](#82-参数)、[2.7.12](#2712-函数)）
-    - 函数、方法、运算符、函数字面量的返回类型（见 [5.11.2](#5112-return-语句)）
+    - 显式类型标注的变量、常量、字段定义（见 [5.4](#54-local)、[5.5](#55-fixed)、[3.9.1](#391-字段)）
+    - 显式类型标注的定义
+    - 赋值**或**复合赋值的目标（见 [5.10](#510-赋值语句)）
+    - 函数、方法、运算符、函数字面量的参数（见 [8.2](#82-参数)、[2.6.12](#2612-函数)）
+    - 函数、方法、运算符、函数字面量的返回类型（见 [5.12.2](#5122-return-语句)）
     - 参数默认值（见 [8.2](#82-参数)）
     - `as` 的目标类型（见 [4.3](#43-类型转换表达式)）
-    - `??` 的右侧续体（见 [4.9.28](#4928-空值合并表达式)）
-    - `match` 的匹配目标（见 [5.10.7](#5107-match-语句)）
+    - `??` 的右侧续体（见 [4.9.28](#4928-决策表达式)）
+    - `match` 的匹配目标（见 [5.11.7](#5117-match-语句)）
     - 成员构造的成员值表达式（见 [4.7](#47-成员构造表达式)）
 
 有关短形式：
@@ -2926,7 +2874,7 @@ enumeration Status: integer(4)
 local current: Status = Pending;
 
 // 合法：目标类型由返回类型给出
-fixed GetDefault(): Status
+fixed GetDefault: () Status
 {
     return Pending;
 }
@@ -2940,10 +2888,10 @@ fixed GetDefault(): Status
 
 #### 3.8.6 变体
 
-**变体**是值类型（见 [3.4](#34-值类型)），用于表示不同状态的值，无默认内存分配方式（见 [12.1](#121-内存分配)），其格式如下：
+**变体**是值类型（见 [3.4](#34-值类型)），用于表示不同状态的值，无默认内存管理方式（见 [12.2](#122-内存管理)），其格式如下：
 
 ```ebnf
-VariantDeclaration = { Modifier } "variant" Name [ GenericParameters ] "{" { VariantMemberDeclaration | ExtensionDeclaration } "}" .
+VariantDeclaration = { Attribute } { Modifier } "variant" Name [ GenericParameters ] "{" { VariantMemberDeclaration | ExtensionDeclaration } "}" .
 
 VariantMemberDeclaration = Name [ ":" Type ] ";" .
 ```
@@ -2960,7 +2908,7 @@ VariantMemberDeclaration = Name [ ":" Type ] ";" .
 有关变体声明：
 
 - 修饰符列表**必须**位于 `variant` 之前
-- 有关可访问性修饰符，见 [9.1](#91-可访问性修饰符)
+- 有关可访问性修饰符，见 [9.2](#92-可访问性修饰符)
 - 变体的体**必须**为类型体（见 [5.1](#51-代码块)）
 - 变体的类型体**允许**包含扩展块（见 [3.9.3](#393-扩展)）
 
@@ -2971,7 +2919,9 @@ VariantMemberDeclaration = Name [ ":" Type ] ";" .
 - 状态**必须仅**包含零个或一个载荷
 - **允许**状态省略 `:`，以表示无载荷
 - **当**状态不携带载荷**时**，状态成员**必须**表现为该状态的变体实例
-- **当**状态携带载荷**时**，状态**必须**经成员构造表达式构造（见 [4.7](#47-成员构造表达式)）
+- **当**状态携带载荷**且**载荷类型为非空类型**时**，状态**必须**经成员构造表达式构造（见 [4.7](#47-成员构造表达式)）
+- **当**状态载荷类型为空类型**时**，该状态为无载荷状态
+- 无载荷状态**不得**经成员构造表达式构造
 
 > [!NOTE]
 > **无载荷状态与枚举成员的辨析**
@@ -2994,6 +2944,8 @@ VariantMemberDeclaration = Name [ ":" Type ] ";" .
 
 有关实例相等：
 
+- `==` 与 `!=` 是变体的语言内置重载
+
 - **判定**变体实例 `F` 与变体实例 `L` 相等，**当且仅当**满足如下**所有**条件：
     - `F` 和 `L` 的类型相同
     - `F` 和 `L` 的状态相同
@@ -3011,6 +2963,7 @@ VariantMemberDeclaration = Name [ ":" Type ] ";" .
 
 ```novasharp
 // 合法：基本变体
+// 定义：variant Status
 variant Status
 {
     Idle;
@@ -3019,7 +2972,7 @@ variant Status
 
     extension
     {
-        public fixed IsDone(this: &Status): boolean
+        public fixed IsDone: (&this: Status) boolean
         {
             return this == Status.Done;
         }
@@ -3027,6 +2980,7 @@ variant Status
 }
 
 // 合法：泛型变体
+// 定义：variant Outcome
 variant Outcome<TError>
 {
     Ok;
@@ -3034,6 +2988,7 @@ variant Outcome<TError>
 }
 
 // 合法：无载荷状态
+// 定义：variant Phase
 variant Phase
 {
     Idle;
@@ -3041,7 +2996,7 @@ variant Phase
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：实例化并赋值
     local s: Status = Status.Loading(50);
@@ -3075,10 +3030,10 @@ fixed Main(): integer(4)
 
 #### 3.8.7 共同体
 
-**共同体**是值类型（见 [3.4](#34-值类型)），用于以不同方式访问同一块内存，无默认内存分配方式（见 [12.1](#121-内存分配)），其格式如下：
+**共同体**是值类型（见 [3.4](#34-值类型)），用于以不同方式访问同一块内存，无默认内存管理方式（见 [12.2](#122-内存管理)），其格式如下：
 
 ```ebnf
-UnionDeclaration = { Modifier } "union" Name [ GenericParameters ] "{" { UnionMemberDeclaration | ExtensionDeclaration } "}" .
+UnionDeclaration = { Attribute } { Modifier } "union" Name [ GenericParameters ] "{" { UnionMemberDeclaration | ExtensionDeclaration } "}" .
 
 UnionMemberDeclaration = { Modifier } Name ":" Type ";" .
 ```
@@ -3095,14 +3050,14 @@ UnionMemberDeclaration = { Modifier } Name ":" Type ";" .
 有关共同体声明：
 
 - 修饰符列表**必须**位于 `union` 之前
-- 有关可访问性修饰符，见 [9.1](#91-可访问性修饰符)
+- 有关可访问性修饰符，见 [9.2](#92-可访问性修饰符)
 - 共同体的体**必须**为类型体（见 [5.1](#51-代码块)）
 - 共同体的类型体**允许**包含扩展块（见 [3.9.3](#393-扩展)）
 
 有关成员：
 
 - 有关成员种类，见 [3.9.1](#391-字段)
-- 成员**必须仅**支持 `aligned(N)` 修饰符（见 [9.13](#913-alignedn-修饰符)）
+- 成员**必须仅**支持 `aligned(N)` 修饰符（见 [9.12](#912-alignedn-修饰符)）
 - 修饰符列表**必须**位于成员名之前
 - 成员**不得**携带初值
 - 共同体**不得**包含访问器（见 [3.9.2](#392-访问器)）
@@ -3121,7 +3076,7 @@ UnionMemberDeclaration = { Modifier } Name ":" Type ";" .
 - 共同体成员**必须**以基础起始点为偏移基准
 - **定义**成员偏移为成员相对于基础起始点的偏移
 - 每个成员**必须**具有成员偏移：
-    - 未声明 `aligned(N)` **时**，成员偏移**必须为** 0
+    - **当**未声明 `aligned(N)` **时**，成员偏移**必须为** 0
     - **当**成员声明 `aligned(N)` **时**，成员偏移**必须为** N
 - **定义**共同体大小为各成员的成员偏移与大小之和的最大值
 
@@ -3135,7 +3090,7 @@ UnionMemberDeclaration = { Modifier } Name ":" Type ";" .
 
 - 共同体的短形式为 `Name(Expression)`（见 [3.8.5](#385-类型名省略语法糖)）
 - 共同体成员的读取**必须**经实例的成员访问表达式进行（见 [4.4.1](#441-成员访问表达式)）
-- 有关值相等模式目标类型，见 [5.10.7](#5107-match-语句)
+- 有关值相等模式目标类型，见 [5.11.7](#5117-match-语句)
 
 例如：
 
@@ -3147,21 +3102,24 @@ structure Color
 }
 
 // 合法：基本共同体
+// 定义：union Pixel
 union Pixel
 {
     RGBA: Color;
     Packed: cardinal(4);
-    Channels[4]: integer(1);
+    Channels: [4] integer(1);
 }
 
 // 合法：成员偏移
+// 定义：union AlignedBuffer
 union AlignedBuffer
 {
     Header: integer(1);
-    aligned(8) Payload[64]: integer(1);
+    aligned(8) Payload: [64] integer(1);
 }
 
 // 合法：共同体嵌入结构体
+// 定义：structure Frame
 structure Frame
 {
     public PixelData: Pixel;
@@ -3223,12 +3181,14 @@ interface MyInterface
 }
 
 // 合法：类继承一个类并实现一个接口
+// 定义：class MyClass
 class MyClass: MyBaseClass, MyInterface
 {
 
 }
 
 // 合法：接口继承接口
+// 定义：interface MyOtherInterface
 interface MyOtherInterface: MyInterface
 {
 
@@ -3242,12 +3202,13 @@ interface MyOtherInterface: MyInterface
 **字段**是类型声明体中的数据成员，其格式如下：
 
 ```ebnf
-FieldDefinition = { Modifier } Name [ ":" Type ] [ "=" Expression | Block ] .
+FieldDefinition = { Attribute } { Modifier } [ "fixed" ] Name [ ":" Type ] [ "=" Expression | Block ] .
 ```
 
 其中：
 
 - **定义** `FieldDefinition` 为字段定义
+- **定义**固定字段为构造完成后只读、进入实例布局的字段
 - **定义** `Modifier` 为修饰符（见 [9](#9-修饰符)）
 - **定义** `Name` 为字段名（见 [2.4](#24-标识符)）
 - **定义** `Type` 为字段类型（见 [3.1](#31-类型构造语法)）
@@ -3256,14 +3217,23 @@ FieldDefinition = { Modifier } Name [ ":" Type ] [ "=" Expression | Block ] .
 
 有关字段定义：
 
-- 成员**必须**为无种类的成员定义
-- 字段类型**不得**为声明类型自身
-
+- 成员**必须**直接以名称、类型或初始化构成
+- 字段**允许**以 `fixed` 修饰
+- `fixed` 字段**必须**进入实例内存布局
+- `fixed` 字段**必须**仅出现在 `class` **或** `structure` 声明体的直接成员中
+- `fixed` 字段**不得**以 `static` 修饰
+- `fixed` 字段**允许**在声明处初始化
+- `fixed` 字段**允许**在所属类型的 `construct` 中赋值
+- `fixed` 字段**允许**在 `construct` 中多次赋值
+- `fixed` 字段**不得**在 `construct` 之外赋值
+- `fixed` 字段**不得**在 `construct` 结束后赋值
+- 值类型字段的类型**不得**为声明类型自身
+- 引用类型字段**允许**引用声明类型自身
+- 字段**不得**以 `static` 修饰
 - 修饰符列表**必须**位于字段名之前
 - 字段定义**必须仅**作为类**或**结构体的成员出现（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
-- 类型声明体**不得**定义变量（见 [5.3](#53-local)）**或**堆分配标识符（见 [5.5](#55-heap)）
+- 类型声明体**不得**定义变量（见 [5.4](#54-local)）
 -  `:` 与 `=` **必须**至少出现一个
-- 有关定义简写，见 [2.5](#25-标识符定义简写)
 
 有关初始化：
 
@@ -3279,7 +3249,7 @@ FieldDefinition = { Modifier } Name [ ":" Type ] [ "=" Expression | Block ] .
 有关函数字段：
 
 - **定义**函数字段为类型为函数类型（见 [3.7.3](#373-函数类型构造器)）的字段
-- 函数字段**允许**使用函数简写；其 `Block` 仍为函数字段的体
+- 函数字段**允许**使用函数类型与 `Block`；其 `Block` 仍为函数字段的体
 - **当**出现 `Block` **时**，字段类型**必须**为函数类型
 - 函数字段的调用**必须**经成员访问表达式进行（见 [4.4.1](#441-成员访问表达式)）
 - 函数字段**不得**被判定为方法（见 [8.4](#84-方法)）
@@ -3291,13 +3261,13 @@ FieldDefinition = { Modifier } Name [ ":" Type ] [ "=" Expression | Block ] .
 class MyClass
 {
     // 合法：未初始化的字段
-    public Delegate: function();
+    public Delegate: ();
 
     // 合法：带初始值的字段
     public Count: integer(4) = 0;
 
     // 合法：函数字段
-    public Inc: function(value: integer(4)) integer(4) { }
+    public Inc: (value: integer(4)) integer(4) { return value; }
 }
 
 // 非法：字段定义位于类与结构体之外
@@ -3329,8 +3299,8 @@ AccessorDefinition        = { Modifier } "accessor" Name ":" Type [ "=>" Backing
 AccessorMembers           = "{" [ AccessorMemberDefinition { ";" AccessorMemberDefinition } [ ";" ] ] "}" .
 
 AccessorMemberDefinition  = { Modifier } ( "get" | "set" ) [ ":" Type ] [ "=" Expression ]
-                          | { Modifier } "get" "(" [ "this" ":" [ "&" ] Type ] ")" Block
-                          | { Modifier } "set" "(" [ "this" ":" [ "&" ] Type "," ] "value" [ ":" Type ] ")" Block .
+                          | { Modifier } "get" "(" [ [ "&" ] "this" ":" Type ] ")" Block
+                          | { Modifier } "set" "(" [ [ "&" ] "this" ":" Type "," ] "value" [ ":" Type ] ")" Block .
 
 Backing                   = Identifier .
 ```
@@ -3349,7 +3319,7 @@ Backing                   = Identifier .
 - **定义** `Expression` 为成员实现表达式（见 [4](#4-表达式)）
 - **定义** `Block` 为成员实现块（见 [5.1](#51-代码块)）
 - **定义** `get` 与 `set` 为访问器成员名
-    - 成员名是约定名，不占用关键字（见 [2.6](#26-关键字)）
+    - 成员名是约定名，不占用关键字（见 [2.5](#25-关键字)）
 
 有关访问器定义：
 
@@ -3359,7 +3329,6 @@ Backing                   = Identifier .
 - **允许**访问器出现在扩展块、接口声明体**或**类型声明体与扩展块之外的作用域（见 [6.1](#61-作用域)）
 - 访问器**不得**直接出现在 class 与 structure 的类型声明体内
 -  `=>` 与 `AccessorMembers` **必须**至少出现一个
-- 有关定义简写，见 [2.5](#25-标识符定义简写)
 
 有关成员：
 
@@ -3367,7 +3336,7 @@ Backing                   = Identifier .
     - `get` 的参数列表**必须**为空，返回值类型**必须**为目标类型
 - **定义** `set` 为写入成员
     - `set` 的参数列表**必须**为 `value: 目标类型`，返回值类型**必须**为空类型
-- **当**访问器成员属于索引访问器**时**，`get` 的参数列表**必须**为索引参数，返回值类型**必须**为目标类型（见 [4.9](#49-运算符)）
+- **当**访问器成员属于索引访问器**时**，`get` 的参数列表**必须**为索引参数，返回值类型**必须**为目标类型（见 [4.10.1](#4101-操作定义)）
 - **当**访问器成员属于索引访问器**时**，`set` 的参数列表**必须**为索引参数与 `value: 目标类型`，返回值类型**必须**为空类型
 - 扩展块内的非 `static` 访问器成员**必须**显式书写 `this` 参数（见 [8.4](#84-方法)）
 - **当**访问器出现在类型声明体与扩展块之外**时**，其成员**不得**携带 `this` 参数
@@ -3375,29 +3344,29 @@ Backing                   = Identifier .
 - **当**成员携带类型标注**时**，该标注**必须**与上述推导结果匹配，**否则**编译器**必须**报类型错误
 - 访问器成员**不得**通过成员访问表达式访问（见 [4.4.1](#441-成员访问表达式)）
 - 访问器的访问**必须**经访问器名进行（见 [4.4.1](#441-成员访问表达式)）
-- 访问器成员**必须仅**支持可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
+- 访问器成员**必须仅**支持可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
 - 访问器成员的可访问性**必须**相对于访问器自身所在作用域（见 [6.1](#61-作用域)）
 - **当**访问器成员无基础可访问性修饰符**时**，其可访问性**必须**与访问器相同
 - 访问器成员的可访问性**不得**高于访问器的可访问性
 - **当**访问器出现在扩展块内**时**，访问器成员是方法（见 [8.4](#84-方法)）
 - **当**访问器出现在接口声明体内**时**，其成员**不得**显式书写 `this` 参数；其 `this` 参数的类型**必须为**该接口类型（见 [3.8.3](#383-接口)）
-- **当**访问器出现在类型声明体与扩展块之外**时**，访问器成员是函数常量（见 [5.4](#54-fixed)）
+- **当**访问器出现在类型声明体与扩展块之外**时**，访问器成员是函数常量（见 [5.5](#55-fixed)）
 
 有关访问器成员简写：
 
 - **当**访问器成员写为 `get ( ) Block` **时**，**必须**展开为 `get = ( ) <目标类型> => Block`
 - **当**访问器成员写为 `get ( this ":" Type ) Block` **时**，**必须**展开为 `get = ( this: Type ) <目标类型> => Block`
-- **当**访问器成员写为 `get ( this ":" "&" Type ) Block` **时**，**必须**展开为 `get = ( this: &Type ) <目标类型> => Block`
+- **当**访问器成员写为 `get ( &this ":" Type ) Block` **时**，**必须**展开为 `get = ( &this: Type ) <目标类型> => Block`
 - **当**访问器成员写为 `set ( value ) Block` **时**，**必须**展开为 `set = ( value: <目标类型> ) => Block`
 - **当**访问器成员写为 `set ( value ":" Type ) Block` **时**，**必须**展开为 `set = ( value: Type ) => Block`
 - **当**访问器成员写为 `set ( this ":" Type "," value ) Block` **时**，**必须**展开为 `set = ( this: Type, value: <目标类型> ) => Block`
 - **当**访问器成员写为 `set ( this ":" Type "," value ":" Type ) Block` **时**，**必须**展开为 `set = ( this: Type, value: Type ) => Block`
-- **当**访问器成员写为 `set ( this ":" "&" Type "," value ) Block` **时**，**必须**展开为 `set = ( this: &Type, value: <目标类型> ) => Block`
+- **当**访问器成员写为 `set ( &this ":" Type "," value ) Block` **时**，**必须**展开为 `set = ( &this: Type, value: <目标类型> ) => Block`
 - `get` 的 Block **必须**返回目标类型
 - `set` 的 Block **不得**返回非空值
 - **当**使用带 `this` 的简写**时**，`this` 的类型**必须为**扩展目标类型
-- **当**扩展目标为值类型**时**，`this` **必须**携带 `&`
-- **当**扩展目标为引用类型**时**，`this` **不得**携带 `&`
+- **当**扩展目标为值类型**时**，`this` 参数名前**必须**写 `&`
+- **当**扩展目标为引用类型**时**，`this` 参数名前**不得**写 `&`
 - **当**使用带 `this` 的简写**时**，访问器**必须**位于扩展块中，且**不得**以 `static` 修饰
 - 访问器成员的修饰符**必须**原样作用于对应成员
 - **当**使用省略 `this` 的简写**时**，访问器**必须**位于类型声明体与扩展块之外，**或**以 `static` 修饰
@@ -3410,7 +3379,7 @@ Backing                   = Identifier .
 -  `Backing` 的类型**必须**等于目标类型
 - **当** `Backing` 为常量**时**，访问器**必须**为只读访问器，**且**其成员列表**不得**包含 `set`
 - **当** `Backing` 为局部变量**时**，访问器成员**必须**按引用访问该存储
-    - 访问器**不得**逃出该局部变量的作用域（见 [12.1](#121-内存分配)）
+    - 访问器**不得**逃出该局部变量的作用域（见 [12.2](#122-内存管理)）
 - **当**访问器成员包含 `set` **时**，`Backing` **必须**可写
 - **当**访问器位于扩展块内**时**，`Backing` **必须**按成员访问的可访问性规则解析
 - **当**访问器位于类型声明体与扩展块之外**时**，`Backing` **必须**从当前作用域解析
@@ -3433,9 +3402,9 @@ Backing                   = Identifier .
 
 有关类型级访问器：
 
-- **允许**以 `static` 修饰访问器（见 [9.14](#914-static-修饰符)）
+- **允许**以 `static` 修饰访问器（见 [9.13](#913-static-修饰符)）
 - 类型级访问器的成员**必须**为不含 `this` 参数的函数常量
-- 类型级访问器的 `Backing` **必须**为同类型的 `static` 字段、全局变量**或**全局常量
+- 类型级访问器的 `Backing` **必须**为全局变量**或**全局常量
 
 例如：
 
@@ -3443,39 +3412,42 @@ Backing                   = Identifier .
 // 定义：类 Counter
 class Counter
 {
-    private _count: integer(4);
+    private count: integer(4);
 
     extension
     {
-        // 合法：字段型访问器，默认读写 _count
-        public accessor Count: integer(4) => _count;
+        // 合法：字段型访问器，默认读写 count
+        public accessor Count: integer(4) => count;
 
         // 合法：字段型访问器，set 私有
-        public accessor ReadOnlyCount: integer(4) => _count { get; private set; }
+        public accessor ReadOnlyCount: integer(4) => count { get; private set; }
     }
 }
 
 // 定义：类 AutoCounter
 class AutoCounter
 {
-    private _count: integer(4) = 0;
+    private count: integer(4) = 0;
 
     extension
     {
         // 合法：字段型访问器，默认读写
-        public accessor Count: integer(4) => _count;
+        public accessor Count: integer(4) => count;
     }
 }
 
 // 定义：类 FixedCounter
 class FixedCounter
 {
+    private fixed count: integer(4) = 0;
+
     extension
     {
-        private fixed _count: integer(4) = 0;
-
-        // 合法：常量 backing，自动只读
-        public accessor Count: integer(4) => _count;
+        // 合法：只读字段 backing
+        public accessor Count: integer(4)
+        {
+            get = (this: FixedCounter) integer(4) => { return this.count; };
+        }
     }
 }
 
@@ -3491,13 +3463,13 @@ structure Vector3
         // 合法：计算型访问器
         public accessor LengthSquared: float(4)
         {
-            get = (this: &Vector3) float(4) => { return this.X * this.X + this.Y * this.Y + this.Z * this.Z; }
+            get = (&this: Vector3) float(4) => { return this.X * this.X + this.Y * this.Y + this.Z * this.Z; }
         }
     }
 }
 
 // 定义：函数 GetPlatform
-fixed GetPlatform(): integer(4)
+fixed GetPlatform: () integer(4)
 {
     return 0;
 }
@@ -3512,22 +3484,23 @@ accessor Platform: integer(4)
 }
 
 // 合法：扩展块中的 get/set 块简写
+// 定义：class PlatformHolder
 class PlatformHolder
 {
-    private _platform: integer(4);
+    private platform: integer(4);
 
     extension
     {
-        public accessor Platform: integer(4) => _platform
+        public accessor Platform: integer(4) => platform
         {
             get(this: PlatformHolder)
             {
-                return this._platform;
+                return this.platform;
             };
 
             set(this: PlatformHolder, value)
             {
-                this._platform = value;
+                this.platform = value;
             }
         }
     }
@@ -3537,15 +3510,16 @@ class PlatformHolder
 local Global: integer(4);
 accessor Hidden: integer(4) => Global;
 
+// 定义：全局变量 count
+local count: integer(4);
+
 // 定义：类 StaticCounter
 class StaticCounter
 {
-    private static _count: integer(4);
-
     extension
     {
         // 合法：类型级访问器
-        public static accessor Count: integer(4) => _count;
+        public static accessor Count: integer(4) => count;
     }
 }
 
@@ -3579,7 +3553,7 @@ ExtensionTarget      = Type
 
 GenericTarget        = Identifier "<" GenericParameterDefinition { ";" GenericParameterDefinition } ">" .
 
-ArrayTarget          = "array" "(" TargetBinding { "," TargetBinding } ")" GenericParameterDefinition .
+ArrayTarget          = "[" TargetBinding { "," TargetBinding } "]" GenericParameterDefinition .
 
 TargetBinding        = Name ":" Type .
 ```
@@ -3601,8 +3575,10 @@ TargetBinding        = Name ":" Type .
 - **当**扩展出现在类型声明体内**时**，其目标**必须为**该类型，**且** `for` **不得**出现
 - **当**扩展出现在类型声明体外**时**，其目标**必须**由 `for` 指定
 - 扩展目标**必须**为类型、泛型目标**或**数组目标
+- **当**扩展目标类型中出现整数类型、基数类型**或**浮点类型**时**，其宽度**必须**显式写出
+- 扩展目标类型**不得**使用宽度括号省略
 - 泛型目标**必须**以标识符起始，其类型实参**必须**写作泛型参数（见 [10.1](#101-泛型参数)）
-- 数组目标**必须**以 `array` 起始，其参数**必须**写作「名称: 类型」，其类型实参**必须**写作泛型参数（见 [10.1](#101-泛型参数)）
+- 数组目标**必须**以 `[` 起始，其参数**必须**写作「名称: 类型」，其类型实参**必须**写作泛型参数（见 [10.1](#101-泛型参数)）
     - 绑定的名称**允许**在扩展体内使用
     - **当**扩展目标为数组目标**时**，绑定的名称**必须**为编译期常量，**且**绑定的类型**必须**为基数类型（见 [3.7.1](#371-数组类型构造器)）
 - 扩展目标中的泛型参数**允许**携带约束（见 [10.1](#101-泛型参数)）
@@ -3611,7 +3587,8 @@ TargetBinding        = Name ":" Type .
 
 有关成员：
 
-- 扩展成员**不得**声明字段（见 [3.9.1](#391-字段)）
+- 扩展成员**必须仅**包含函数、`operate`、访问器与 `linkable` 声明（见 [2.6.12](#2612-函数)、[4.10.1](#4101-操作定义)、[3.9.2](#392-访问器)、[5.8](#58-linkable)）
+- 字段声明位置为 `class` 或 `structure` 声明体的直接成员（见 [3.9.1](#391-字段)）
 - 扩展成员**允许**以已有字段、变量**或**常量作为 Backing Field（见 [3.9.2](#392-访问器)）
 - 扩展成员的其它规则与类型内部的成员相同
 - 扩展成员**必须**视作扩展目标类型的成员，**但**其 `private` 成员**必须仅**在扩展块内可见（见下文）
@@ -3620,8 +3597,11 @@ TargetBinding        = Name ":" Type .
 有关函数常量：
 
 - 扩展中的函数常量**必须**为方法**或** `static fixed` 常量
-- 带 `this` 参数的函数常量**必须**为方法
-- 不带 `this` 参数且不带 `static` 的函数常量**必须**报错
+- 带 `this` 参数的函数声明**必须**为方法
+- 扩展中的非 `static` 函数声明**允许**省略 `this` 参数
+- 省略 `this` 的函数声明**必须**视为方法
+- 省略的 `this` 参数**必须**插入为参数列表首位
+- 不带 `this` 参数且不带 `static` 的函数类型常量**必须**报错
 - `static fixed` 函数常量**必须**通过类型以 `Type.Name` 访问
 
 有关接口：
@@ -3633,7 +3613,7 @@ TargetBinding        = Name ":" Type .
 
 有关可见性：
 
-- 类型体外的扩展**必须**经 `use` 后才可见（见 [5.7](#57-use-语句)）
+- 类型体外的扩展**必须**经 `use` 后才可见（见 [5.9](#59-use-语句)）
 - `private` 成员**仅**在该扩展块内可见
 
 例如：
@@ -3651,7 +3631,7 @@ structure Vector3
     {
         public accessor Sum: float(4)
         {
-            get = (this: &Vector3) float(4) => { return this.X + this.Y + this.Z; }
+            get = (&this: Vector3) float(4) => { return this.X + this.Y + this.Z; }
         }
     }
 }
@@ -3659,20 +3639,26 @@ structure Vector3
 // 合法：外部扩展追加普通成员
 extension for Vector3
 {
-    public fixed DoubledSum(this: &Vector3): float(4)
+    public fixed DoubledSum: (&this: Vector3) float(4)
     {
         return this.Sum * 2;
     }
 }
 
 // 合法：绑定数组的大小与元素类型
-extension for array(length: cardinal(4)) T
+extension for [length: cardinal(4)] T
 {
     public accessor Length: cardinal(4)
     {
-        get = (this: &array(length) T) cardinal(4) => { return length; }
+        get = (&this: [length] T) cardinal(4) => { return length; }
     }
 }
+
+// 定义：类 MyClass
+class MyClass<T> { }
+
+// 定义：类 MyType
+class MyType<T> { }
 
 // 合法：泛型目标
 extension for MyClass<T>
@@ -3694,7 +3680,7 @@ extension for MyType<T: IIterable>
 // 非法：与已有成员重名
 // extension for Vector3
 // {
-//     public fixed X: function(this: &Vector3) float(4) { return 0; }
+//     public fixed X: (&this: Vector3) float(4) { return 0; }
 // }
 // 错误：扩展成员与已有成员重名
 ```
@@ -3738,7 +3724,7 @@ Expression = ValueExpression
            | IsExpression
            | AccessExpression
            | ConditionalExpression
-           | NullCoalescingExpression
+           | DecisionExpression
            | CompileTimeExpression
            | VerbatimExpression .
 ```
@@ -3780,7 +3766,7 @@ Expression = ValueExpression
 - 有关 `IsExpression`，见 [4.8](#48-is-表达式)
 - 有关 `AccessExpression`，见 [4.4](#44-访问表达式)
 - 有关 `ConditionalExpression`，见 [4.9.29](#4929-条件表达式)
-- 有关 `NullCoalescingExpression`，见 [4.9.28](#4928-空值合并表达式)
+- 有关 `DecisionExpression`，见 [4.9.28](#4928-决策表达式)
 - 有关 `CompileTimeExpression`，见 [11.3](#113-编译期表达式)
 - 有关 `VerbatimExpression`，见 [14.3.1](#1431-不优化标记)
 
@@ -3793,7 +3779,7 @@ Expression = ValueExpression
 - 子表达式**必须**先于其所在表达式求值
 - 同一表达式中的并列子表达式**必须**按书写顺序自左至右求值
     - 并列子表达式是同一表达式中互不嵌套的子表达式
-- 逻辑和式、逻辑或式、空值合并式与条件表达式**必须**按各自页面规定的方式求值（见 [4.9.26](#4926-逻辑和表达式)、[4.9.27](#4927-逻辑或表达式)、[4.9.28](#4928-空值合并表达式)、[4.9.29](#4929-条件表达式)）
+- 逻辑和式、逻辑或式、决策式与条件表达式**必须**按各自页面规定的方式求值（见 [4.9.26](#4926-逻辑和表达式)、[4.9.27](#4927-逻辑或表达式)、[4.9.28](#4928-决策表达式)、[4.9.29](#4929-条件表达式)）
 
 ### 4.1 值表达式
 
@@ -3813,7 +3799,7 @@ ValueExpression = Identifier
 - **定义** `ValueExpression` 为值表达式
 - 有关 `Identifier`，见 [2.4](#24-标识符)
     -  `Identifier` **必须**已被定义**且**可访问
-- 有关 `Literal`，见 [2.7](#27-字面量)
+- 有关 `Literal`，见 [2.6](#26-字面量)
 - 有关 `MemberAccessExpression`，见 [4.4.1](#441-成员访问表达式)
 - 有关 `PointerMemberAccessExpression`，见 [4.4.2](#442-指针成员访问表达式)
 - 有关 `MonomorphizationExpression`，见 [10.2](#102-单态化表达式)
@@ -3822,7 +3808,7 @@ ValueExpression = Identifier
 有关返回值：
 
 - **若**为 `Identifier`，**则**返回该标识符的值
-- **若**为 `Literal`，**则**返回其表示的值
+- **若**为 `Literal`，**则**返回其字面量实例
 - **若**为 `MemberAccessExpression`、`PointerMemberAccessExpression`**或** `MonomorphizationExpression`，**则**返回访问表达式的返回值（见 [4.4](#44-访问表达式)）
 - **若**为 `IndexAccessExpression`，**则**返回其访问的内容（见 [4.4.3](#443-索引访问表达式)）
 
@@ -3845,7 +3831,7 @@ ParenthesisExpression = "(" Expression ")" .
 
 ### 4.3 类型转换表达式
 
-**类型转换表达式**是以显式转换将值转换为目标类型的表达式，其格式如下：
+**类型转换表达式**是以显式转换将值转换为目标类型的表达式。
 
 ```ebnf
 TypeConversionExpression = Expression "as" Type .
@@ -3863,10 +3849,14 @@ TypeConversionExpression = Expression "as" Type .
 
 有关解析：
 
-- 解析**必须**优先选取接受被转换值的转换运算符（见 [4.9](#49-运算符)）
+- 解析**必须**优先选取接受被转换值的转换运算符（见 [4.10.1](#4101-操作定义)）
 - **当**不存在上述转换运算符**时**，解析**必须**按各类型页面的显式转换规则进行
 - 被转换值的类型与 `Type` 之间**必须**存在显式转换
     - **否则**编译器**必须**报错
+- **当** `Type` 为函数类型，**且**外层存在预期函数类型**时**，目标函数类型的参数名**允许**省略
+- **当**目标函数类型的参数名省略**时**，其参数名**必须**由预期函数类型按位置提供
+- **当**不存在预期函数类型**时**，目标函数类型的参数名**不得**省略
+- 目标函数类型的参数列表**不得**部分有名、部分无名
 - `as` 与 `is` 同优先级，且左结合（见 [4.9.1](#491-运算符优先级)）
 
 有关可用性：
@@ -3879,12 +3869,16 @@ TypeConversionExpression = Expression "as" Type .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local a: integer(4) = 5;
 
     // 合法：基本类型之间的显式转换
     local b: integer(2) = a as integer(2);
+
+    // 非法：没有预期函数类型，函数类型参数名不得省略
+    // local d = a as (float(4));
+// 错误：函数类型参数名必须由预期函数类型提供
 
     // 合法：布尔到数值的显式转换
     local flag: boolean = true;
@@ -3906,9 +3900,9 @@ structure RGBColor
     {
         // 定义：转换运算符
         // 合法：转换目标类型与返回值类型一致
-        operator RGBColor: function(from: HSLColor) RGBColor
+        operate RGBColor: (from: HSLColor) RGBColor
         {
-            // ...
+            return RGBColor();
         }
     }
 }
@@ -3944,7 +3938,7 @@ AccessExpression = MemberAccessExpression
 **成员访问表达式**是获取标识符、类型或实例的成员的表达式，其语法如下：
 
 ```ebnf
-MemberAccessExpression = ( Identifier | Expression ) "." Name .
+MemberAccessExpression = ( Identifier | Expression | ConstructedTypeName ) "." Name .
 ```
 
 其中：
@@ -3964,8 +3958,8 @@ MemberAccessExpression = ( Identifier | Expression ) "." Name .
 - **当**访问源为类型**时**，访问源所属类型**必须为**访问源自身
 - **当**访问源**不为**模块**时**，成员**必须**位于访问源所属类型**或**其继承链上
 - **当**访问源为模块**时**，成员**必须**为模块中的声明（见 [7](#7-模块)）
-- **当**访问源为类型**时**，成员**必须**为 `static` 成员、枚举成员**或**变体无载荷状态（见 [9.14](#914-static-修饰符)、[3.8.4](#384-枚举)、[3.8.6](#386-变体)）
-- **当**访问源**不为**类型**时**，成员**不得**为 `static` 成员（见 [9.14](#914-static-修饰符)）
+- **当**访问源为类型**时**，成员**必须**为 `static` 成员、`linkable` 常量、枚举成员**或**变体无载荷状态（见 [9.13](#913-static-修饰符)、[5.8](#58-linkable)、[3.8.4](#384-枚举)、[3.8.6](#386-变体)）
+- **当**访问源**不为**类型**时**，成员**不得**为 `static` 成员（见 [9.13](#913-static-修饰符)）
 
 有关行为：
 
@@ -4007,7 +4001,7 @@ PointerMemberAccessExpression = ( Identifier | Expression ) "->" Name .
 
 - 访问源所承载实例的类型**必须**为指针类型（见 [3.7.2](#372-指针类型构造器)）
 - 成员**必须**位于指针的目标类型**或**其继承链上
-- 成员**不得**为 `static` 成员（见 [9.14](#914-static-修饰符)）
+- 成员**不得**为 `static` 成员（见 [9.13](#913-static-修饰符)）
 
 有关行为：
 
@@ -4038,29 +4032,29 @@ IndexAccessExpression = ( Identifier | Expression ) "[" Expression "]" .
 
 有关类型：
 
-- 访问源所承载实例的类型**必须**为数组类型（见 [3.7.1](#371-数组类型构造器)）**或**携带索引访问器（见 [4.9](#49-运算符)）
-- **当**访问源所承载实例的类型**不为**数组类型**时**，该类型**必须**携带索引访问器（见 [4.9](#49-运算符)）
+- 访问源所承载实例的类型**必须**为数组类型（见 [3.7.1](#371-数组类型构造器)）**或**携带索引访问器（见 [4.10.1](#4101-操作定义)）
+- **当**访问源所承载实例的类型**不为**数组类型**时**，该类型**必须**携带索引访问器（见 [4.10.1](#4101-操作定义)）
 
 有关行为：
 
 - **当**访问源所承载实例的类型为数组类型**时**，**必须**执行内建索引访问，**并**将数组元素作为索引访问表达式的返回值（见 [3.7.1](#371-数组类型构造器)）
-- **否则必须**将索引表达式的返回值代入索引访问器**并**执行（见 [4.9](#49-运算符)）
+- **否则必须**将索引表达式的返回值代入索引访问器**并**执行（见 [4.10.1](#4101-操作定义)）
 
 有关返回值：
 
 - **当**访问源所承载实例的类型为数组类型**时**，返回值类型**必须**为数组元素类型（见 [3.7.1](#371-数组类型构造器)）
-- **当**访问源的类型携带索引访问器**时**，返回值类型**必须**为索引访问器的目标类型（见 [4.9](#49-运算符)）
+- **当**访问源的类型携带索引访问器**时**，返回值类型**必须**为索引访问器的目标类型（见 [4.10.1](#4101-操作定义)）
 
 有关赋值：
 
 - **当**索引访问表达式为赋值目标**且**访问源所承载实例的类型为数组类型**时**，赋值**必须**覆盖数组元素所占内存
-- **当**索引访问表达式为赋值目标**且**访问源的类型携带索引访问器**时**，赋值**必须**调用该访问器的 `set`（见 [4.9](#49-运算符)）
+- **当**索引访问表达式为赋值目标**且**访问源的类型携带索引访问器**时**，赋值**必须**调用该访问器的 `set`（见 [4.10.1](#4101-操作定义)）
 
 有关越界：
 
 - **定义**越界为索引表达式的返回值不小于数组大小的情形（见 [3.7.1](#371-数组类型构造器)）
 - 内建索引访问**必须**校验索引是否越界
-    - **当**越界**时**，**必须**产生 `OutOfRangeException` 运行时异常（见 [5.11.1](#5111-异常处理)）
+    - **当**越界**时**，**必须**产生 `OutOfRangeError` 运行时抛出值（见 [5.12.1](#5121-抛出值处理)）
 - **当**编译器判定索引必然越界**时**，编译器**必须**予以 Warning
 - **当**编译器判定索引不会越界**时**，编译器**必须**移除越界校验，**但**以下情况除外：
     - 该索引位于 `@{}` 块中（见 [14.3.1](#1431-不优化标记)）
@@ -4080,8 +4074,12 @@ FunctionCallExpression = Expression "(" Arguments ")" .
     - 被调用者表达式的返回值类型**必须**为函数类型（见 [3.7.3](#373-函数类型构造器)）
     - **当**被调用者表达式为标识符**时**，该标识符**必须**指向一个可访问的函数**或**编译期函数（见 [2.4](#24-标识符)、[11.8](#118-编译期边界)）
     - **当**被调用者表达式为成员访问表达式**时**，**必须**经成员访问表达式调用函数（见 [4.4.1](#441-成员访问表达式)）
+    - **当**被调用者表达式为 `base` **时**，该调用**必须**为基类构造调用
+    - 基类构造调用**必须仅**出现在 `construct` 操作定义中
+    - 基类构造调用**不得**进行成员查找
+    - 基类构造调用**不得**触发动态分派
 - 有关 `Arguments`，见 [8.3](#83-实参)
-- 有关 `FunctionLiteral`，见 [2.7.12](#2712-函数)
+- 有关 `FunctionLiteral`，见 [2.6.12](#2612-函数)
 
 有关重载：
 
@@ -4100,24 +4098,24 @@ FunctionCallExpression = Expression "(" Arguments ")" .
 
 ```novasharp
 // 定义：函数 Calculate
-fixed Calculate(a: integer(4), b: integer(4), c: integer(4) = 0): integer(4)
+fixed Calculate: (a: integer(4), b: integer(4), c: integer(4) = 0) integer(4)
 {
     return a + b + c;
 }
 
 // 定义：函数 Scale
-fixed Scale(value: &integer(4), factor: integer(4))
+fixed Scale: (&value: integer(4), factor: integer(4))
 {
     value = value * factor;
 }
 
 // 定义：函数 Invoke
-fixed Invoke(callback: function())
+fixed Invoke: (callback: ())
 {
     callback();
 }
 
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：基本位置参数调用
     local result: integer(4) = Calculate(1, 2, 3); // result = 6
@@ -4153,13 +4151,13 @@ fixed Main(): integer(4)
     // 错误：命名参数后的所有参数必须携带参数名
 
     // 定义：函数 PrintNothing
-    fixed PrintNothing()
+    fixed PrintNothing: ()
     {
         return;
     }
 
     // 合法：经函数指针调用
-    local functionPrinter: pointer function() = &PrintNothing;
+    local functionPrinter: &() = &PrintNothing;
     (*functionPrinter)();
 
     // 非法：重复指定同一参数
@@ -4208,12 +4206,12 @@ ConstructedTypeName = Type | MonomorphizationExpression .
 - 被构造类型**必须**声明与 `Arguments` 匹配的构造函数（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
 - **允许**省略实参，**当且仅当**存在参数列表为空的构造函数
 
-有关内存分配：
+有关内存管理：
 
-- 构造表达式**不得**指定内存分配方式（见 [12.1](#121-内存分配)）
+- 构造表达式**不得**指定内存管理方式（见 [12.2](#122-内存管理)）
 - **当**构造表达式位于定义或赋值的右侧**时**，实例**必须**被构造到该定义或赋值的目标存储中
     - 上述构造**不得**先构造中间实例，再覆盖目标存储
-- **当**构造表达式不位于定义或赋值的右侧**时**，实例**必须**由编译器分配存储（见 [12.1](#121-内存分配)）
+- **当**构造表达式不位于定义或赋值的右侧**时**，实例**必须**由编译器分配存储（见 [12.2](#122-内存管理)）
 
 有关行为：
 
@@ -4235,7 +4233,7 @@ structure Point
 
     extension
     {
-        public fixed Construct(this: &Point, x: integer(4), y: integer(4))
+        public operate construct: (&this: Point, x: integer(4), y: integer(4))
         {
             this.X = x;
             this.Y = y;
@@ -4250,7 +4248,7 @@ class Cat
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：构造值类型实例
     local origin: Point = Point(0, 0);
@@ -4272,9 +4270,9 @@ fixed Main(): integer(4)
 // local bad: Point = Point(1);
 // 错误：没有与实参匹配的构造函数
 
-// 非法：构造表达式指定内存分配方式
-// local bad: Point = heap Point(1, 2);
-// 错误：构造表达式不得指定内存分配方式
+// 非法：构造表达式指定内存管理方式
+// local bad: heap Point(1, 2);
+// 错误：构造表达式不得指定内存管理方式
 ```
 
 ### 4.7 成员构造表达式
@@ -4296,7 +4294,7 @@ MemberConstructionExpression = ConstructedTypeName "." Name "(" Expression ")" .
 
 - 被构造类型**必须**为变体（见 [3.8.6](#386-变体)）**或**共同体（见 [3.8.7](#387-共同体)）
 -  `Name` **必须**为被构造类型的成员
-- **当**被构造类型为变体**时**，`Name` **必须**为携带载荷的状态（见 [3.8.6](#386-变体)）
+- **当**被构造类型为变体**时**，`Name` **必须**为携带载荷且载荷类型为非空类型的状态（见 [3.8.6](#386-变体)）
 -  `Expression` 的返回值类型**必须**等于该成员的类型**或**可隐式转换为该成员的类型
 
 有关解析：
@@ -4307,17 +4305,17 @@ MemberConstructionExpression = ConstructedTypeName "." Name "(" Expression ")" .
 - **当**成员访问的访问源为类型**且**访问目标为不携带值的成员**时**，**判定**其为成员访问表达式（见 [4.4.1](#441-成员访问表达式)）
 - 成员构造表达式**不得**被解析为函数调用表达式（见 [4.5](#45-函数调用表达式)）
 
-有关内存分配：
+有关内存管理：
 
-- 成员构造表达式**不得**指定内存分配方式（见 [12.1](#121-内存分配)）
+- 成员构造表达式**不得**指定内存管理方式（见 [12.2](#122-内存管理)）
 - **当**成员构造表达式位于定义或赋值的右侧**时**，实例**必须**被构造到该定义或赋值的目标存储中
     - 有关中间实例限制，见 [4.6](#46-构造表达式)
-- **当**成员构造表达式不位于定义或赋值的右侧**时**，实例**必须**由编译器分配存储（见 [12.1](#121-内存分配)）
+- **当**成员构造表达式不位于定义或赋值的右侧**时**，实例**必须**由编译器分配存储（见 [12.2](#122-内存管理)）
 
 有关行为：
 
 - **当**被构造类型为变体**时**，上述成员**必须**成为实例的当前状态，**且**实例的载荷**必须**为 `Expression` 的返回值（见 [3.8.6](#386-变体)）
-- **当**被构造类型为共同体**时**，上述成员**必须**从实例内存起始点开始写入，**且**其余成员**不得**被初始化（见 [3.8.7](#387-共同体)）
+- **当**被构造类型为共同体**时**，上述成员**必须**从该成员的成员偏移处开始写入，**且**其余成员**不得**被初始化（见 [3.8.7](#387-共同体)）
 
 有关返回值：
 
@@ -4336,7 +4334,7 @@ structure Color
 
     extension
     {
-        public fixed Construct(this: &Color, r: cardinal(1), g: cardinal(1), b: cardinal(1), a: cardinal(1))
+        public operate construct: (&this: Color, r: cardinal(1), g: cardinal(1), b: cardinal(1), a: cardinal(1))
         {
             this.R = r;
             this.G = g;
@@ -4351,7 +4349,7 @@ union Pixel
 {
     RGBA: Color;
     Packed: cardinal(4);
-    Channels[4]: integer(1);
+    Channels: [4] integer(1);
 }
 
 // 定义：变体 Status
@@ -4363,14 +4361,10 @@ variant Status
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：以共同体成员构造
     local pixel: Pixel = Pixel.RGBA(Color(1, 2, 3, 4));
-
-    // 合法：成员构造与堆分配组合
-    heap heapPixel: Pixel = Pixel.RGBA(Color(1, 2, 3, 4));
-    dispose heapPixel;
 
     // 合法：以携带载荷的变体状态构造
     local status: Status = Status.Loading(50);
@@ -4400,8 +4394,9 @@ fixed Main(): integer(4)
 
 ```ebnf
 IsExpression       = Expression "is" IsTarget .
-IsTarget           = Identifier | FloatSpecialTarget .
-FloatSpecialTarget = "float" "(" IntegerLiteral ")" "." "NotANumber" .
+IsTarget            = Identifier | FloatSpecialTarget | DecimalSpecialTarget .
+FloatSpecialTarget  = "float" [ "(" IntegerLiteral ")" ] "." "NotANumber" .
+DecimalSpecialTarget = "decimal" [ "(" IntegerLiteral ")" ] "." "NotANumber" .
 ```
 
 其中：
@@ -4410,6 +4405,7 @@ FloatSpecialTarget = "float" "(" IntegerLiteral ")" "." "NotANumber" .
 - **定义** `IsTarget` 为判定目标
 - **定义** `Identifier` 为形态标识符（见 [2.4](#24-标识符)）
 - **定义** `FloatSpecialTarget` 为浮点非数判定目标
+- **定义** `DecimalSpecialTarget` 为十进制浮点非数判定目标
 - **定义** `Expression` 为左操作数（见 [4](#4-表达式)）
 
 有关类型：
@@ -4418,6 +4414,10 @@ FloatSpecialTarget = "float" "(" IntegerLiteral ")" "." "NotANumber" .
 -  `IsExpression` 的返回值类型**必须为** `boolean`
 - **当** `IsTarget` 为 `FloatSpecialTarget` **时**， `Expression` 的类型**必须**为 `float(4)` **或** `float(8)`
 - **当** `IsTarget` 为 `FloatSpecialTarget` **时**，其宽度**必须**与 `Expression` 的类型相同
+- **当** `FloatSpecialTarget` 省略宽度**时**，N **必须为** 4
+- **当** `IsTarget` 为 `DecimalSpecialTarget` **时**， `Expression` 的类型**必须**为 `decimal(4)`、`decimal(8)` **或** `decimal(16)`
+- **当** `IsTarget` 为 `DecimalSpecialTarget` **时**，其宽度**必须**与 `Expression` 的类型相同
+- **当** `DecimalSpecialTarget` 省略宽度**时**，N **必须为** 16
 
 有关判定：
 
@@ -4425,6 +4425,7 @@ FloatSpecialTarget = "float" "(" IntegerLiteral ")" "." "NotANumber" .
 - **当** `Identifier` 指向接口**时**，**判定**其为真，**当且仅当**左操作数的运行期类型实现该接口
 - **当** `Identifier` 指向变体成员**时**，**判定**其为真，**当且仅当**左操作数的当前状态为该成员
 - **当** `IsTarget` 为 `FloatSpecialTarget` **时**，**判定**其为真，**当且仅当**左操作数的值为 IEEE 754 非数
+- **当** `IsTarget` 为 `DecimalSpecialTarget` **时**，**判定**其为真，**当且仅当**左操作数的值为 IEEE 754 十进制非数
 - **若**左操作数的静态类型与判定目标不可能成立，**则** `IsExpression` 的返回值为 `false`
 
 有关可重载性：
@@ -4459,7 +4460,7 @@ variant Status
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local animal: Animal = Cat();
 
@@ -4475,7 +4476,11 @@ fixed Main(): integer(4)
 
     // 合法：非数判定
     local ratio: float(4) = float(4).NotANumber;
-    local bad: boolean = ratio is float(4).NotANumber; // true
+    local bad: boolean = ratio is float.NotANumber; // true
+
+    // 合法：十进制浮点非数判定
+    local amount: decimal(16) = decimal(16).NotANumber;
+    local isDecimalNaN: boolean = amount is decimal.NotANumber; // true
 
     // 合法：无穷使用普通比较
     local upper: float(4) = float(4).Infinite;
@@ -4507,194 +4512,6 @@ fixed Main(): integer(4)
 
 ### 4.9 运算符
 
-**运算符**是为运算符提供运算行为的标识符种类，其格式如下：
-
-```ebnf
-OperatorDefinition = { Modifier } "operator" OperatorHead [ "=" Expression | Block | AccessorMembers ] .
-
-OperatorHead      = OperatorShorthand | OperatorNotation [ ":" Type ] .
-
-OperatorShorthand = OperatorSymbol "(" [ Parameters ] ")" [ ":" Type ] .
-
-OperatorNotation  = OperatorSymbol | IndexerNotation | ConstructedTypeName .
-
-OperatorSymbol = "+" | "-" | "*" | "/" | "%" | "==" | ">" | "<" | "??" .
-
-IndexerNotation = "[" Parameters "]" .
-```
-
-其中：
-
-- **定义** `OperatorDefinition` 为运算符定义
-- **定义** `OperatorHead` 为运算符头部
-- **定义** `OperatorShorthand` 为运算符简写
-- **定义** `OperatorNotation` 为运算符记法
-- **定义** `OperatorSymbol` 为运算符符号
-- **定义** `IndexerNotation` 为索引记法
-- **定义** `ConstructedTypeName` 为转换目标类型（见 [4.6](#46-构造表达式)）
-- **定义** `Modifier` 为修饰符（见 [9](#9-修饰符)）
-- **定义** `Type` 为运算符类型（见 [3.1](#31-类型构造语法)）
-- **定义** `Expression` 为初始化表达式（见 [4](#4-表达式)）
-- **定义** `Block` 为运算符的体（见 [5.1](#51-代码块)）
-- 有关 `Parameters`，见 [8.2](#82-参数)
-- 有关 `AccessorMembers`，见 [3.9.2](#392-访问器)
-
-有关运算符定义：
-
-- 修饰符列表**必须**位于 `operator` 之前
-- 运算符记法**必须**与 `operator` 相邻，**且**其间**不得**存在换行**或**注释
-- 运算符符号**必须**以符号本身书写，**不得**加引号
-- 运算符简写**允许**用于 `OperatorSymbol`
-- **当**使用运算符简写**时**，其**必须**展开为 `OperatorNotation ":" "function(" Parameters ")" Type`
-- **当**使用运算符简写且省略 `:` **时**，返回类型**必须**为空类型，**不得**推断
--  `:` 与 `=` **必须**至少出现一个
-- 除接口声明体中的契约运算符外，运算符定义**必须**声明在扩展块内（见 [3.9.3](#393-扩展)）
-- **定义**运算符的基础可访问性为 `public`
-- **禁止**运算符定义携带可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-- **当**运算符定义声明在扩展块内**时**，其参数**允许**访问扩展目标类型的私有成员
-- 同一类型内**不得**重复定义同一运算符
-    - **当**两个运算符定义具有**相同**的运算符记法和参数列表**时**，**判定**二者为同一运算符定义
-
-有关类型：
-
-- **当**出现 `:` **时**，运算符类型**必须为** `Type`
-- **当**不使用运算符简写且省略 `:` **时**，运算符类型**必须**由 `=` 的返回值推断
-- 运算符类型**必须**为函数类型（见 [3.7.3](#373-函数类型构造器)）
-- **当**运算符记法不是索引记法**时**，运算符类型**必须**包含一个**或**两个参数
-    - **当**包含两个参数**时**，**判定**其为二元运算符
-        - 第一个参数**必须**接受左操作数
-        - 第二个参数**必须**接受右操作数
-    - **当**包含一个参数**时**，**判定**其为一元运算符
-        - 该参数**必须**接受操作数
-- 一元运算符**必须仅**为 `-`、`??` **或**转换运算符（见 [4.9.3](#493-取负表达式)、[4.9.28](#4928-空值合并表达式)、[4.3](#43-类型转换表达式)）
-- 运算符类型**不得**包含 `this` 参数（见 [8.4](#84-方法)）
-- 运算符类型的返回值类型**必须**为运算结果的类型，**但** `??` 运算符除外
-- **当**运算符记法为索引记法**时**， `:` **必须**出现，**且**运算符类型**必须**以 `Parameters` 为参数列表、以 `Type` 为返回值类型
-- **当**运算符记法为索引记法**时**，索引参数**允许**任意数量
-- **当**运算符记法为转换目标类型**时**，运算符类型的返回值类型**必须**与转换目标类型相同
-    - 参数**必须**接受被转换值
-
-有关逻辑运算：
-
-- 两个 `Expression` 的返回值类型**必须为** `boolean` **或**可隐式转换为 `boolean`
-- **当**未短路**时**，第二个 `Expression` 的返回值**必须**转换为 `boolean` 后返回
-
-有关按位与移位：
-
-- 两个 `Expression` 的返回值类型**必须**相同，**或**其中一方可隐式转换为另一方
-- 两个 `Expression` 的返回值类型**必须为**整数类型、基数类型**或**指针类型（见 [3.2](#32-基本类型)、[3.7.2](#372-指针类型构造器)）
-- **当**操作数为指针类型**时**，运算**必须**作用于指针本身
-- 按位取反的 `Expression` 的返回值类型**必须**为整数类型、基数类型**或**指针类型
-- 按位与、按位或、按位异或的返回值类型**必须**为 `Expression` 的返回值类型
-- 逻辑移位的返回值类型**必须**为第一个 `Expression` 的返回值类型
-- 回环移位的第一个 `Expression` 的返回值类型**必须为**整数类型**或**基数类型
-- 回环移位的第二个 `Expression` 的返回值类型**必须为**基数类型**或**可隐式转换为基数类型
-- 回环移位的返回值类型**必须为**第一个 `Expression` 的返回值类型
-- 移位次数**必须**按第一个操作数类型的位宽取模
-
-有关 `??` 决策运算符：
-
-- `??` 运算符的运算符类型**必须**包含一个参数，**且**其返回值类型**必须为** `Result<TValue; TAlternative>`（见 [4.9.28](#4928-空值合并表达式)、[15.2](#152-built-in-library-完整内容)）
-- 该参数**必须**接受左操作数
-- `??` 表达式提供的右侧续体**不得**作为 `??` 运算符的参数
-- `??` 运算符**不得**以普通一元运算符的形式调用
-
-有关索引访问器：
-
-- **定义**索引访问器为以索引记法声明的运算符（见 [4.4.3](#443-索引访问表达式)）
-- 索引访问器**必须**出现在 class **或** structure 的扩展块内；接口声明体中的索引访问器为契约，直接声明
-- 索引访问器的体**必须**为 `AccessorMembers`（见 [3.9.2](#392-访问器)）
-- 索引访问器的访问器成员是方法，**且** `this` 参数**必须**显式书写（见 [8.4](#84-方法)）
-- 索引访问器**不得**以 `static` 修饰（见 [9.14](#914-static-修饰符)）
-- 索引访问器的 `get` 与 `set` **必须**提供初始化表达式（见 [3.9.2](#392-访问器)）
-
-有关转换运算符：
-
-- **定义**转换运算符为以转换目标类型声明的运算符
-- 转换运算符**必须**经类型转换表达式调用（见 [4.3](#43-类型转换表达式)）
-- **当**转换运算符携带 `implicitable` **时**，该转换**允许**被隐式调用（见 [9.7](#97-implicitable-修饰符)）
-
-有关重载：
-
-- **允许**多个具有同一运算符符号的运算符定义共存
-- **允许**同一运算符符号定义一个一元运算符和一个二元运算符
-- 同一运算符符号的运算符定义之间的参数类型**必须**互不相同
-- 有关重载解析与分派，见 [4.9.2](#492-运算符重载)
-
-例如：
-
-```novasharp
-// 定义：结构体 Vector2
-structure Vector2
-{
-    public X: float(4);
-    public Y: float(4);
-
-    extension
-    {
-        public fixed Construct(this: &Vector2, x: float(4), y: float(4))
-        {
-            this.X = x;
-            this.Y = y;
-        }
-
-        // 定义：加法重载
-        // 合法：二元加法重载
-        operator +(left: Vector2, right: Vector2): Vector2
-        {
-            return Vector2(left.X + right.X, left.Y + right.Y);
-        }
-    }
-}
-
-// 定义：结构体 Buffer
-structure Buffer
-{
-    private Items[8]: integer(4);
-    private Count: integer(4);
-
-    extension
-    {
-        // 合法：索引访问器写在扩展块内
-        operator [index: cardinal(4)]: integer(4)
-        {
-            get = (this: Buffer, index: cardinal(4)) integer(4) => { return this.Items[index]; };
-            set = (this: Buffer, index: cardinal(4), value: integer(4)) => { this.Items[index] = value; }
-        }
-
-        // 合法：运算符也可以写在扩展块内
-        operator ==(left: Buffer, right: Buffer): boolean
-        {
-            return left.Count == right.Count;
-        }
-    }
-}
-
-// 非法：参数数量不为一个或两个
-// operator -: function(a: Vector2, b: Vector2, c: Vector2) Vector2 { }
-// 错误：运算符类型必须包含一个或两个参数
-
-// 非法：含 this 参数
-// operator +: function(this: Vector2, right: Vector2) Vector2 { }
-// 错误：运算符类型不得包含 this 参数
-
-// 非法：符号不在可重载集合中
-// operator &: function(left: Vector2, right: Vector2) Vector2 { }
-// 错误：& 不可重载
-
-// 非法：携带可访问性修饰符
-// public operator +: function(left: Vector2, right: Vector2) Vector2 { }
-// 错误：运算符定义不得携带可访问性修饰符
-
-// 非法：在全局重复定义
-// operator +: function(left: Vector2, right: Vector2) Vector2 { }
-// 错误：运算符定义不得在全局重复
-
-// 非法：索引访问器出现在类型声明体外
-// operator [index: cardinal(4)]: integer(4) { get; set; }
-// 错误：索引访问器必须出现在扩展块内
-```
-
 #### 4.9.1 运算符优先级
 
 **运算符优先级**是表达式结合次序的规范。由以下优先级层次组成：
@@ -4715,7 +4532,7 @@ structure Buffer
 | 12 | 按位或（见 [4.9.25](#4925-按位或表达式)） |
 | 13 | 逻辑和（见 [4.9.26](#4926-逻辑和表达式)） |
 | 14 | 逻辑或（见 [4.9.27](#4927-逻辑或表达式)） |
-| 15 | `??`（见 [4.9.28](#4928-空值合并表达式)） |
+| 15 | `??`（见 [4.9.28](#4928-决策表达式)） |
 | 16（最低） | `?:`（见 [4.9.29](#4929-条件表达式)） |
 
 其中：
@@ -4735,11 +4552,13 @@ structure Buffer
 
 有关同形运算符：
 
-- **当** `&`、`*`、`^` **或** `-` 出现在操作数位置**时**，**判定**其为一元运算符
-- **当** `&`、`*`、`^` **或** `-` 出现在操作数之后**时**，**判定**其为二元运算符
+- **当** `&`、`*`、`~` **或** `-` 出现在操作数位置**时**，**判定**其为一元运算符
+- **当** `&`、`*`、`|`、`^` **或** `-` 出现在操作数之后**时**，**判定**其为二元运算符
+    - `~` 仅为一元运算符（见 [4.9.5](#495-按位取反表达式)）
     - `&` 为按位与（见 [4.9.23](#4923-按位与表达式)）**或**引用（见 [4.9.6](#496-引用表达式)）
     - `*` 为乘法（见 [4.9.8](#498-乘法表达式)）**或**解引用（见 [4.9.7](#497-解引用表达式)）
-    - `^` 为按位异或（见 [4.9.24](#4924-按位异或表达式)）**或**按位取反（见 [4.9.5](#495-按位取反表达式)）
+    - `|` 为按位或（见 [4.9.25](#4925-按位或表达式)）
+    - `^` 为按位异或（见 [4.9.24](#4924-按位异或表达式)）
     - `-` 为减法（见 [4.9.12](#4912-减法表达式)）**或**取负（见 [4.9.3](#493-取负表达式)）
 
 例如：
@@ -4751,7 +4570,7 @@ class Cat
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：取负先于乘法
     local a: integer(4) = -2 * 3; // -6
@@ -4793,20 +4612,24 @@ fixed Main(): integer(4)
 | 取负重载 | `-`（一元） | [4.9.3](#493-取负表达式) |
 | 索引访问器 | `[...]` | [4.4.3](#443-索引访问表达式) |
 | 转换运算符 | 类型名 | [4.3](#43-类型转换表达式) |
-| 空值合并重载 | `??` | [4.9.28](#4928-空值合并表达式) |
+| 决策重载 | `??` | [4.9.28](#4928-决策表达式) |
+| 按位与重载 | `&` | [4.9.23](#4923-按位与表达式) |
+| 按位或重载 | `\|` | [4.9.25](#4925-按位或表达式) |
+| 按位异或重载 | `^` | [4.9.24](#4924-按位异或表达式) |
+| 按位取反重载 | `~`（一元） | [4.9.5](#495-按位取反表达式) |
 
 其中：
 
 - **定义**运算符重载为：为运算符提供符合自定义类型的运算行为的机制
-- **定义**某符号的重载为符号为该符号的运算符定义（见 [4.9](#49-运算符)）
-- 运算符重载**必须**以运算符定义声明（见 [4.9](#49-运算符)）
+- **定义**某符号的重载为符号为该符号的操作定义（见 [4.10.1](#4101-操作定义)）
+- 运算符重载**必须**以操作定义声明（见 [4.10.1](#4101-操作定义)）
 - 运算符重载**必须**在编译期解析
 
 有关可重载集合：
 
-- 可重载的运算符**必须仅**为上表的十二个
-- 一元重载**必须仅**为取负重载、`??` 重载**或**转换运算符
-- 按位运算符（见 [4.9.23](#4923-按位与表达式)）、逻辑运算符（见 [4.9.26](#4926-逻辑和表达式)）和移位运算符（见 [4.9.13](#4913-逻辑左移表达式)）**不得**被重载
+- 可重载的运算符**必须仅**为上表的十六个
+- 一元重载**必须仅**为取负重载、`??` 重载、按位取反重载**或**转换运算符
+- 逻辑运算符（见 [4.9.26](#4926-逻辑和表达式)）和移位运算符（见 [4.9.13](#4913-逻辑左移表达式)）**不得**被重载
 - 运算符符号**必须**与对应的重载一致
 
 有关派生运算符：
@@ -4833,7 +4656,7 @@ fixed Main(): integer(4)
 有关分派：
 
 - 运算符分派**必须**按重载决议进行（见 [8.5](#85-重载决议)），其中被重载的名为运算符符号
-- 分派**必须**按运算符定义的参数数量区分一元与二元（见 [4.9](#49-运算符)）
+- 分派**必须**按操作定义的参数数量区分一元与二元（见 [4.10.1](#4101-操作定义)）
 - 上述分派**必须**在编译期完成
 
 有关派生：
@@ -4844,8 +4667,8 @@ fixed Main(): integer(4)
 有关语言内置重载：
 
 - **定义**语言内置重载为由编译器固有提供的运算符重载
-- **定义**用户定义重载为以运算符定义声明的运算符重载（见 [4.9](#49-运算符)）
-- 语言内置重载**必须**以编译器固有的方式提供，**不得**以运算符定义书写（见 [4.9](#49-运算符)）
+- **定义**用户定义重载为以操作定义声明的运算符重载（见 [4.10.1](#4101-操作定义)）
+- 语言内置重载**必须**以编译器固有的方式提供，**不得**以操作定义书写（见 [4.10.1](#4101-操作定义)）
 - 语言内置重载**不得**由 Built-In Library 提供（见 [15.2](#152-built-in-library-完整内容)）
 - 语言内置重载的集合**必须**由各类型页面定义（见 [3.2](#32-基本类型)、[3.8.6](#386-变体)）
 - 语言内置重载的行为**必须**由各类型页面定义（见 [3.2](#32-基本类型)）
@@ -4862,26 +4685,26 @@ structure Vector2
 
     extension
     {
-        public fixed Construct(this: &Vector2, x: float(4), y: float(4))
+        public operate construct: (&this: Vector2, x: float(4), y: float(4))
         {
             this.X = x;
             this.Y = y;
         }
 
         // 定义：加法重载
-        operator +(left: Vector2, right: Vector2): Vector2
+        operate +: (left: Vector2, right: Vector2) Vector2
         {
             return Vector2(left.X + right.X, left.Y + right.Y);
         }
     }
 }
 
-// 非法：运算符定义在扩展块之外
-// operator +: function(left: Vector2, right: Vector2) Vector2 { return left; }
-// 错误：运算符定义必须声明在扩展块内
+// 非法：操作定义在扩展块之外
+// operate +: (left: Vector2, right: Vector2) Vector2 { return left; }
+// 错误：操作定义必须声明在扩展块内
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local a: Vector2 = Vector2(1, 2);
     local b: Vector2 = Vector2(3, 4);
@@ -4892,6 +4715,8 @@ fixed Main(): integer(4)
     // 非法：无匹配的加法重载
     // local bad: Vector2 = a + 1;
     // 错误：没有符合左、右表达式类型的加法重载
+
+    return 0;
 }
 ```
 
@@ -4923,7 +4748,7 @@ NegateExpression = "-" Expression .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：整数字面量取负
     local negative: integer(4) = -5;
@@ -4938,6 +4763,8 @@ fixed Main(): integer(4)
     // 非法：不存在取负重载
     // local bad: boolean = -true;
     // 错误：操作数类型必须存在取负重载
+
+    return 0;
 }
 ```
 
@@ -4966,7 +4793,7 @@ LogicalNotExpression = "!" Expression .
 **按位取反表达式**是对一个值进行按位 NOT 操作的表达式，其语法如下：
 
 ```ebnf
-BitwiseNotExpression = "^" Expression .
+BitwiseNotExpression = "~" Expression .
 ```
 
 其中：
@@ -4976,8 +4803,7 @@ BitwiseNotExpression = "^" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
@@ -5000,6 +4826,7 @@ ReferenceExpression = "&" Expression .
     - 指针解引用（见 [4.9.7](#497-解引用表达式)）
     - 可寻址的成员访问，**且**其成员为字段（见 [3.9.1](#391-字段)、[4.4.1](#441-成员访问表达式)）
     - 可寻址的内建索引访问（见 [4.4.3](#443-索引访问表达式)）
+    - 字面量
     - 上述情形之外的返回值**不得**被寻址
 - 有关 `Expression`，见 [4](#4-表达式)
 
@@ -5007,6 +4834,10 @@ ReferenceExpression = "&" Expression .
 
 - 获取 `Expression` 的返回值的内存地址，将该地址作为返回值
 - 返回值类型为指针
+- **当** `Expression` 为字符串字面量**时**，返回值类型**必须为** `&cardinal(N)`，其中 N 为该字面量的编码宽度
+- **当** `Expression` 为其它字面量**时**，返回值类型**必须为**指向该字面量类型的指针
+- **当** `Expression` 为字面量**时**，其存储**必须**位于读写段
+- **当** `Expression` 为字面量**时**，其存储期**必须为**整个程序
 
 例如：
 
@@ -5019,22 +4850,22 @@ class Point
 
 // 合法：标识符可寻址
 local count: integer(4) = 0;
-local refCount: pointer integer(4) = &count;
+local refCount: &integer(4) = &count;
 
 // 合法：基可寻址的成员访问可寻址
 local pair: Point = Point();
-local refX: pointer integer(4) = &pair.X;
+local refX: &integer(4) = &pair.X;
 
 // 合法：基可寻址的索引访问可寻址
-local numbers[4]: integer(4) = { 1, 2, 3, 4 };
-local refElement: pointer integer(4) = &numbers[0];
+local numbers: [4] integer(4) = { 1, 2, 3, 4 };
+local refElement: &integer(4) = &numbers[0];
 
 // 非法：临时量不可寻址
-// local bad: pointer integer(4) = &(count + 1);
+// local bad: &integer(4) = &(count + 1);
 // 错误：引用表达式的返回值必须可寻址
 
 // 非法：对临时量的成员取地址
-// local bad: pointer integer(4) = &Point().X;
+// local bad: &integer(4) = &Point().X;
 // 错误：引用表达式的返回值必须可寻址
 ```
 
@@ -5186,13 +5017,12 @@ LogicalLeftShiftExpression = Expression "<<" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
 - 对第一个 `Expression` 的返回值进行逻辑左移操作，左移位数为第二个 `Expression` 的返回值，将结果作为返回值
-- 有关返回值类型，见 [4.9](#49-运算符)
+- 有关返回值类型，见 [4.10.1](#4101-操作定义)
 
 #### 4.9.14 逻辑右移表达式
 
@@ -5212,13 +5042,12 @@ LogicalRightShiftExpression = Expression ">>" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
 - 对第一个 `Expression` 的返回值进行逻辑右移操作，右移位数为第二个 `Expression` 的返回值，将结果作为返回值
-- 有关返回值类型，见 [4.9](#49-运算符)
+- 有关返回值类型，见 [4.10.1](#4101-操作定义)
 
 #### 4.9.15 回环左移表达式
 
@@ -5234,7 +5063,7 @@ CircularLeftShiftExpression = Expression "<<<" Expression .
 
 有关行为：
 
-- 有关操作数与返回值规则，见 [4.9](#49-运算符)
+- 有关操作数与返回值规则，见 [4.10.1](#4101-操作定义)
 
 - 回环左移**必须**将第一个操作数的位向左移动第二个操作数的位数
 - 移出的高位**必须**补入低位
@@ -5256,7 +5085,7 @@ CircularRightShiftExpression = Expression ">>>" Expression .
 
 有关行为：
 
-- 有关操作数与返回值规则，见 [4.9](#49-运算符)
+- 有关操作数与返回值规则，见 [4.10.1](#4101-操作定义)
 
 - 回环右移**必须**将第一个操作数的位向右移动第二个操作数的位数
 - 移出的低位**必须**补入高位
@@ -5281,7 +5110,6 @@ LessExpression = Expression "<" Expression .
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
 
-
 有关返回值：
 
 - 将小于重载的返回值作为小于表达式的返回值
@@ -5303,7 +5131,6 @@ GreaterExpression = Expression ">" Expression .
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
 
-
 有关返回值：
 
 - 将大于重载的返回值作为大于表达式的返回值
@@ -5324,7 +5151,6 @@ LessEqualExpression = Expression "<=" Expression .
 有关行为：
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
-
 
 有关返回值：
 
@@ -5348,7 +5174,6 @@ GreaterEqualExpression = Expression ">=" Expression .
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
 
-
 有关返回值：
 
 1. 将大于重载的返回值作为左值、相等重载的返回值作为右值代入逻辑或表达式（见 [4.9.27](#4927-逻辑或表达式)）
@@ -5371,7 +5196,6 @@ EqualExpression = Expression "==" Expression .
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
 
-
 有关返回值：
 
 - 将相等重载的返回值作为相等表达式的返回值
@@ -5393,7 +5217,6 @@ NotEqualExpression = Expression "!=" Expression .
 
 - 有关分派，见 [4.9.2](#492-运算符重载)
 
-
 有关返回值：
 
 1. 将相等重载的返回值代入逻辑非表达式（见 [4.9.4](#494-逻辑非表达式)）
@@ -5414,8 +5237,7 @@ BitwiseAndExpression = Expression "&" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
@@ -5436,8 +5258,7 @@ BitwiseXorExpression = Expression "^" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
@@ -5458,8 +5279,7 @@ BitwiseOrExpression = Expression "|" Expression .
 
 有关类型：
 
-- 有关按位与移位的操作数规则，见 [4.9](#49-运算符)
-
+- 有关按位与移位的操作数规则，见 [4.10.1](#4101-操作定义)
 
 有关返回值：
 
@@ -5476,14 +5296,14 @@ LogicalAndExpression = Expression "&&" Expression .
 其中：
 
 - **定义** `LogicalAndExpression` 为逻辑和表达式
-- 有关逻辑运算的操作数规则，见 [4.9](#49-运算符)
+- 有关逻辑运算的操作数规则，见 [4.10.1](#4101-操作定义)
 - 有关 `Expression`，见 [4](#4-表达式)
 
 有关返回值：
 
 - 逻辑和表达式的返回值类型**必须为** `boolean`
 - **当**第一个 `Expression` 转换后的布尔值为 `false` **时**，**必须**直接返回 `false`，**禁止**对第二个 `Expression` 求值
-- 有关短路后的返回规则，见 [4.9](#49-运算符)
+- 有关短路后的返回规则，见 [4.10.1](#4101-操作定义)
 
 #### 4.9.27 逻辑或表达式
 
@@ -5496,64 +5316,76 @@ LogicalOrExpression = Expression "||" Expression .
 其中：
 
 - **定义** `LogicalOrExpression` 为逻辑或表达式
-- 有关逻辑运算的操作数规则，见 [4.9](#49-运算符)
+- 有关逻辑运算的操作数规则，见 [4.10.1](#4101-操作定义)
 - 有关 `Expression`，见 [4](#4-表达式)
 
 有关返回值：
 
 - 逻辑或表达式的返回值类型**必须为** `boolean`
 - **当**第一个 `Expression` 转换后的布尔值为 `true` **时**，**必须**直接返回 `true`，**禁止**对第二个 `Expression` 求值
-- 有关短路后的返回规则，见 [4.9](#49-运算符)
+- 有关短路后的返回规则，见 [4.10.1](#4101-操作定义)
 
-#### 4.9.28 空值合并表达式
+#### 4.9.28 决策表达式
 
-**空值合并表达式**是以 `??` 对左操作数进行决策，并在决策为 `Alternative` 时执行右侧续体的表达式，其格式如下：
+**决策表达式**是以 `??` 对左操作数进行决策的表达式。
 
 ```ebnf
-NullCoalescingExpression = Expression "??" CoalescingAlternative .
+DecisionExpression = Expression "??" [ DecisionAlternative ] .
 
-CoalescingAlternative = Expression
+DecisionAlternative = Expression
                       | "throw" [ Expression ]
-                      | "return" [ Expression ] .
+                      | "return" [ Expression ]
+                      | "continue" [ Name ]
+                      | "break" [ Name ] .
 ```
 
 其中：
 
-- **定义** `NullCoalescingExpression` 为空值合并表达式
+- **定义** `DecisionExpression` 为决策表达式
 - **定义**左操作数 `Expression` 为被决策值（见 [4](#4-表达式)）
-- **定义** `CoalescingAlternative` 为右侧续体
+- **定义** `DecisionAlternative` 为右侧续体
 - 有关 `Result`，见 [15.2](#152-built-in-library-完整内容)
 
 有关左操作数：
 
-- 左操作数的类型**必须**定义 `operator ??`（见 [4.9](#49-运算符)）
-- `operator ??` **必须**为一元决策操作，其返回值类型**必须为** `Result<TValue; TAlternative>`
+- 左操作数的类型**必须**定义 `operate ??`（见 [4.10.1](#4101-操作定义)）
+- `operate ??` **必须**为一元决策操作，其返回值类型**必须为** `Result<TValue; TAlternative>`
 - 左操作数**必须仅**求值一次
 
 有关求值：
 
-- **当**决策结果为 `Result.Value(v)` **时**，整个表达式**必须**取 `v`，**禁止**对 `CoalescingAlternative` 求值
-- **当**决策结果为 `Result.Alternative(a)` **时**，**必须**按 `CoalescingAlternative` 的形式执行：
+- **当**决策结果为 `Result.Value(v)`，**且** `DecisionAlternative` 非空**时**，整个表达式**必须**取 `v`，**禁止**对 `DecisionAlternative` 求值
+- **当**省略 `DecisionAlternative` **时**，`Result.Value(v)` 中的 `v` **必须**被丢弃
+- **当**决策结果为 `Result.Alternative(a)` **时**，**必须**按 `DecisionAlternative` 的形式执行：
+    - **当** `DecisionAlternative` 为空**时**，**必须**丢弃 `a`，整个表达式**必须**返回空类型
     - **当**其为 `Expression` **时**，**必须**惰性求值，**且**其类型**必须为** `TValue`
     - **当**其为 `throw` **时**，**必须**抛出 `a`；**当** `TAlternative` 为空类型**时**，该形式**必须**报错
     - **当**其为 `throw Expression` **时**，**必须**抛出该 `Expression`，`a` **不得**被使用
     - **当**其为 `return` **时**，**必须**从当前函数返回整个决策 `Result`；当前函数的返回值类型**必须**为该 `Result` 的类型
     - **当**其为 `return Expression` **时**，**必须**从当前函数返回该 `Expression`；其类型**必须**等于当前函数的返回值类型
-- 空值合并表达式的返回值类型**必须为** `TValue`
-- `throw` 形式**必须**遵守 [5.11.3](#5113-throw-语句) 的位置限制
-- `return` 形式**必须**遵守 [5.11.2](#5112-return-语句) 的位置限制
+    - **当**其为 `continue` **时**，**必须**执行当前逻辑控制流的 continue 行为
+    - **当**其为 `continue Name` **时**，**必须**执行对应逻辑控制流的 continue 行为
+    - **当**其为 `break` **时**，**必须**执行当前逻辑控制流的 break 行为
+    - **当**其为 `break Name` **时**，**必须**执行对应逻辑控制流的 break 行为
+- **当** `DecisionAlternative` 非空**时**，决策表达式的返回值类型**必须为** `TValue`
+- **当**省略 `DecisionAlternative` **时**，决策表达式的返回值类型**必须为**空类型
+- **当** `DecisionAlternative` 为 `continue` **时**，其**必须**位于逻辑控制流中
+- **当** `DecisionAlternative` 为 `break` **时**，其**必须**位于逻辑控制流中
+- **当** `DecisionAlternative` 为 `continue Name` **或** `break Name` **时**，`Name` **必须**指向对应逻辑控制流
+- `throw` 形式**必须**遵守 [5.12.3](#5123-throw-语句) 的位置限制
+- `return` 形式**必须**遵守 [5.12.2](#5122-return-语句) 的位置限制
 
-有关 `operator ??`：
+有关 `operate ??`：
 
-- `Result<TValue; TAlternative>` 的 `operator ??` **必须**为恒等决策
-- `Optional<T>` 的 `operator ??` **必须**把 `Value(v)` 映射为 `Result<T;>.Value(v)`，把 `Null` 映射为无载荷的 `Result<T;>.Alternative`
-- 用户类型**允许**定义自己的 `operator ??`
+- `Result<TValue; TAlternative>` 的 `operate ??` **必须**为恒等决策
+- `Optional<T>` 的 `operate ??` **必须**把 `Value(v)` 映射为 `Result<T;>.Value(v)`，把 `Null` 映射为无载荷的 `Result<T;>.Alternative`
+- 用户类型**允许**定义自己的 `operate ??`
 
 有关 throw 载荷：
 
 - `TAlternative` **允许**为任意类型
 - 裸 `throw` **必须**抛出 `Alternative` 的载荷
-- 裸 `throw` **不得**要求 `TAlternative` 为异常类型
+- 裸 `throw` **不得**要求 `TAlternative` 为抛出值类型
 
 有关空类型：
 
@@ -5563,11 +5395,23 @@ CoalescingAlternative = Expression
 有关可重载性：
 
 - `??` **不得**按普通二元运算符重载
-- `operator ??` 为左操作数类型的一元决策操作；`CoalescingAlternative` **不得**参与 `operator ??` 的选择
+- `operate ??` 为左操作数类型的一元决策操作；`DecisionAlternative` **不得**参与 `operate ??` 的选择
 
 例如：
 
 ```novasharp
+// 定义：类 MyError
+class MyError: Error
+{
+    extension
+    {
+        public operate construct: (this: MyError)
+        {
+            base();
+        }
+    }
+}
+
 // Optional 的 ??：Value 取载荷；Null 取替代值
 local maybe: Optional<integer(4)> = Optional<integer(4)>.Null;
 local fallback: integer(4) = maybe ?? 0; // 0
@@ -5576,13 +5420,13 @@ local fallback: integer(4) = maybe ?? 0; // 0
 // local bad = maybe ?? throw;
 
 // 显式给出抛出值；必须在 trap 或 catch 中
-fixed OptionalThrow()
+fixed OptionalThrow: ()
 {
     trap
     {
-        local explicitThrow = maybe ?? throw MyException();
+        local explicitThrow = maybe ?? throw MyError();
     }
-    catch error: Exception
+    catch error: Error
     {
         // ...
     }
@@ -5590,12 +5434,12 @@ fixed OptionalThrow()
 
 // Result 的 ??：Value 取载荷；Alternative 交给右侧续体
 
-fixed read = () Result<integer(4); Exception> =>
+fixed read: () Result<integer(4); Error>
 {
-    return Result<integer(4); Exception>.Value(1);
-};
+    return Result<integer(4); Error>.Value(1);
+}
 
-fixed ReadOrPass(): Result<integer(4); Exception>
+fixed ReadOrPass: () Result<integer(4); Error>
 {
     trap
     {
@@ -5608,12 +5452,12 @@ fixed ReadOrPass(): Result<integer(4); Exception>
         // Alternative 时从当前函数返回整个 Result
         local c = read() ?? return;
     }
-    catch error: Exception
+    catch error: Error
     {
         // ...
     }
 
-    return Result<integer(4); Exception>.Value(0);
+    return Result<integer(4); Error>.Value(0);
 }
 ```
 
@@ -5654,13 +5498,13 @@ ConditionalExpression = Expression "?" Expression ":" Expression .
 
 ```novasharp
 // 定义：函数 Max
-fixed Max(a: integer(4), b: integer(4)): integer(4)
+fixed Max: (a: integer(4), b: integer(4)) integer(4)
 {
     return a > b ? a : b;
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：求两者中的较大值
     local larger: integer(4) = Max(1, 2); // 2
@@ -5680,14 +5524,211 @@ fixed Main(): integer(4)
 }
 ```
 
+### 4.10 操作
+
+#### 4.10.1 操作定义
+
+**操作定义**是为操作提供行为的标识符种类。
+
+```ebnf
+OperationDefinition = { Modifier } "operate" OperationHead [ "=" Expression | Block | AccessorMembers ] .
+
+OperationHead      = OperationNotation [ ":" Type ] .
+
+OperationNotation  = OperatorSymbol | IndexerNotation | ConstructedTypeName | "construct" | "destruct" .
+
+OperatorSymbol = "+" | "-" | "*" | "/" | "%" | "==" | ">" | "<" | "??" | "&" | "|" | "^" | "~" .
+
+IndexerNotation = "[" Parameters "]" .
+```
+
+其中：
+
+- **定义** `OperationDefinition` 为操作定义
+- **定义** `OperationHead` 为操作头部
+- **定义** `OperationNotation` 为操作记法
+- **定义** `OperatorSymbol` 为运算符符号
+- **定义** `IndexerNotation` 为索引记法
+- **定义** `ConstructedTypeName` 为转换目标类型（见 [4.6](#46-构造表达式)）
+- **定义** `construct` 为构造操作名
+- **定义** `destruct` 为析构操作名
+- **定义** `Modifier` 为修饰符（见 [9](#9-修饰符)）
+- **定义** `Type` 为操作类型（见 [3.1](#31-类型构造语法)）
+- **定义** `Expression` 为初始化表达式（见 [4](#4-表达式)）
+- **定义** `Block` 为操作体（见 [5.1](#51-代码块)）
+- 有关 `Parameters`，见 [8.2](#82-参数)
+- 有关 `AccessorMembers`，见 [3.9.2](#392-访问器)
+
+有关操作定义：
+
+- 修饰符列表**必须**位于 `operate` 之前
+- **当**操作记法为 `construct` **或** `destruct` **时**，该定义**必须**为构造操作定义**或**析构操作定义
+- `construct` 构造操作定义**必须**返回空类型
+- `destruct` 析构操作定义**必须**返回空类型
+- `destruct` 析构操作定义的参数列表**必须仅**包含 `this` 参数
+- `construct` 与 `destruct` 操作定义**允许**携带 `this` 参数
+- `construct` 与 `destruct` 操作定义**允许**携带 `public` 修饰符
+- `construct` 与 `destruct` 操作定义**允许**携带 `static` 修饰符
+- 操作记法**必须**与 `operate` 相邻，**且**其间**不得**存在换行**或**注释
+- 运算符符号**必须**以符号本身书写，**不得**加引号
+-  `:` 与 `=` **必须**至少出现一个
+- 除接口声明体中的契约操作外，操作定义**必须**声明在扩展块内（见 [3.9.3](#393-扩展)）
+- **定义**操作的基础可访问性为 `public`
+- **禁止**操作定义携带可访问性修饰符（见 [9.2](#92-可访问性修饰符)），`construct` 与 `destruct` 除外
+- **当**操作定义声明在扩展块内**时**，其参数**允许**访问扩展目标类型的私有成员
+- 同一类型内**不得**重复定义同一操作
+    - **当**两个操作定义具有**相同**的操作记法和参数列表**时**，**判定**二者为同一操作定义
+
+有关类型：
+
+- **当**出现 `:` **时**，操作类型**必须为** `Type`
+- **当**省略 `:` **时**，操作类型**必须**由 `=` 的返回值推断
+- 操作类型**必须**为函数类型（见 [3.7.3](#373-函数类型构造器)）
+- **当**操作记法不是索引记法**时**，操作类型**必须**包含一个**或**两个参数
+    - **当**包含两个参数**时**，**判定**其为二元运算符
+        - 第一个参数**必须**接受左操作数
+        - 第二个参数**必须**接受右操作数
+    - **当**包含一个参数**时**，**判定**其为一元运算符
+        - 该参数**必须**接受操作数
+- **当**操作记法为 `construct` **或** `destruct` **时**，不适用上述一元/二元运算符参数数量规则
+- `construct` 操作定义的参数数量**允许**任意数量
+- `destruct` 操作定义的参数列表**必须仅**包含 `this`
+- `static construct` 操作定义的参数数量**允许**为零
+- 一元运算符**必须仅**为 `-`、`??`、`~` **或**转换运算符（见 [4.9.3](#493-取负表达式)、[4.9.28](#4928-决策表达式)、[4.9.5](#495-按位取反表达式)、[4.3](#43-类型转换表达式)）
+- 操作类型**不得**包含 `this` 参数（见 [8.4](#84-方法)），`construct` 与 `destruct` 除外
+- 操作类型的返回值类型**必须**为运算结果的类型，**但** `??` 运算符除外
+- **当**操作记法为索引记法**时**， `:` **必须**出现，**且**操作类型**必须**以 `Parameters` 为参数列表、以 `Type` 为返回值类型
+- **当**操作记法为索引记法**时**，索引参数**允许**任意数量
+- **当**操作记法为转换目标类型**时**，操作类型的返回值类型**必须**与转换目标类型相同
+    - 参数**必须**接受被转换值
+
+有关逻辑运算：
+
+- 两个 `Expression` 的返回值类型**必须为** `boolean` **或**可隐式转换为 `boolean`
+- **当**未短路**时**，第二个 `Expression` 的返回值**必须**转换为 `boolean` 后返回
+
+有关按位与移位：
+
+- **当**任一操作数的类型存在对应的按位操作定义**时**，**必须**使用该操作定义
+- **当**不存在对应按位操作定义**时**，两个 `Expression` 的返回值类型**必须**相同，**或**其中一方可隐式转换为另一方
+- **当**不存在对应按位操作定义**时**，两个 `Expression` 的返回值类型**必须为**整数类型、基数类型**或**指针类型（见 [3.2](#32-基本类型)、[3.7.2](#372-指针类型构造器)）
+- **当**操作数为指针类型**时**，内置运算**必须**作用于指针本身
+- **当**不存在对应按位取反操作定义**时**，`Expression` 的返回值类型**必须**为整数类型、基数类型**或**指针类型
+- **当**存在对应按位与、按位或**或**按位异或操作定义**时**，返回值类型**必须**为该操作定义的返回类型
+- **当**不存在对应按位与、按位或**或**按位异或操作定义**时**，返回值类型**必须**为 `Expression` 的返回值类型
+- 逻辑移位的返回值类型**必须**为第一个 `Expression` 的返回值类型
+- 回环移位的第一个 `Expression` 的返回值类型**必须为**整数类型**或**基数类型
+- 回环移位的第二个 `Expression` 的返回值类型**必须为**基数类型**或**可隐式转换为基数类型
+- 回环移位的返回值类型**必须为**第一个 `Expression` 的返回值类型
+- 移位次数**必须**按第一个操作数类型的位宽取模
+
+有关 `??` 决策运算符：
+
+- `??` 运算符的操作类型**必须**包含一个参数，**且**其返回值类型**必须为** `Result<TValue; TAlternative>`（见 [4.9.28](#4928-决策表达式)、[15.2](#152-built-in-library-完整内容)）
+- 该参数**必须**接受左操作数
+- `??` 表达式提供的右侧续体**不得**作为 `??` 运算符的参数
+- `??` 运算符**不得**以普通一元运算符的形式调用
+
+有关索引访问器：
+
+- **定义**索引访问器为以索引记法声明的运算符（见 [4.4.3](#443-索引访问表达式)）
+- 索引访问器**必须**出现在 class **或** structure 的扩展块内；接口声明体中的索引访问器为契约，直接声明
+- 索引访问器的体**必须**为 `AccessorMembers`（见 [3.9.2](#392-访问器)）
+- 索引访问器的访问器成员是方法，**且** `this` 参数**必须**显式书写（见 [8.4](#84-方法)）
+- 索引访问器**不得**以 `static` 修饰（见 [9.13](#913-static-修饰符)）
+- 索引访问器的 `get` 与 `set` **必须**提供初始化表达式（见 [3.9.2](#392-访问器)）
+
+有关转换运算符：
+
+- **定义**转换运算符为以转换目标类型声明的运算符
+- 转换运算符**必须**经类型转换表达式调用（见 [4.3](#43-类型转换表达式)）
+- **当**转换运算符携带 `implicitable` **时**，该转换**允许**被隐式调用（见 [9.7](#97-implicitable-修饰符)）
+
+有关重载：
+
+- **允许**多个具有同一操作符号的操作定义共存
+- **允许**同一操作符号定义一个一元运算符和一个二元运算符
+- 同一操作符号的操作定义之间的参数类型**必须**互不相同
+- 有关重载解析与分派，见 [4.9.2](#492-运算符重载)
+
+例如：
+
+```novasharp
+// 定义：结构体 Vector2
+structure Vector2
+{
+    public X: float(4);
+    public Y: float(4);
+
+    extension
+    {
+        public operate construct: (&this: Vector2, x: float(4), y: float(4))
+        {
+            this.X = x;
+            this.Y = y;
+        }
+
+        // 定义：加法重载
+        // 合法：二元加法重载
+        operate +: (left: Vector2, right: Vector2) Vector2
+        {
+            return Vector2(left.X + right.X, left.Y + right.Y);
+        }
+    }
+}
+
+// 定义：结构体 Buffer
+structure Buffer
+{
+    private items: [8] integer(4);
+    private count: integer(4);
+
+    extension
+    {
+        // 合法：索引访问器写在扩展块内
+        operate [index: cardinal(4)]: integer(4)
+        {
+            get = (&this: Buffer, index: cardinal(4)) integer(4) => { return this.items[index]; };
+            set = (&this: Buffer, index: cardinal(4), value: integer(4)) => { this.items[index] = value; }
+        }
+
+        // 合法：运算符也可以写在扩展块内
+        operate ==: (left: Buffer, right: Buffer) boolean
+        {
+            return left.count == right.count;
+        }
+    }
+}
+
+// 非法：参数数量不为一个或两个
+// operate -: (a: Vector2, b: Vector2, c: Vector2) Vector2 { }
+// 错误：操作类型必须包含一个或两个参数
+
+// 非法：含 this 参数
+// operate +: (this: Vector2, right: Vector2) Vector2 { }
+// 错误：操作类型不得包含 this 参数
+
+// 非法：携带可访问性修饰符
+// public operate +: (left: Vector2, right: Vector2) Vector2 { }
+// 错误：操作定义不得携带可访问性修饰符
+
+// 非法：在全局重复定义
+// operate +: (left: Vector2, right: Vector2) Vector2 { }
+// 错误：操作定义不得在全局重复
+
+// 非法：索引访问器出现在类型声明体外
+// operate [index: cardinal(4)]: integer(4) { get; set; }
+// 错误：索引访问器必须出现在扩展块内
+```
+
 ## 5. 语句
 
-**语句**是代码块或文件体中可独立出现的语法单位，其格式如下：
+**语句**是构成代码块或文件体的语法单位。
 
 ```ebnf
 Statement = LocalDefinition
-          | HeapDefinition
-          | OperatorDefinition
+          | OperationDefinition
+          | FunctionDefinition
           | FixedDefinition
           | LinkableDefinition
           | FieldDefinition
@@ -5717,26 +5758,43 @@ Statement = LocalDefinition
           | ReturnStatement
           | ThrowStatement
           | TrapStatement
-          | DisposeStatement
-          | ExpressionStatement .
+          | ExpressionStatement
+          | AttributedStatement
+          | HeapDefinition
+          | DisposeStatement .
 
 FileBody = { Statement } .
-ExpressionStatement = FunctionCallExpression .
+
+ExpressionStatement = FunctionCallExpression | DecisionExpression .
+
+AttributedStatement = { Attribute } ( SetStatement
+                                    | CompoundSetStatement
+                                    | IfStatement
+                                    | WhileStatement
+                                    | DoWhileStatement
+                                    | ForStatement
+                                    | MatchStatement
+                                    | BreakStatement
+                                    | ContinueStatement
+                                    | ReturnStatement
+                                    | ThrowStatement
+                                    | TrapStatement
+                                    | ExpressionStatement ) .
+
 ```
 
 其中：
 
 - **定义** `Statement` 为语句
-- 有关 `LocalDefinition`，见 [5.3](#53-local)
-- 有关 `HeapDefinition`，见 [5.5](#55-heap)
-- 有关 `OperatorDefinition`，见 [4.9](#49-运算符)
-- 有关 `FixedDefinition`，见 [5.4](#54-fixed)
-- 有关 `LinkableDefinition`，见 [5.6](#56-linkable)
+- 有关 `LocalDefinition`，见 [5.4](#54-local)
+- 有关 `OperationDefinition`，见 [4.10.1](#4101-操作定义)
+- 有关 `FixedDefinition`，见 [5.5](#55-fixed)
+- 有关 `LinkableDefinition`，见 [5.8](#58-linkable)
 - 有关 `FieldDefinition`，见 [3.9.1](#391-字段)
 - 有关 `AccessorDefinition`，见 [3.9.2](#392-访问器)
-- 有关 `SetStatement`，见 [5.8](#58-赋值语句)
-- 有关 `CompoundSetStatement`，见 [5.8](#58-赋值语句)
-- 有关 `UseStatement`，见 [5.7](#57-use-语句)
+- 有关 `SetStatement`，见 [5.10](#510-赋值语句)
+- 有关 `CompoundSetStatement`，见 [5.10](#510-赋值语句)
+- 有关 `UseStatement`，见 [5.9](#59-use-语句)
 - 有关 `ModuleDeclaration`，见 [7](#7-模块)
 - 有关 `ClassDeclaration`，见 [3.8.1](#381-类)
 - 有关 `StructureDeclaration`，见 [3.8.2](#382-结构体)
@@ -5747,28 +5805,31 @@ ExpressionStatement = FunctionCallExpression .
 - 有关 `ExtensionDeclaration`，见 [3.9.3](#393-扩展)
 - 有关 `CompileTimeBlock`，见 [11.4](#114-编译期块)
 - 有关 `VerbatimBlock`，见 [14.3.1](#1431-不优化标记)
-- 有关 `AssemblyStatement`，见 [5.2](#52-内联汇编)
+- 有关 `AssemblyStatement`，见 [5.3](#53-内联汇编)
 - 有关 `CompileTimeIf`，见 [11.6](#116-条件编译)
-- 有关 `IfStatement`，见 [5.10.3](#5103-if-语句)
-- 有关 `WhileStatement`，见 [5.10.4](#5104-while-语句)
-- 有关 `DoWhileStatement`，见 [5.10.5](#5105-do-while-语句)
-- 有关 `ForStatement`，见 [5.10.6](#5106-for-语句)
-- 有关 `MatchStatement`，见 [5.10.7](#5107-match-语句)
-- 有关 `BreakStatement`，见 [5.10.8](#5108-break-语句)
-- 有关 `ContinueStatement`，见 [5.10.9](#5109-continue-语句)
-- 有关 `ReturnStatement`，见 [5.11.2](#5112-return-语句)
-- 有关 `ThrowStatement`，见 [5.11.3](#5113-throw-语句)
-- 有关 `TrapStatement`，见 [5.11.4](#5114-trap-语句)
-- 有关 `DisposeStatement`，见 [5.9](#59-dispose-语句)
-- 有关 `ExpressionStatement`，见 [4.5](#45-函数调用表达式)
+- 有关 `IfStatement`，见 [5.11.3](#5113-if-语句)
+- 有关 `WhileStatement`，见 [5.11.4](#5114-while-语句)
+- 有关 `DoWhileStatement`，见 [5.11.5](#5115-do-while-语句)
+- 有关 `ForStatement`，见 [5.11.6](#5116-for-语句)
+- 有关 `MatchStatement`，见 [5.11.7](#5117-match-语句)
+- 有关 `BreakStatement`，见 [5.11.8](#5118-break-语句)
+- 有关 `ContinueStatement`，见 [5.11.9](#5119-continue-语句)
+- 有关 `ReturnStatement`，见 [5.12.2](#5122-return-语句)
+- 有关 `ThrowStatement`，见 [5.12.3](#5123-throw-语句)
+- 有关 `TrapStatement`，见 [5.12.4](#5124-trap-语句)
+- 有关 `ExpressionStatement`，见 [4.5](#45-函数调用表达式)、[4.9.28](#4928-决策表达式)
+- **定义** `AttributedStatement` 为携带 Attribute 的可执行语句
+- 有关 `HeapDefinition`，见 [5.6](#56-heap)
+- 有关 `DisposeStatement`，见 [5.7](#57-dispose-语句)
 
 有关语句：
 
 - **定义**文件体为文件顶层的语句序列
 - 文件体**必须**构成语句作用域（见 [6.1](#61-作用域)）
-- 语句**必须**以语句终止符终止（见 [2.8](#28-语句终止)）
+- 语句**必须**以语句终止符终止（见 [2.7](#27-语句终止)）
 - 成员定义**不得**被视为语句（见 [5.1](#51-代码块)）
-- 表达式语句**必须**求值其函数调用，**且**丢弃返回值
+- 表达式语句**必须**求值其表达式，**且**丢弃结果
+- **当**表达式语句为 `DecisionExpression` **时**，其**必须**求值该决策表达式并丢弃结果
 
 ### 5.1 代码块
 
@@ -5788,12 +5849,12 @@ Block = "{" { Statement | Block } "}" .
 - **定义**类型体为类、结构体、接口、枚举、变体、共同体的体以及扩展块的统称
 - 类型体**必须**由声明序列构成
 - 类型体**允许**包含条件编译；其选中分支**必须**满足该类型体的成员规则（见 [11.6](#116-条件编译)）
-- 类与结构体的类型体**必须仅**直接包含字段定义、模块声明与扩展声明
+- 类与结构体的类型体**必须仅**直接包含字段定义与扩展声明
     - 常量、访问器、运算符、方法与构造/析构函数**必须**位于扩展块内
 - 接口声明体**不得**包含扩展声明；其成员直接声明为契约（见 [3.8.3](#383-接口)）
 - 枚举、变体与共同体的类型体**允许**包含扩展声明（见 [3.9.3](#393-扩展)）
     - 其状态、状态载荷**或**成员定义直接声明；其它成员**必须**位于扩展块内
-- 语句终止符（见 [2.8](#28-语句终止)）**不得**用于语句之外
+- 语句终止符（见 [2.7](#27-语句终止)）**不得**用于语句之外
 
 有关作用域：
 
@@ -5805,7 +5866,7 @@ Block = "{" { Statement | Block } "}" .
 
 ```novasharp
 // 定义：函数 Main 的代码块
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local a: integer(4) = 1;
 
@@ -5818,37 +5879,173 @@ fixed Main(): integer(4)
 // 错误：代码块未闭合
 
 // 非法：缺少匹配的终止字符
-// fixed Main: function() integer(4)
+// fixed Main: () integer(4)
 // {
 //     local a: integer(4) = 1;
 // 错误：代码块未闭合
 ```
 
-### 5.2 内联汇编
+### 5.2 Attribute
+
+**Attribute**是标记存储、自定义类型、参数或 `assembly` 的编译期标签。
+
+```ebnf
+Attribute = "[" AttributeName [ "(" [ AttributeArgument { "," AttributeArgument } ] ")" ] "]" .
+
+AttributeName = Identifier .
+AttributeArgument = Expression .
+```
+
+其中：
+
+- **定义** `Attribute` 为 Attribute 应用
+- **定义** `AttributeName` 为 Attribute 类名
+- **定义** `AttributeArgument` 为 Attribute 参数
+- 有关 `Expression`，见 [4](#4-表达式)
+
+有关类型：
+
+- `AttributeName` **必须**指向继承 `Attribute` 的类
+- `AttributeArgument` **必须**为编译期常量
+- `Nolaa` 的 `Bind` target **允许**为参数**或**可追踪存储引用
+- 上述 target **不得**作为普通值求值
+- Attribute 应用**不得**作为表达式使用
+- Attribute 应用**必须**在编译期构造 Attribute 实例
+- `AttributeArgument` 按位置映射到 Attribute 类 `construct` 的参数列表
+- Attribute 类**允许**声明多个 `construct` 重载；Attribute 应用**必须**匹配其中一个重载
+- **当** `AttributeArgument` 为字符串字面量**且**目标 `construct` 的参数列表包含数组参数展开**时**，编译器**必须**将该字面量展开为指针与长度两个实参
+
+> [!NOTE]
+> **Attribute 实例的生命周期**
+> Attribute 应用仅在编译期构造并使用 Attribute 实例。
+> Attribute 实例的生命周期终止于编译期。
+
+有关目标：
+
+- Attribute **允许**出现在存储定义、自定义类型声明、参数、linkable 声明与可执行语句之前
+- 普通 Attribute **不得**出现在 `assembly` 语句之前
+- `Clobber` **仅允许**出现在 `assembly` 语句之前
+- Attribute 的目标**必须**满足其 `AttributeTarget` 声明
+
+有关普通目标：
+
+- 普通目标是存储定义、自定义类型声明、参数、`linkable` 声明与可执行语句
+
+有关 AttributeTarget：
+
+- `AttributeTarget` **必须**接收一个 `AttributeTargetKind` 位掩码
+- **当**未声明 `AttributeTarget` **时**，Attribute **允许**用于全部普通目标
+- Attribute 的目标**不得**包含 `assembly`，`Clobber` 除外
+
+有关 Clobber：
+
+- `Clobber` **必须**以字符串字面量作为唯一参数
+- `Clobber` 的字符串参数**必须**表示一个资源
+- `Clobber` 的字符串参数**不得**重复
+- 多个 `Clobber` **允许**同时出现
+- `Clobber` 的资源名由 `Resource` 字段保存
+- **当**未声明任何 `Clobber` **时**，编译器**必须**假定全部寄存器、条件标志与内存被破坏
+
+有关 Statement Attribute：
+
+- Attribute **允许**出现在可执行语句之前
+- 语句 Attribute **仅**作用于紧随其后的一个语句
+- 存储定义、类型声明与参数**不得**使用 Statement 目标
+- `assembly` **仅允许**使用 `Clobber`
+
+有关 NOLAA：
+
+- NOLAA **必须**经 `Nolaa` Attribute 表达
+- `Nolaa` 的 `NolaaMode` **必须**为 `Abandon`、`Bind`、`NoDemand`、`Borrow` 或 `Retain`
+- **仅** `Bind` **允许**携带 `target`
+- `Bind` **必须**携带 `target`
+- `target` **必须**指向参数**或**可追踪存储
+- `Nolaa` 的目标与模式**必须**满足 [12.1](#121-nolaa) 的目标表
+
+例如：
+
+```novasharp
+// 示例：用户定义的 Attribute 类 Tag
+class Tag: Attribute
+{
+    public fixed Name: &cardinal(1);
+    public fixed Length: cardinal(4);
+
+    extension
+    {
+        public operate construct: (this: Tag, name: [length: cardinal(4)] cardinal(1))
+        {
+            this.Name = name;
+            this.Length = length;
+        }
+    }
+}
+
+// 合法：类型 Attribute
+[Tag("data")]
+// 定义：class Data
+class Data
+{
+}
+
+// 合法：参数 Attribute
+fixed F: ([Tag("input")] value: integer(4))
+{
+}
+
+// 合法：assembly 专用 Clobber
+fixed Demo: () integer(4)
+{
+    [Clobber("eax")]
+    [Clobber("edx")]
+    assembly
+    {
+    }
+
+    return 0;
+}
+
+// 非法：普通 Attribute 用于 assembly
+// [Tag("data")]
+// assembly
+// {
+// }
+// 错误：普通 Attribute 不得用于 assembly
+
+// 非法：Clobber 用于字段
+// [Clobber("eax")]
+// public Value: integer(4);
+// 错误：Clobber 仅允许用于 assembly
+```
+
+### 5.3 内联汇编
 
 **内联汇编**是在函数体中嵌入目标架构汇编文本的语句。
 
 有关语法：
 
 ```ebnf
-AssemblyStatement = "assembly" [ "with" AssemblyClobbers ] AssemblyBlock .
-AssemblyClobbers = "clobber" "(" [ StringLiteral { "," StringLiteral } ] ")" .
+AssemblyStatement = { Attribute } "assembly" AssemblyBlock .
 AssemblyBlock = "{" AssemblyContent "}" .
-AssemblyContent = { AssemblyPlaceholder } .
-AssemblyPlaceholder = "@" "[" Expression [ ":" AssemblyDirection "]" "]" .
+AssemblyContent = ? 目标架构词法驱动的汇编文本，其中的占位符按 AssemblyPlaceholder 解析 ? .
+AssemblyPlaceholder = "@" "[" Expression [ ":" AssemblyDirection ] "]" .
 AssemblyDirection = "in" | "out" .
 ```
 
 其中：
 
 - **定义** `AssemblyStatement` 为内联汇编语句
-- **定义** `AssemblyClobbers` 为汇编资源破坏声明
 - **定义** `AssemblyBlock` 为汇编文本块
-- **定义** `AssemblyContent` 为汇编文本块中的占位符内容
+- **定义** `AssemblyContent` 为汇编文本块中的占位符与汇编文本
 - **定义** `AssemblyPlaceholder` 为汇编操作数占位符
 - **定义** `AssemblyDirection` 为操作数方向
 - 有关 `Expression`，见 [4](#4-表达式)
-- 有关 `StringLiteral`，见 [2.7.8](#278-字符串)
+- 有关 `Attribute`，见 [5.2](#52-attribute)
+
+有关上下文关键字：
+
+- `out` **仅允许**在本语句中作为上下文关键字
+- `in` 在本语句的占位符中表示只读操作数
 
 有关位置：
 
@@ -5892,14 +6089,9 @@ AssemblyDirection = "in" | "out" .
 - `@@[` **必须**输出字面量 `@[`
 - 未转义的 `}` **必须**结束汇编块
 
-有关 clobber：
+有关 Clobber Attribute：
 
-- `clobber(...)` **仅允许**出现在 `assembly` 头部
-- `clobber(...)` **仅允许**出现一次
-- `clobber(...)` 的参数**必须**为字符串字面量
-- `clobber(...)` 的参数**不得**重复
-- **当**未声明 `clobber(...)` **时**，编译器**必须**假定所有寄存器、条件标志与内存被破坏
-- `clobber()` **必须**表示没有额外资源被破坏
+- `Clobber` 的声明、参数与目标规则见 [5.2](#52-attribute)
 - `"memory"` **必须**表示可能读写任意内存
 - `"cc"` **必须**表示条件标志被修改
 - 其它字符串**必须**表示寄存器或编译器定义的资源
@@ -5919,7 +6111,7 @@ AssemblyDirection = "in" | "out" .
 - 编译器**不得**合并 `assembly`
 - 编译器**不得**跨 `assembly` 重排内存访问
 - `"memory"` **必须**作为内存屏障
-- **当**未声明 `clobber(...)` **时**，汇编块**必须**作为全局屏障
+- **当**未声明任何 `Clobber` **时**，汇编块**必须**作为全局屏障
 
 有关诊断：
 
@@ -5928,30 +6120,41 @@ AssemblyDirection = "in" | "out" .
 - 显式 `inout` **必须**报错
 - `:out` 目标不是左值**必须**报错
 - 无标记占位符不是左值**必须**报错
-- `clobber` 参数不是字符串**必须**报错
-- `clobber` 参数重复**必须**报错
+- `Clobber` 参数不是字符串**必须**报错
+- `Clobber` 参数重复**必须**报错
 - 汇编文本不能被目标架构解释**必须**报错
 
 例如：
 
 ```novasharp
-// 合法：带 clobber 的汇编块
-assembly with clobber("memory", "cc")
+fixed Demo: () integer(4)
 {
-    mov @[result:out], @[value:in]
-}
+    local result: integer(4);
+    local value: integer(4) = 1;
+    local counter: integer(4) = 0;
 
-// 合法：默认先读后写
-assembly
-{
-    add @[counter], 1
-}
+    // 合法：带 Clobber Attribute 的汇编块
+    [Clobber("memory")]
+    [Clobber("cc")]
+    assembly
+    {
+        mov @[result:out], @[value:in]
+    }
 
-// 合法：转义字面量 @ 与 }
-assembly
-{
-    @@label
-    @}
+    // 合法：默认先读后写
+    assembly
+    {
+        add @[counter], 1
+    }
+
+    // 合法：转义字面量 @ 与 }
+    assembly
+    {
+        @@label
+        @}
+    }
+
+    return 0;
 }
 ```
 
@@ -5973,12 +6176,12 @@ assembly
 // 错误：无标记占位符必须为可赋值左值
 ```
 
-### 5.3 local
+### 5.4 local
 
-**local**是在当前作用域内取得实例存储的标识符种类，其格式如下：
+**local**是在当前作用域内取得实例存储的标识符种类。
 
 ```ebnf
-LocalDefinition = { Modifier } "local" [ "@" ] LocalItem { "," LocalItem } .
+LocalDefinition = { Attribute } { Modifier } "local" [ "@" ] LocalItem { "," LocalItem } .
 
 LocalItem       = Name [ ":" Type ] [ "=" Expression ] .
 ```
@@ -6000,8 +6203,7 @@ LocalItem       = Name [ ":" Type ] [ "=" Expression ] .
 - 每个 `LocalItem` 的 `:` 与 `=` **必须**至少出现一个
 - 每个 `LocalItem` **必须**按书写顺序定义
 - 每个 `LocalItem` **必须**独立进行类型推断与初始化
-- 有关定义简写，见 [2.5](#25-标识符定义简写)
-- 有关默认可访问性，见 [9.1](#91-可访问性修饰符)
+- 有关默认可访问性，见 [9.2](#92-可访问性修饰符)
 
 有关初始化：
 
@@ -6009,7 +6211,7 @@ LocalItem       = Name [ ":" Type ] [ "=" Expression ] .
 -  `Expression` 的返回值类型**必须为**变量类型**或**可隐式转换为变量类型
 - **当**出现 `=` **时**，变量存储**必须**被 `Expression` 的返回值覆盖
     - **定义**上述行为为变量的初始化
-- **当**省略 `=` **时**，变量**必须**为未初始化变量（见 [12.1](#121-内存分配)）
+- **当**省略 `=` **时**，变量**必须**为未初始化变量（见 [12.2](#122-内存管理)）
 - **当**省略 `:` **时**，变量类型**必须**由 `=` 的返回值推断
 
 有关类型：
@@ -6019,16 +6221,19 @@ LocalItem       = Name [ ":" Type ] [ "=" Expression ] .
 
 有关作用域：
 
-- 变量的存储期**必须为**作用域存储期（见 [12.1](#121-内存分配)）
+- **定义**全局变量为声明在文件顶层**或**模块顶层的 `local` 变量
+- 全局变量**必须**以 `local` 声明
+- 全局变量**必须**使用全局数据区存储
+- 函数体内的变量**必须**具有作用域存储期（见 [12.2](#122-内存管理)）
+- 文件顶层或模块顶层的变量**必须**具有全局存储期（见 [12.2](#122-内存管理)）
 - 变量的作用域**必须为**声明所在作用域
 - **当**声明位于函数体内**时**，变量存储**必须**位于栈上
 - **当**声明位于模块体**或**文件体**时**，变量存储**必须**位于全局数据区
-- 有关堆存储期，见 [5.5](#55-heap)
 
 例如：
 
 ```novasharp
-// 合法：定义变量
+// 合法：定义全局变量
 local Count: integer(4) = 15;
 
 // 合法：自动类型推断
@@ -6055,9 +6260,9 @@ local value: integer(4);
 local a = 1, b = () => { return; }, c: boolean;
 ```
 
-### 5.4 fixed
+### 5.5 fixed
 
-**fixed**是初始化后不可被赋值的标识符种类，其格式如下：
+**fixed**是构造完成后不可被赋值的标识符种类，其格式如下：
 
 > [!NOTE]
 > **NovaSharp vs. C#**
@@ -6078,30 +6283,34 @@ FixedDefinition = { Modifier } "fixed" [ "@" ] Name [ GenericParameters ] [ ":" 
 - **定义** `Expression` 为初始化表达式（见 [4](#4-表达式)）
 - **定义** `Block` 为函数常量的体（见 [5.1](#51-代码块)）
 
+有关固定字段：
+
+- `class` **或** `structure` 声明体的直接成员使用 `FieldDefinition` 声明固定字段
+- `FixedDefinition` 用于非类型体位置
+- 接口声明体中的 `fixed` **必须**为方法契约（见 [3.8.3](#383-接口)）
+- 固定字段的定义、布局与赋值位置见 [3.9.1](#391-字段)
+
 有关常量定义：
 
 - 修饰符列表**必须**位于 `fixed` 之前
-- 有关定义简写，见 [2.5](#25-标识符定义简写)
 
 有关初始化：
 
 - **当**常量出现在接口声明体内**时**，常量**不得**被初始化（见 [3.8.3](#383-接口)）
-- **当** fixed 不出现在接口声明体内**时**，fixed **必须**被初始化，即 `=` 与 `Block` **必须**出现一个
+- **当** fixed 不出现在接口声明体内**且**不是固定字段**时**，fixed **必须**被初始化，即 `=` 与 `Block` **必须**出现一个
 - 非函数常量的初始化与只读段规则，见 [14.2](#142-启动流程)
--  `uninitialized` **不得**作为常量的初始值（见 [2.7.13](#2713-未初始化)）
+-  `uninitialized` **允许**作为非固定字段常量的初始值（见 [2.6.13](#2613-未初始化)）
 - **当**省略 `:` **时**，常量类型**必须**由 `=` 的返回值推断
-- 常量**仅允许**通过初始化的方式被赋值（见 [5.8](#58-赋值语句)）
+- 非固定字段常量**仅允许**通过初始化的方式被赋值（见 [5.10](#510-赋值语句)）
 -  `Expression` 的返回值类型**必须为**常量类型**或**可隐式转换为常量类型
 
-有关接口常量：
+有关接口函数常量：
 
-- 接口值常量**必须**为实例契约成员
-- 接口值常量**不得**初始化
-- 实现类型**必须**以 `fixed` 提供接口值常量
-- 实现类型**不得**以 `static fixed` 提供接口值常量
-- 接口函数常量**必须**为方法
-- 接口函数常量**必须**携带 `this` 参数
-- 实例级函数常量**不得**作为自定义类型成员
+- 接口函数常量**必须**为方法契约
+- 接口函数常量**允许**省略 `this` 参数
+- 省略的 `this` 参数**必须**插入为参数列表首位
+- 实例级函数常量**不得**作为 `class` **或** `structure` 的直接成员
+- 接口方法契约除外
 - `static fixed` 函数常量**允许**作为自定义类型成员
 
 有关泛型：
@@ -6111,11 +6320,11 @@ FixedDefinition = { Modifier } "fixed" [ "@" ] Name [ GenericParameters ] [ ":" 
 有关函数常量：
 
 - **定义**函数常量为类型为函数类型（见 [3.7.3](#373-函数类型构造器)）的常量
-- **定义**方法为参数列表中含有 `this` 参数的函数常量（见 [8.4](#84-方法)）
+- 有关方法，见 [8.4](#84-方法)
 
 有关访问：
 
-- **允许**以 `static` 修饰（见 [9.14](#914-static-修饰符)）
+- **允许**以 `static` 修饰（见 [9.13](#913-static-修饰符)）
 
 例如：
 
@@ -6127,13 +6336,13 @@ fixed INT_MAX: integer(4) = 0xFFFF;
 fixed Flag = true;
 
 // 合法：泛型函数常量
-fixed Echo<T>(value: T): T
+fixed Echo<T>: (value: T) T
 {
     return value;
 }
 
 // 合法：脱糖的函数常量
-fixed Desugar() =
+fixed Desugar: () =
     () =>
     {
 
@@ -6142,35 +6351,28 @@ fixed Desugar() =
 // 定义：接口 IValue
 interface IValue
 {
-    // 合法：接口内的常量不得初始化
-    public fixed Default: integer(4);
+    // 合法：接口方法契约
+    public fixed Get: () integer(4);
 }
 
 // 非法：常量缺少初始化
 // fixed Bad: integer(4);
 // 错误：常量必须被初始化
-
-// 非法：接口内的常量被初始化
-// interface Bad
-// {
-//     public fixed Value: integer(4) = 0;
-// }
-// 错误：接口内的常量不得被初始化
 ```
 
-### 5.5 heap
+### 5.6 heap
 
 **heap**是在堆上取得实例存储的标识符种类，其格式如下：
 
 ```ebnf
-HeapDefinition = { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ "=" Expression ] .
+HeapDefinition = { Attribute } { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ "=" Expression ] .
 ```
 
 其中：
 
 - **定义** `HeapDefinition` 为堆分配定义
 - **定义** `Modifier` 为修饰符（见 [9](#9-修饰符)）
-- **定义** `ManualModifier` 为 manual 修饰符，用以指明该堆存储不受对象生命周期分析算法管辖（见 [9.8](#98-manual-修饰符)、[12.2](#122-nolaa)）
+- **定义** `ManualModifier` 为 manual 修饰符，用以指明该堆存储不受 NOLAA 管辖（见 [9.1](#91-manual-修饰符)、[12.1](#121-nolaa)）
 - **定义** `Name` 为堆内存空间名（见 [2.4](#24-标识符)）
 - **定义** `Type` 为堆内存空间容纳值的类型（见 [3.1](#31-类型构造语法)）
 - **定义** `Expression` 为初始值表达式（见 [4](#4-表达式)）
@@ -6179,9 +6381,8 @@ HeapDefinition = { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ 
 
 - 修饰符列表**必须**位于 `heap` 之前
 -  `:` 与 `=` **必须**至少出现一个
-- 有关定义简写，见 [2.5](#25-标识符定义简写)
 - 有关分配器表达式，见下文
-- 有关默认可访问性，见 [9.1](#91-可访问性修饰符)
+- 有关默认可访问性，见 [9.2](#92-可访问性修饰符)
 
 有关类型：
 
@@ -6199,29 +6400,36 @@ HeapDefinition = { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ 
 - **当** `DefaultAllocator` 不存在**时**，省略分配器表达式**必须**报错
 - `DefaultAllocator` **必须**由开发者**或**平台提供
 - `DefaultAllocator` **必须**在首次省略分配器的 `heap` 前初始化
-- 分配单位**必须**记录实际分配器，供 `dispose` 使用（见 [5.9](#59-dispose-语句)）
-- **当** `Allocate` 返回 `Value` **时**，`heap` **必须**使用其指针
-- **当** `Allocate` 返回 `Alternative` **时**，`heap` **必须**产生 `AllocateFailedException` 运行时异常（见 [5.11.1](#5111-异常处理)）
-- **当** `heap` 产生 `AllocateFailedException` **时**，`Name` **不得**被绑定，初始化表达式**不得**执行
+- 分配单位**必须**记录实际分配器，供 `dispose` 使用（见 [5.7](#57-dispose-语句)）
+- **当** `Allocate` 返回有效地址**时**，`heap` **必须**使用其指针
+- **当** `Allocate` 成功**时**，`heap` **必须**向 `Allocate` 传入 `Type` 的实例布局大小
+- **当** `Allocate` 成功**时**，`heap` **必须**向 `Allocate` 传入 `Type` 的实例对齐
+- 分配失败规则见 [12.2](#122-内存管理)
+
+有关 NOLAA：
+
+- `heap` 定义**允许**携带 `[Nolaa(...)]`
+- `heap` 上的 `Nolaa` **仅允许** `Abandon`、`Bind`
+- `Bind` 的 target **必须**为可追踪存储
 
 有关初始化：
 
 - 堆存储**必须**在初始化完成前取得
 - **当**出现 `=` **时**，堆存储**必须**被 `Expression` 的返回值覆盖
     - **定义**上述行为为堆分配标识符的初始化
-- **当**省略 `=` **时**，堆存储**必须**为未初始化堆存储（见 [12.1](#121-内存分配)）
+- **当**省略 `=` **时**，堆存储**必须**为未初始化堆存储（见 [12.2](#122-内存管理)）
 
 有关作用域：
 
-- 堆分配标识符的作用域**必须**与同位置的 `local` 一致（见 [5.3](#53-local)）
-- **当**作用域结束**时**，堆存储**不得**随之释放（见 [12.1](#121-内存分配)）
+- 堆分配标识符的作用域**必须**与同位置的 `local` 一致（见 [5.4](#54-local)）
+- **当**作用域结束**时**，堆存储**不得**随之释放（见 [12.2](#122-内存管理)）
 
 有关生命周期：
 
-- **当**省略 `manual` **时**，堆存储**必须**由对象生命周期分析算法判定释放（见 [12.2](#122-nolaa)）
+- **当**省略 `manual` **时**，堆存储**必须**由 NOLAA 判定释放（见 [12.1](#121-nolaa)）
 - **当**出现 `manual` **时**，堆存储**必须**由开发者释放
-- **允许**两种堆存储以 dispose 语句显式释放（见 [5.9](#59-dispose-语句)）
-- **当**堆存储被显式释放**时**，对象生命周期分析算法**不得**再次释放该存储（见 [12.2](#122-nolaa)）
+- **允许**两种堆存储以 dispose 语句显式释放（见 [5.7](#57-dispose-语句)）
+- **当**堆存储被显式释放**时**，NOLAA **不得**再次释放该存储（见 [12.1](#121-nolaa)）
 
 例如：
 
@@ -6233,7 +6441,7 @@ class Node
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 假设：DefaultAllocator 已由开发者提供
 
@@ -6263,26 +6471,129 @@ fixed Main(): integer(4)
 // 错误：manual 必须位于 heap 之前
 ```
 
-### 5.6 linkable
+### 5.7 dispose 语句
+
+**dispose 语句**是销毁堆存储的语句，其格式如下：
+
+```ebnf
+DisposeStatement = "dispose" ( Identifier | PointerMemberAccessExpression ) .
+```
+
+其中：
+
+- **定义** `DisposeStatement` 为 dispose 语句
+    -  dispose 语句**必须仅**出现在函数体或编译期块中（见 [2.6.12](#2612-函数)、[11.4](#114-编译期块)）
+- 编译期块中的 `dispose` **必须**调用析构函数
+- 编译期块中**不得**自动插入 `dispose`
+- **定义** `Identifier` 为销毁目标标识符（见 [2.4](#24-标识符)）
+- **定义** `PointerMemberAccessExpression` 为指针成员访问形式的销毁目标（见 [4.4.2](#442-指针成员访问表达式)）
+- 销毁目标**必须**指向堆分配单位（见 [5.6](#56-heap)）
+- 销毁目标**必须**可访问（见 [9.2](#92-可访问性修饰符)）
+
+有关目标：
+
+- 销毁目标**必须**指向堆分配单位（见 [5.6](#56-heap)、[12.1](#121-nolaa)）
+- 销毁目标**不得**指向作用域存储期的实例（见 [12.2](#122-内存管理)）
+- 销毁目标**不得**为常量（见 [5.5](#55-fixed)）
+- 上述判定**必须**由编译器执行（见 [12.1](#121-nolaa)）
+
+有关行为：
+
+- 按销毁目标的类型的生命周期销毁实例（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
+- 销毁**必须**先调用析构函数，再回收内存
+    - **当**析构函数未完成**时**，回收**不得**执行（见 [3.8.1](#381-类)）
+    - 回收**必须**由分配单位记录的 `IAllocator.Deallocate` 完成
+    - 释放失败规则见 [12.2](#122-内存管理)
+- 销毁**必须仅**释放销毁目标所指的分配单位
+    - 销毁**不得**连带释放该实例所引用的其他分配单位
+- **定义**上述行为为显式释放（见 [12.2](#122-内存管理)）
+
+有关生命周期：
+
+- **当**销毁目标所指的分配单位由 `heap` 分配**时**，NOLAA **不得**在显式释放后再次释放其存储（见 [12.1](#121-nolaa)）
+- **当**销毁目标所指的分配单位由 `manual heap` 分配**时**，开发者**必须**以 dispose 语句释放其存储（见 [5.6](#56-heap)）
+- **当**销毁早于安全点**时**，NOLAA **必须**发出 Early-Dispose Warning（见 [12.1](#121-nolaa)）
+
+有关已销毁实例：
+
+- 已被销毁的实例**不得**被读取**或**写入
+- 已被销毁的实例**不得**被重复销毁
+    - **当**上述要求被违反**时**，NOLAA **必须**发出 Double-Dispose Warning（见 [12.1](#121-nolaa)）
+- **当**上述情形无法被 NOLAA 判定**时**，该情形为危险行为
+    - 编译器**应当**予以 Warning
+
+例如：
+
+```novasharp
+// 定义：类 Token
+class Token
+{
+    public Value: integer(4);
+}
+
+// 定义：函数 Make
+fixed Make: () Token
+{
+    // 合法：token 经返回值逃逸，本函数内不存在安全点，NOLAA 不插入 dispose
+    heap token: Token = Token();
+
+    return token;
+}
+
+// 定义：函数 Main
+fixed Main: () integer(4)
+{
+    // 合法：销毁自动堆存储
+    heap token: Token = Token();
+    dispose token;
+
+    // 合法：销毁手动堆存储
+    manual heap raw: Token = Token();
+    dispose raw;
+
+    // 合法：变量指向堆分配单位，可被销毁
+    local made: Token = Make();
+    dispose made;
+
+    return 0;
+}
+
+// 非法：销毁指向作用域存储期的实例
+// local local: integer(4) = 1;
+// dispose local;
+// 错误：销毁目标必须指向堆分配单位
+
+// 危险：销毁后再次访问
+// heap token: Token = Token();
+// dispose token;
+// token.Value = 1;
+```
+
+### 5.8 linkable
 
 **linkable**是保证标识符以外部符号暴露的标识符种类，其格式如下：
 
 ```ebnf
-LinkableDefinition = { Modifier } "linkable" [ "(" StringLiteral ")" ] FunctionShorthand
-                   | { Modifier } "linkable" [ "(" StringLiteral ")" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] .
+LinkableDefinition = { Attribute } { Modifier } "linkable" [ "(" StringLiteral ")" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] .
 ```
 
 其中：
 
 - **定义** `LinkableDefinition` 为 linkable 定义
+- **定义** `Attribute` 为 linkable 声明上的编译期标签（见 [5.2](#52-attribute)）
 - **定义** `Modifier` 为修饰符（见 [9](#9-修饰符)）
-- **定义** `StringLiteral` 为符号名字符串（见 [2.7.8](#278-字符串)）
-- **定义** `FunctionShorthand` 为函数简写（见 [2.5](#25-标识符定义简写)）
+- **定义** `StringLiteral` 为符号名字符串（见 [2.6.8](#268-字符串)）
 - **定义** `Name` 为名称（见 [2.4](#24-标识符)）
 - **定义** `GenericParameters` 为泛型参数列表（见 [10.1](#101-泛型参数)）
 - **定义** `Type` 为类型（见 [3.1](#31-类型构造语法)）
 - **定义** `Expression` 为初始化表达式（见 [4](#4-表达式)）
 - **定义** `Block` 为函数体（见 [5.1](#51-代码块)）
+
+有关类型写法：
+
+- `linkable` 函数类型**必须**写为 `(P) R`
+- `linkable` **不得**使用函数简写
+- `linkable` **不得**插入 `this`
 
 有关定义：
 
@@ -6294,10 +6605,32 @@ LinkableDefinition = { Modifier } "linkable" [ "(" StringLiteral ")" ] FunctionS
 - `linkable` 值**允许**为任意类型
 - `linkable` 定义的修饰符列表**必须仅**包含可访问性修饰符
 
+有关 NOLAA 声明：
+
+- `linkable` 声明**允许**携带 `[Nolaa(...)]`
+- 声明上的 `Nolaa` **仅允许** `NoDemand`、`Borrow`、`Retain`
+- 声明上的 `Nolaa` 模式**必须**作为未显式携带 NOLAA 的固定参数的默认模式
+- `wildcard` **不得**参与声明默认模式
+- 固定参数上的显式 `Nolaa` **必须**覆盖声明默认模式
+- 声明上的 `Nolaa` **必须**表示该 `linkable` 调用已被 NOLAA 知晓，**不得**因外部调用未声明 NOLAA 而放弃
+- `Bind` **不得**作为声明默认模式
+
+有关重载：
+
+- `linkable` 函数常量适用与普通函数常量相同的重载决议（见 [8.5](#85-重载决议)）
+- `Terminate` 与 `Terminate<T>` 按泛型重载处理
+
+有关 NOLAA 参数：
+
+- `linkable` 的参数**允许**携带 `[Nolaa(...)]`
+- 参数上的 `Nolaa` **仅允许** `NoDemand`、`Borrow`、`Retain`、`Bind`
+- `Bind` 的参数 target **必须**为参数列表中的其它参数
+- 参数列表的其它规则，见 [8.2](#82-参数)
+
 有关初始化：
 
 - **当**省略 `=` 与 `Block` **时**，符号**必须**由外部提供
-- **当**省略 `=` 与 `Block` **且**不是 `FunctionShorthand` **时**，`:` **必须**出现
+- **当**省略 `=` 与 `Block` **时**，`:` **必须**出现
 - **当**出现 `Block` **时**，类型**必须**为函数类型
 - **当**出现 `=` **时**，`Expression` 的类型**必须**为 `Type` **或**可隐式转换为 `Type`
 - **当**出现 `=` **时**，该定义**必须**为常量初始化
@@ -6326,7 +6659,7 @@ LinkableDefinition = { Modifier } "linkable" [ "(" StringLiteral ")" ] FunctionS
 
 - `linkable` **允许**出现在文件顶层、模块体**或**扩展块中
 - `linkable` **不得**出现在函数体**或**类型体直接成员中
-- `linkable` **不得**使用 `Construct` **或** `Destruct` 作为名称
+- `linkable` **不得**使用 `construct` **或** `destruct` 作为名称
 
 > [!NOTE]
 > **由 linkable 带来的副作用由开发者自行承担**
@@ -6336,13 +6669,20 @@ LinkableDefinition = { Modifier } "linkable" [ "(" StringLiteral ")" ] FunctionS
 
 ```novasharp
 linkable ExternalCounter: integer(4);
-linkable ExternalBuffer: pointer cardinal(1);
-linkable ExternalCallback: function(value: integer(4)) integer(4);
+linkable ExternalBuffer: &cardinal(1);
+linkable ExternalCallback: (value: integer(4)) integer(4);
 
 public linkable("Total") ExternalValue: integer(4);
+
+[Nolaa(NolaaMode.NoDemand)]
+public linkable("printf") Printf: (
+    [Nolaa(NolaaMode.Borrow)] format: &cardinal(1),
+    wildcard;
+    CallingConvention.CDeclaration
+) integer(4);
 ```
 
-### 5.7 use 语句
+### 5.9 use 语句
 
 **use 语句**是将目标标识符的成员引入当前作用域的语句，其格式如下：
 
@@ -6358,7 +6698,7 @@ UseStatement = "use" Identifier { "," Identifier } .
 有关 use 语句：
 
 - use 语句**必须**将每个目标标识符的成员引入当前作用域
-- use 语句**必须**以语句终止符终止（见 [2.8](#28-语句终止)）
+- use 语句**必须**以语句终止符终止（见 [2.7](#27-语句终止)）
 
 有关作用域：
 
@@ -6385,7 +6725,7 @@ module OtherModule
 use MyModule, OtherModule;
 
 // 合法：在代码块中引入，仅对该块内其后的代码生效
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     use MyModule;
 
@@ -6393,7 +6733,7 @@ fixed Main(): integer(4)
 }
 ```
 
-### 5.8 赋值语句
+### 5.10 赋值语句
 
 **赋值语句**是以目标值表达式覆盖赋值目标所占内存的语句，其格式如下：
 
@@ -6410,13 +6750,13 @@ AssignmentTarget      = Identifier
 其中：
 
 - **定义** `SetStatement` 为赋值语句
-    - 赋值语句**必须仅**出现在函数体中（见 [2.7.12](#2712-函数)）
+    - 赋值语句**必须仅**出现在函数体中（见 [2.6.12](#2612-函数)）
 - **定义** `CompoundSetStatement` 为复合赋值语句
-    - 复合赋值语句**必须仅**出现在函数体中（见 [2.7.12](#2712-函数)）
+    - 复合赋值语句**必须仅**出现在函数体中（见 [2.6.12](#2612-函数)）
 - **定义** `AssignmentTarget` 为赋值目标
 - **定义** `Identifier` 为标识符形式的赋值目标（见 [2.4](#24-标识符)）
     - 上述标识符**必须**指向可访问的、在当前语句所在上下文中可被赋值的标识符
-    - 上述标识符**必须**指向变量（见 [5.3](#53-local)）、堆分配标识符（见 [5.5](#55-heap)）、字段（见 [3.9.1](#391-字段)）**或**访问器（见 [3.9.2](#392-访问器)）
+    - 上述标识符**必须**指向变量（见 [5.4](#54-local)）、字段（见 [3.9.1](#391-字段)）、参数**或**访问器（见 [3.9.2](#392-访问器)）
 - **定义** `IndexAccessExpression` 为索引访问形式的赋值目标（见 [4.4.3](#443-索引访问表达式)）
 - **定义** `PointerMemberAccessExpression` 为指针成员访问形式的赋值目标（见 [4.4.2](#442-指针成员访问表达式)）
 - **定义** `Expression` 为目标值表达式（见 [4](#4-表达式)）
@@ -6451,13 +6791,13 @@ class Counter
 {
     public Count: integer(4);
 
-    public Items[3]: integer(4);
+    public Items: [3] integer(4);
 
     extension
     {
         public accessor Value: integer(4) => Count;
 
-        operator [index: cardinal(4)]: integer(4)
+        operate [index: cardinal(4)]: integer(4)
         {
             get = (this: Counter, index: cardinal(4)) integer(4) => { return this.Items[index]; };
             set = (this: Counter, index: cardinal(4), value: integer(4)) => { this.Items[index] = value; }
@@ -6466,7 +6806,7 @@ class Counter
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 定义：变量 value
     local value: integer(4) = 0;
@@ -6478,7 +6818,7 @@ fixed Main(): integer(4)
     value += 1;
 
     // 合法：以 5 覆盖数组元素所占内存
-    local numbers[3]: integer(4) = { 1, 2, 3 };
+    local numbers: [3] integer(4) = { 1, 2, 3 };
     numbers[0] = 5;
 
     // 合法：复合赋值作用于数组元素
@@ -6496,10 +6836,10 @@ fixed Main(): integer(4)
     // 合法：以 6 覆盖索引访问器所占内存，调用其 set
     counter[0] = 6;
 
-    // 定义：堆分配实例 node
-    heap node: Counter = Counter();
+    // 定义：局部实例 node
+    local node: Counter = Counter();
 
-    // 合法：以 4 覆盖堆存储所占内存
+    // 合法：以 4 覆盖实例字段所占内存
     node.Count = 4;
 
     // 定义：常量 immutable
@@ -6513,107 +6853,9 @@ fixed Main(): integer(4)
 }
 ```
 
-### 5.9 dispose 语句
+### 5.11 逻辑控制流
 
-**dispose 语句**是销毁堆存储的语句，其格式如下：
-
-```ebnf
-DisposeStatement = "dispose" ( Identifier | PointerMemberAccessExpression ) .
-```
-
-其中：
-
-- **定义** `DisposeStatement` 为 dispose 语句
-    -  dispose 语句**必须仅**出现在函数体或编译期块中（见 [2.7.12](#2712-函数)、[11.4](#114-编译期块)）
-- 编译期块中的 `dispose` **必须**调用析构函数
-- 编译期块中**不得**自动插入 `dispose`
-- **定义** `Identifier` 为销毁目标标识符（见 [2.4](#24-标识符)）
-- **定义** `PointerMemberAccessExpression` 为指针成员访问形式的销毁目标（见 [4.4.2](#442-指针成员访问表达式)）
-- 销毁目标**必须**指向堆分配单位（见 [5.5](#55-heap)）
-- 销毁目标**必须**可访问（见 [9.1](#91-可访问性修饰符)）
-
-有关目标：
-
-- 销毁目标**必须**指向堆分配单位（见 [5.5](#55-heap)、[12.2](#122-nolaa)）
-- 销毁目标**不得**指向作用域存储期的实例（见 [12.1](#121-内存分配)）
-- 销毁目标**不得**为常量（见 [5.4](#54-fixed)）
-- 上述判定**必须**由编译器执行（见 [12.2](#122-nolaa)）
-
-有关行为：
-
-- 按销毁目标的类型的生命周期销毁实例（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
-- 销毁**必须**先调用析构函数，再回收内存
-    - **当**析构函数未完成**时**，回收**不得**执行（见 [3.8.1](#381-类)）
-    - 回收**必须**由分配单位记录的 `IAllocator.Deallocate` 完成
-    - **当** `Deallocate` 返回 `Alternative` **时**，**必须**产生 `DeallocateFailedException` 运行时异常（见 [5.11.1](#5111-异常处理)）
-- 销毁**必须仅**释放销毁目标所指的分配单位
-    - 销毁**不得**连带释放该实例所引用的其他分配单位
-- **定义**上述行为为显式释放（见 [12.1](#121-内存分配)）
-
-有关生命周期：
-
-- **当**销毁目标所指的分配单位由 `heap` 分配**时**，对象生命周期分析算法**不得**在显式释放后再次释放其存储（见 [12.2](#122-nolaa)）
-- **当**销毁目标所指的分配单位由 `manual heap` 分配**时**，开发者**必须**以 dispose 语句释放其存储（见 [5.5](#55-heap)）
-- **当**销毁早于安全点**时**，对象生命周期分析算法**必须**发出 Early-Dispose Warning（见 [12.2](#122-nolaa)）
-
-有关已销毁实例：
-
-- 已被销毁的实例**不得**被读取**或**写入
-- 已被销毁的实例**不得**被重复销毁
-    - **当**上述要求被违反**时**，对象生命周期分析算法**必须**发出 Double-Dispose Warning（见 [12.2](#122-nolaa)）
-- **当**上述情形无法被对象生命周期分析算法判定**时**，该情形为危险行为
-    - 编译器**应当**予以 Warning
-
-例如：
-
-```novasharp
-// 定义：类 Token
-class Token
-{
-    public Value: integer(4);
-}
-
-// 定义：函数 Make
-fixed Make(): Token
-{
-    // 合法：token 经返回值逃逸，本函数内不存在安全点，NOLAA 不插入 dispose
-    heap token: Token = Token();
-
-    return token;
-}
-
-// 定义：函数 Main
-fixed Main(): integer(4)
-{
-    // 合法：销毁自动堆存储
-    heap token: Token = Token();
-    dispose token;
-
-    // 合法：销毁手动堆存储
-    manual heap raw: Token = Token();
-    dispose raw;
-
-    // 合法：变量指向堆分配单位，可被销毁
-    local made: Token = Make();
-    dispose made;
-
-    return 0;
-}
-
-// 非法：销毁指向作用域存储期的实例
-// local local: integer(4) = 1;
-// dispose local;
-// 错误：销毁目标必须指向堆分配单位
-
-// 危险：销毁后再次访问
-// heap token: Token = Token();
-// dispose token;
-// token.Value = 1;
-```
-
-### 5.10 逻辑控制流
-
-#### 5.10.1 逻辑控制流名称
+#### 5.11.1 逻辑控制流名称
 
 **逻辑控制流名称**是用于标识逻辑控制流语句的名称（见 [2.4](#24-标识符)），其格式如下：
 
@@ -6625,10 +6867,10 @@ LogicalControlFlowName = ":" Name .
 
 - **定义** `LogicalControlFlowName` 为逻辑控制流名称
     - 逻辑控制流名称**仅允许**：
-        - while 语句（见 [5.10.4](#5104-while-语句)）
-        - do while 语句（见 [5.10.5](#5105-do-while-语句)）
-        - for 语句（见 [5.10.6](#5106-for-语句)）
-        - match 语句（见 [5.10.7](#5107-match-语句)）
+        - while 语句（见 [5.11.4](#5114-while-语句)）
+        - do while 语句（见 [5.11.5](#5115-do-while-语句)）
+        - for 语句（见 [5.11.6](#5116-for-语句)）
+        - match 语句（见 [5.11.7](#5117-match-语句)）
 - **定义** `Name` 为名称（见 [2.4](#24-标识符)）
 
 有关出现位置：
@@ -6655,9 +6897,9 @@ LogicalControlFlowName = ":" Name .
 - `break` 与 `continue` 支持逻辑控制流名称
 
 - **当** `break` 语句**或** `continue` 语句携带名称**时**，该名称**必须**解析为最内层同名的逻辑控制流名称
-- 有关 `break` 语句与 `continue` 语句对逻辑控制流名称的引用，见 [5.10.8](#5108-break-语句)、[5.10.9](#5109-continue-语句)
+- 有关 `break` 语句与 `continue` 语句对逻辑控制流名称的引用，见 [5.11.8](#5118-break-语句)、[5.11.9](#5119-continue-语句)
 
-#### 5.10.2 逻辑控制流规则
+#### 5.11.2 逻辑控制流规则
 
 **逻辑控制流规则**是条件表达式与循环、分支语句共有的规则。
 
@@ -6679,22 +6921,27 @@ LogicalControlFlowName = ":" Name .
 例如：
 
 ```novasharp
-// 合法：boolean 条件
-local ready: boolean = true;
-
-if ready
+fixed Main: () integer(4)
 {
-}
+    // 合法：boolean 条件
+    local ready: boolean = true;
 
-local running: boolean = true;
+    if ready
+    {
+    }
 
-while running
-{
-    running = false;
+    local running: boolean = true;
+
+    while running
+    {
+        running = false;
+    }
+
+    return 0;
 }
 ```
 
-#### 5.10.3 if 语句
+#### 5.11.3 if 语句
 
 **if 语句**是根据条件选择执行代码块的逻辑控制流语句，其格式如下：
 
@@ -6707,7 +6954,7 @@ IfStatement = "if" Expression Block { "else" "if" Expression Block } [ "else" Bl
 - **定义** `IfStatement` 为 if 语句
     -  if 语句**必须**出现在函数体中
 - **定义** `Expression` 为条件表达式
-    - 有关条件规则，见 [5.10.2](#5102-逻辑控制流规则)
+    - 有关条件规则，见 [5.11.2](#5112-逻辑控制流规则)
     - 条件表达式**不得**访问 `Block` 中定义的标识符
 - 有关 `Block`，见 [5.1](#51-代码块)
 
@@ -6732,7 +6979,7 @@ IfStatement = "if" Expression Block { "else" "if" Expression Block } [ "else" Bl
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：基本 if
     if true { }
@@ -6761,6 +7008,8 @@ fixed Main(): integer(4)
     // 非法：条件表达式返回值类型必须为 boolean
     // if "text" { }
     // 错误：类型不匹配
+
+    return 0;
 }
 
 // 非法：函数体外的 if 语句
@@ -6768,12 +7017,12 @@ fixed Main(): integer(4)
 // 错误：意外的 if 语句
 ```
 
-#### 5.10.4 while 语句
+#### 5.11.4 while 语句
 
 **while 语句**是根据条件选择是否继续执行代码块的逻辑控制流语句，其格式如下：
 
 ```ebnf
-WhileStatement = "while" Expression [ ":" Name ] Block .
+WhileStatement = "while" Expression [ LogicalControlFlowName ] Block .
 ```
 
 其中：
@@ -6781,9 +7030,9 @@ WhileStatement = "while" Expression [ ":" Name ] Block .
 - **定义** `WhileStatement` 为 while 语句
     -  while 语句**必须**出现在函数体中
 - **定义** `Expression` 为条件表达式
-    - 有关条件规则，见 [5.10.2](#5102-逻辑控制流规则)
+    - 有关条件规则，见 [5.11.2](#5112-逻辑控制流规则)
     - **禁止**条件表达式访问 `Block` 中定义的标识符
-- **定义** `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
 - 有关 `Block`，见 [5.1](#51-代码块)
 
 > [!NOTE]
@@ -6801,7 +7050,7 @@ WhileStatement = "while" Expression [ ":" Name ] Block .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：基本 while
     while true { }
@@ -6824,6 +7073,8 @@ fixed Main(): integer(4)
     //     local x: integer(4) = 1;
     // }
     // 错误：未定义的标识符 x；条件表达式不得访问 Block 中定义的标识符
+
+    return 0;
 }
 
 // 非法：函数体外的 while 语句
@@ -6831,12 +7082,12 @@ fixed Main(): integer(4)
 // 错误：意外的 while 语句
 ```
 
-#### 5.10.5 do while 语句
+#### 5.11.5 do while 语句
 
 **do while 语句**是根据条件选择是否继续执行代码块的逻辑控制流语句，其格式如下：
 
 ```ebnf
-DoWhileStatement = "do" [ ":" Name ] Block "while" Expression .
+DoWhileStatement = "do" [ LogicalControlFlowName ] Block "while" Expression .
 ```
 
 其中：
@@ -6844,10 +7095,10 @@ DoWhileStatement = "do" [ ":" Name ] Block "while" Expression .
 - **定义** `DoWhileStatement` 为 do while 语句
     -  do while 语句**必须**出现在函数体中
 - **定义** `Expression` 为条件表达式
-    - 有关条件规则，见 [5.10.2](#5102-逻辑控制流规则)
+    - 有关条件规则，见 [5.11.2](#5112-逻辑控制流规则)
     - **允许**条件表达式访问 `Block` 中定义的标识符
 - `Block` 的作用域**必须**包含条件表达式
-- **定义** `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
 - 有关 `Block`，见 [5.1](#51-代码块)
 
 > [!NOTE]
@@ -6864,7 +7115,7 @@ DoWhileStatement = "do" [ ":" Name ] Block "while" Expression .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：基本 do while
     do { } while true;
@@ -6876,6 +7127,8 @@ fixed Main(): integer(4)
         // 合法：在函数体内的代码块内，依然属于在函数体内
         do { } while true;
     }
+
+    return 0;
 }
 
 // 非法：函数体外的 do while 语句
@@ -6883,13 +7136,13 @@ fixed Main(): integer(4)
 // 错误：意外的 do while 语句
 ```
 
-#### 5.10.6 for 语句
+#### 5.11.6 for 语句
 
 **for 语句**是遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句，其格式如下：
 
 ```ebnf
-ForStatement = "for" [ "&" ] Name [ ":" Type ] "in" TraverseTarget [ ":" Name ] Block
-             | "for" TraverseTarget [ ":" Name ] Block .
+ForStatement = "for" [ "&" ] Name [ ":" Type ] "in" TraverseTarget [ LogicalControlFlowName ] Block
+             | "for" TraverseTarget [ LogicalControlFlowName ] Block .
 
 TraverseTarget = Expression | Range .
 
@@ -6911,7 +7164,7 @@ RangeOperator = ".."
     - **当**省略 `Type` **时**，迭代变量类型**必须**在编译期推断
 - **定义** `&` 为引用标记
 - **定义**首个 `Name` 为迭代变量名
-    - **当**使用引用标记时，**判定**该迭代变量为引用变量
+    - **当**使用引用标记**时**，**判定**该迭代变量为引用变量
 - **定义** `TraverseTarget` 为遍历目标
 - **定义** `Range` 为区间
 - **定义** `RangeOperator` 为区间运算符
@@ -6924,9 +7177,8 @@ RangeOperator = ".."
 - **定义**区间的首个 `Expression` 为起始值表达式
 - **当**区间携带步长**时**，**定义**其第二个 `Expression` 为步长表达式
 - **定义**区间的最后一个 `Expression` 为终止值表达式
-- **定义** `TraverseTarget` 之后的 `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** `TraverseTarget` 之后的 `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
 - 有关 `Block`，见 [5.1](#51-代码块)
-- 迭代变量的类型**允许**使用 [2.5](#25-标识符定义简写)
 
 有关省略迭代变量：
 
@@ -7042,10 +7294,10 @@ RangeOperator = ".."
 例如：
 
 ```novasharp
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：遍历数组（拷贝，显式类型）
-    local numbers[5]: integer(4) = { 10, 20, 30, 40, 50 };
+    local numbers: [5] integer(4) = { 10, 20, 30, 40, 50 };
     for i: integer(4) in numbers { }
 
     // 合法：遍历数组（拷贝，推断类型）
@@ -7119,6 +7371,8 @@ fixed Main(): integer(4)
     // for i: integer(4) in numbers { }
     // local x: integer(4) = i;
     // 错误：迭代变量不得在外部访问
+
+    return 0;
 }
 
 // 非法：函数体外的 for 语句
@@ -7126,7 +7380,7 @@ fixed Main(): integer(4)
 // 错误：意外的 for 语句
 ```
 
-#### 5.10.7 match 语句
+#### 5.11.7 match 语句
 
 **match 语句**是根据模式选择执行代码块的逻辑控制流语句，其格式如下：
 
@@ -7154,7 +7408,7 @@ Guard           = "when" Expression .
 - **定义** `MatchStatement` 为 match 语句
     -  match 语句**必须**出现在函数体中
 - **定义** match 语句的 `Expression` 为被匹配表达式
-- **定义** match 语句的 `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** match 语句的 `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
 - **定义** `MatchCase` 为匹配分支
 - **定义** `Pattern` 为模式
 - **定义** `Guard` 为守卫条件
@@ -7181,11 +7435,10 @@ Guard           = "when" Expression .
     - 无对应重载的判定**必须**在编译期进行
 -  `is` 模式**必须**将被匹配表达式返回值代入 `is` 表达式（见 [4.8](#48-is-表达式)）
     - **若**返回 `true`，**则**匹配成功
-    - 判定目标**必须**指向类类型（见 [3.8.1](#381-类)）、接口（见 [3.8.3](#383-接口)）、变体成员（见 [3.8.6](#386-变体)）**或** `FloatSpecialTarget`（见 [4.8](#48-is-表达式)）
+    - 判定目标**必须**指向类类型（见 [3.8.1](#381-类)）、接口（见 [3.8.3](#383-接口)）、变体成员（见 [3.8.6](#386-变体)）、`FloatSpecialTarget` **或** `DecimalSpecialTarget`（见 [4.8](#48-is-表达式)）
     - **当**判定目标指向类类型**或**接口**时**，**若**模式携带 `Name`，**则**立即将收窄为目标类型的值赋给该标识符
     - **当**判定目标指向携带载荷的变体成员**时**，**若**模式携带 `Name`，**则**立即将载荷值赋给该标识符
     - **当**判定目标指向不携带载荷的变体成员**时**，**禁止**模式携带 `Name`
-    - 模式绑定的类型**允许**使用 [2.5](#25-标识符定义简写)
     - **当**判定目标为 `FloatSpecialTarget` **时**，**禁止**模式携带 `Name`
 - 通配模式**必须**总是匹配成功
 
@@ -7207,7 +7460,7 @@ Guard           = "when" Expression .
 
 有关 continue：
 
-**当** match 语句的 `Block` 中执行到目标为当前 match 语句的 continue 语句（见 [5.10.9](#5109-continue-语句)）时：
+**当** match 语句的 `Block` 中执行到目标为当前 match 语句的 continue 语句（见 [5.11.9](#5119-continue-语句)）**时**：
 
  1. 不再继续执行当前 `Block`
  2. 继续按顺序匹配下一个分支
@@ -7242,7 +7495,7 @@ variant Option
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：值相等模式
     local x: integer(4) = 5;
@@ -7319,7 +7572,7 @@ fixed Main(): integer(4)
 // 错误：意外的 match 语句
 ```
 
-#### 5.10.8 break 语句
+#### 5.11.8 break 语句
 
 **break 语句**是退出控制流的逻辑控制流语句，其格式如下：
 
@@ -7331,7 +7584,8 @@ BreakStatement = "break" [ Name ] .
 
 - **定义** `BreakStatement` 为 break 语句
     -  break 语句**必须**出现在逻辑控制流中
-- **定义** `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
+- 可作为目标的逻辑控制流集合限于循环语句与 `match` 语句
 
 有关行为：
 
@@ -7343,7 +7597,7 @@ BreakStatement = "break" [ Name ] .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     while true : Outer
     {
@@ -7374,7 +7628,7 @@ fixed Main(): integer(4)
 }
 ```
 
-#### 5.10.9 continue 语句
+#### 5.11.9 continue 语句
 
 **continue 语句**是继续控制流的逻辑控制流语句，其格式如下：
 
@@ -7386,7 +7640,8 @@ ContinueStatement = "continue" [ Name ] .
 
 - **定义** `ContinueStatement` 为 continue 语句
     -  continue 语句**必须**出现在逻辑控制流中
-- **定义** `Name` 为逻辑控制流名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- **定义** `Name` 为逻辑控制流名称（见 [5.11.1](#5111-逻辑控制流名称)）
+- 可作为目标的逻辑控制流集合限于循环语句与 `match` 语句
 
 有关行为：
 
@@ -7403,7 +7658,7 @@ ContinueStatement = "continue" [ Name ] .
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     for i: integer(4) in 1..10 : Outer
     {
@@ -7443,43 +7698,44 @@ fixed Main(): integer(4)
 }
 ```
 
-### 5.11 控制流
+### 5.12 控制流
 
-#### 5.11.1 异常处理
+#### 5.12.1 抛出值处理
 
-**异常处理**是程序处理错误和意外情况的方式。
+**抛出值处理**是程序通过 `trap` 与 `throw` 传递和处理抛出值的规则。
 
-**允许**借助 `throw` 语句（见 [5.11.3](#5113-throw-语句)）与 `trap` 语句（见 [5.11.4](#5114-trap-语句)）进行异常处理。
+**允许**借助 `throw` 语句（见 [5.12.3](#5123-throw-语句)）与 `trap` 语句（见 [5.12.4](#5124-trap-语句)）进行抛出值处理。
 
-要求 Built-In Library **必须**在全局作用域下定义 `Exception`、`NotImplementedException`、`DivideByZeroException`、`OutOfRangeException`、`AllocateFailedException` 和 `DeallocateFailedException` 类（见 [15.2](#152-built-in-library-完整内容)）。
+要求 Built-In Library **必须**在全局作用域下定义 `Error`、`NotImplementedError`、`DivideByZeroError` 和 `OutOfRangeError` 类（见 [15.2](#152-built-in-library-完整内容)）。
 
 其中：
 
-- **定义** `Exception` 为异常基类
-- **定义** `NotImplementedException` 为未实现异常
-- **定义** `DivideByZeroException` 为除 0 异常
-- **定义** `OutOfRangeException` 为越界异常
-- **定义** `AllocateFailedException` 为分配失败异常
-- **定义** `DeallocateFailedException` 为释放失败异常
-- **定义**运行时异常为语言规定的、在运行期因操作失败而自动产生的异常值
-- **定义**异常来源为产生运行时异常的表达式、`heap` 定义**或** `dispose` 语句
-- 有关异常来源，见 [3.2](#32-基本类型)、[4.4.3](#443-索引访问表达式)、[5.5](#55-heap)、[5.9](#59-dispose-语句)
+- **定义** `Error` 为抛出值基类
+- **定义** `NotImplementedError` 为未实现抛出值
+- **定义** `DivideByZeroError` 为除 0 抛出值
+- **定义** `OutOfRangeError` 为越界抛出值
+- **定义**运行时抛出值为语言在运行期因操作失败而自动产生的抛出值
+- **定义**抛出值来源为产生运行时抛出值的表达式
+- 有关抛出值来源，见 [3.2](#32-基本类型)、[4.4.3](#443-索引访问表达式)
 
-有关运行时异常：
+有关运行时抛出值：
 
-- 运行时异常**仅**包括 `DivideByZeroException`、`OutOfRangeException`、`AllocateFailedException` 与 `DeallocateFailedException`
-- **当**异常来源不在任何 `trap` 的 `TrapBody` 内**时**，程序**必须**终止
-- **当**异常来源在 `trap` 内**时**，**必须**从最内层包含该来源的 `trap` 开始，按以下顺序处理：
+- 运行时抛出值**仅**包括 `DivideByZeroError` 与 `OutOfRangeError`
+- `Terminate` 按 [14.2](#142-启动流程) 终止程序
+- **当**抛出值来源不在任何 `trap` 的 `TrapBody` 内**时**，程序**必须**终止
+- **当**抛出值来源在 `trap` 的 `TrapBody` 内**时**，**必须**从最内层包含该来源的 `trap` 开始，按以下顺序处理：
     1. 按该 `trap` 的 `catch` 出现顺序匹配
     2. **若**某个 `catch` 匹配，**则**执行该 `catch`
     3. 执行该 `trap` 的 `finally`
-    4. **若**没有 `catch` 匹配，**则**执行 `finally`，**并**将异常交给外层包含该来源的 `trap`
+    4. **若**没有 `catch` 匹配，**则**执行 `finally`，**并**将抛出值交给外层包含该来源的 `trap`
     5. **若**不存在外层，**则**程序**必须**终止
-- 异常来源与 `trap` 的对应关系**必须**由源码嵌套关系在编译期确定
+- 抛出值来源与 `trap` 的对应关系**必须**由源码嵌套关系在编译期确定
     - 该确定**不得**依赖调用栈**或**内联等实现细节
-- **当**异常来源位于 `catch` 块**或** `finally` 块内**时**，程序**必须**立即终止
+- **当**抛出值来源位于 `catch` 块内**时**，当前 `trap` 的 `finally` **必须**先执行，随后抛出值**必须**交由外层 `trap` 处理
+- **当**抛出值来源位于 `finally` 块内**时**，抛出值**必须**交由外层 `trap` 处理
+- **当**不存在外层 `trap` **时**，程序**必须**终止
 
-#### 5.11.2 return 语句
+#### 5.12.2 return 语句
 
 **return 语句**是通过传递返回值直接退出函数的语句，其格式如下：
 
@@ -7490,7 +7746,7 @@ ReturnStatement = "return" [ Expression ] .
 其中：
 
 - **定义** `ReturnStatement` 为 return 语句
-    -  return 语句**必须仅**出现在函数体中（见 [2.7.12](#2712-函数)）
+    -  return 语句**必须仅**出现在函数体中（见 [2.6.12](#2612-函数)）
 - **定义** `Expression` 为返回值表达式（见 [4](#4-表达式)）
     - 返回值表达式的返回值类型**必须为**所在函数的返回值类型**或**可隐式转换为所在函数的返回值类型
     - **当** return 语句出现在返回值类型为空类型（见 [3.7](#37-类型构造器)）的函数中**时**，**允许**省略返回值表达式
@@ -7513,41 +7769,41 @@ ReturnStatement = "return" [ Expression ] .
 - 返回值类型不为空类型的函数**必须**在所有路径上以 return 语句终止，**或**以未被本函数内任何 `trap` 拦截的 `throw` 语句终止
 - **允许**返回值类型为空类型的函数在所有控制流路径上不以 return 语句终止
 - 上述判定**必须**由编译器执行，**且**判定**必须**与具体控制流结构无关
-- 有关 `??` 的 `return` 续体，见 [4.9.28](#4928-空值合并表达式)
+- 有关 `??` 的 `return` 续体，见 [4.9.28](#4928-决策表达式)
 
 例如：
 
 ```novasharp
-fixed ReturnNumber(): integer(4)
+fixed ReturnNumber: () integer(4)
 {
     // 合法：类型相同
     return 14;
 }
 
 // 定义：枚举 Status
-enumeration Status: cardinal(2) { Idle; Running; }
+enumeration Status: cardinal(2) { Idle = 0; Running = 1; }
 
-fixed ReturnShort(): cardinal(2)
+fixed ReturnShort: () cardinal(2)
 {
     // 合法：枚举值可单向隐式转换为其底层类型值（见 [3.8.4](#384-枚举)）
     return Status.Running;
 }
 
-fixed ReturnEmpty()
+fixed ReturnEmpty: ()
 {
     // 合法：返回值类型为空类型时省略返回值表达式
     return;
 }
 
 // 示例：泛型
-fixed Echo<T>(value: T): T
+fixed Echo<T>: (value: T) T
 {
     // 合法：类型相同
     return value;
 }
 
 // 非法：存在不以 return 语句终止的控制流路径
-// fixed Bad: function(flag: boolean) integer(4)
+// fixed Bad: (flag: boolean) integer(4)
 // {
 //     if (flag)
 //     {
@@ -7561,7 +7817,7 @@ fixed Echo<T>(value: T): T
 // 错误：意外的 return 语句
 ```
 
-#### 5.11.3 throw 语句
+#### 5.12.3 throw 语句
 
 **throw 语句**是在 `trap` 或 `catch` 中抛出一个值、交由 `trap` 拦截的本地控制流语句，其格式如下：
 
@@ -7572,39 +7828,41 @@ ThrowStatement = "throw" Expression .
 其中：
 
 - **定义** `ThrowStatement` 为 throw 语句
-    -  throw 语句**必须仅**出现在 `trap` 块**或** `catch` 块中（见 [5.11.4](#5114-trap-语句)）
+    -  throw 语句**必须仅**出现在 `trap` 块**或** `catch` 块中（见 [5.12.4](#5124-trap-语句)）
 - **定义** `Expression` 为抛出值表达式（见 [4](#4-表达式)）
 
 有关行为：
 
 - **必须**求值抛出值表达式，**并**将结果作为抛出值
+- 抛出值**必须**按普通赋值绑定到目标 `trap` 的拦截值存储
+- 拦截值存储的生存期**必须**持续到该 `trap` 结束
 - 抛出值**必须**交由最近的、能够拦截它的 `trap` 处理
 - **当**抛出值不被任何 `trap` 拦截**时**，程序**必须**终止
 
 有关类型：
 
 - 抛出值**允许**为任意类型
-- `trap` 的拦截条件**必须**按抛出值的类型匹配（见 [5.11.4](#5114-trap-语句)）
-- `throw` 语句**不是**运行时异常的产生方式；运行时异常由语言在运行期自动产生（见 [5.11.1](#5111-异常处理)）
+- `trap` 的拦截条件**必须**按抛出值的类型匹配（见 [5.12.4](#5124-trap-语句)）
+- `throw` 语句产生显式抛出值；运行时抛出值由语言在运行期自动产生（见 [5.12.1](#5121-抛出值处理)）
 
 例如：
 
 ```novasharp
 // 合法：throw 在 trap 块内
-fixed Handle()
+fixed Handle: ()
 {
     trap
     {
-        throw OutOfRangeException();
+        throw OutOfRangeError();
     }
-    catch error: OutOfRangeException
+    catch error: OutOfRangeError
     {
         // 拦截
     }
 }
 
 // 合法：throw 在 catch 块内，交由外层 trap
-fixed Nested()
+fixed Nested: ()
 {
     trap
     {
@@ -7615,12 +7873,12 @@ fixed Nested()
         }
         catch error: integer(4)
         {
-            throw OutOfRangeException();
+            throw OutOfRangeError();
         }
     }
-    catch error: Exception
+    catch error: Error
     {
-        // 拦截内层 catch 抛出的异常
+        // 拦截内层 catch 抛出的值
     }
 }
 
@@ -7629,7 +7887,7 @@ fixed Nested()
 // 错误：throw 语句必须仅出现在 trap 块或 catch 块中
 ```
 
-#### 5.11.4 trap 语句
+#### 5.12.4 trap 语句
 
 **trap 语句**是拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句，其格式如下：
 
@@ -7646,21 +7904,21 @@ CatchCondition = [ Name ":" ] Type
 其中：
 
 - **定义** `TrapStatement` 为 trap 语句
-    -  trap 语句**必须仅**出现在函数体中（见 [2.7.12](#2712-函数)）
+    -  trap 语句**必须仅**出现在函数体中（见 [2.6.12](#2612-函数)）
 - **定义** `TrapBody` 为语句体
 - **定义** `CatchBlock` 为拦截块
 - **定义** `FinallyBlock` 为最终块
 - **定义** `CatchCondition` 为拦截条件
-- **定义** `wildcard` 为捕获所有抛出值且不绑定的拦截条件
+- **定义** `wildcard` 为拦截所有抛出值且不绑定的拦截条件
 - **定义** `Name` 为被拦截值名称（见 [2.4](#24-标识符)）
     - **当** `Name` 省略**时**，**判定**拦截条件不绑定被拦截值
 - **定义** `Type` 为目标类型（见 [3.1](#31-类型构造语法)）
 - 有关 `Block`，见 [5.1](#51-代码块)
-- `catch` 绑定的类型**允许**使用 [2.5](#25-标识符定义简写)
 
 有关拦截：
 
-- 运行时异常**必须**按抛出值处理（见 [5.11.1](#5111-异常处理)）
+- 运行时抛出值由语言在运行期产生，并进入 `trap` 的拦截流程（见 [5.12.1](#5121-抛出值处理)）
+- `trap` **必须**为拦截值提供存储，并持有该存储到 `trap` 结束
 - **当**抛出值在语句体内产生，**或**在内层 `trap` 中产生且未被内层 `trap` 拦截，到达当前 `trap` 语句**时**，**若** trap 语句携带 `catch`，**必须**尝试拦截
 - **当**尝试拦截**时**，**必须**终止执行语句体**并**按照 `catch` 的先后顺序匹配拦截条件
 - **当**拦截条件为 `wildcard` **时**，匹配**必须**成功
@@ -7679,8 +7937,8 @@ CatchCondition = [ Name ":" ] Type
 
 - **当** trap 语句携带 `finally`，**且**满足如下任一条件**时**，**必须**执行最终块：
     - 语句体、拦截块正常退出
-    - 语句体、拦截块出现 `return` 语句（见 [5.11.2](#5112-return-语句)）
-    - 语句体、拦截块出现 `break` 语句**或** `continue` 语句（见 [5.10.8](#5108-break-语句)、[5.10.9](#5109-continue-语句)）
+    - 语句体、拦截块出现 `return` 语句（见 [5.12.2](#5122-return-语句)）
+    - 语句体、拦截块出现 `break` 语句**或** `continue` 语句（见 [5.11.8](#5118-break-语句)、[5.11.9](#5119-continue-语句)）
     - 语句体、拦截块出现未被当前 trap 拦截的抛出值
 - 最终块**不得**包含 `return` 语句、`break` 语句、`continue` 语句**或** `throw` 语句
 - **当**最终块退出**时**，**必须**恢复如下行为（如有）：
@@ -7694,13 +7952,13 @@ CatchCondition = [ Name ":" ] Type
 
 ```novasharp
 // 合法：throw 在 trap 体内，由 catch 拦截
-fixed Handle(): integer(4)
+fixed Handle: () integer(4)
 {
     trap
     {
-        throw OutOfRangeException();
+        throw OutOfRangeError();
     }
-    catch error: OutOfRangeException
+    catch error: OutOfRangeError
     {
         return 1;
     }
@@ -7709,20 +7967,20 @@ fixed Handle(): integer(4)
 }
 
 // 合法：内层 catch 不匹配，外层 catch 以基类拦截
-fixed Nested(): integer(4)
+fixed Nested: () integer(4)
 {
     trap
     {
         trap
         {
-            throw OutOfRangeException();
+            throw OutOfRangeError();
         }
-        catch error: DivideByZeroException
+        catch error: DivideByZeroError
         {
             // 不匹配
         }
     }
-    catch error: Exception
+    catch error: Error
     {
         return 1;
     }
@@ -7731,7 +7989,7 @@ fixed Nested(): integer(4)
 }
 
 // 合法：finally 在 return 之前执行
-fixed WithFinally(): integer(4)
+fixed WithFinally: () integer(4)
 {
     trap
     {
@@ -7743,12 +8001,12 @@ fixed WithFinally(): integer(4)
     }
 }
 
-// 合法：wildcard 捕获所有抛出值且不绑定
-fixed CatchAll(): integer(4)
+// 合法：wildcard 拦截所有抛出值且不绑定
+fixed CatchAll: () integer(4)
 {
     trap
     {
-        throw OutOfRangeException();
+        throw OutOfRangeError();
     }
     catch wildcard
     {
@@ -7759,7 +8017,7 @@ fixed CatchAll(): integer(4)
 
 // 非法：trap 语句出现在函数体外
 // trap { }
-// catch error: Exception { }
+// catch error: Error { }
 // 错误：trap 语句必须仅出现在函数体中
 
 // 非法：最终块包含 return
@@ -7796,13 +8054,15 @@ fixed CatchAll(): integer(4)
 
 有关语法：
 
-- **若**源代码文件**未**包含文件级模块声明，**则**该文件的所有内容处于全局作用域内
-- 编译期块内的模块声明**不得**计入文件级模块声明
+- **若**源代码文件**未**包含文件顶层的 `module` 声明，**则**该文件的所有内容处于全局作用域内
+- 编译期块内的模块声明**不得**计入文件顶层的 `module` 声明
 - Built-In Library 的运行时定义**必须**始终处于全局作用域
 - 内层作用域**必须**可访问外层作用域的标识符
 - 外层作用域**不得**访问内层作用域的标识符
 - **允许**模块作用域嵌套（见 [7](#7-模块)）
 - `#{ ... }` **不得**构成作用域；其中声明**必须**属于外层编译期作用域（见 [11.4](#114-编译期块)）
+- 文件顶层的 `local` 变量**必须**属于全局作用域
+- 模块顶层的 `local` 变量**必须**属于模块作用域
 
 ### 6.2 可访问性
 
@@ -7810,12 +8070,12 @@ fixed CatchAll(): integer(4)
 
 其中：
 
-- 标识符的默认可访问性**必须**按 [9.1](#91-可访问性修饰符) 的规定确定
-- **允许**使用可访问性修饰符（见 [9.1](#91-可访问性修饰符)）覆盖默认可访问性
+- 标识符的默认可访问性**必须**按 [9.2](#92-可访问性修饰符) 的规定确定
+- **允许**使用可访问性修饰符（见 [9.2](#92-可访问性修饰符)）覆盖默认可访问性
 
 有关约束：
 
-- **若**标识符被可访问性修饰符（见 [9.1](#91-可访问性修饰符)）限制，**则**外层作用域**不得**访问该标识符
+- **若**标识符被可访问性修饰符（见 [9.2](#92-可访问性修饰符)）限制，**则**外层作用域**不得**访问该标识符
 
 ### 6.3 标识符唯一性
 
@@ -7852,6 +8112,8 @@ fixed CatchAll(): integer(4)
     - `X` 定义于内层作用域
     - `Y` 定义于外层作用域
 
+有关全局变量，见 [5.4](#54-local)。
+
 有关关键字：
 
 - 关键字拼写名称**允许**参与遮蔽
@@ -7861,7 +8123,7 @@ fixed CatchAll(): integer(4)
 
 有关语法：
 
-- **若**名称被遮蔽，**则**在内层作用域中直接访问该名称**时**，解析为内层作用域的定义
+- **当**名称被遮蔽**时**，在内层作用域中直接访问该名称**时**，解析为内层作用域的定义
 - **允许**使用关键字 `owner` 访问被遮蔽的外层作用域名称
     -  `owner` 后紧跟 `.` 和名称
     - **当**访问被遮蔽的名称**时**，**必须**经成员访问表达式访问（见 [4.4.1](#441-成员访问表达式)）
@@ -7874,7 +8136,7 @@ fixed CatchAll(): integer(4)
 // 定义：全局变量 a
 local a: integer(4) = 1;
 
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 定义：局部变量 a，遮蔽全局变量 a
     local a: integer(4) = 2;
@@ -7920,10 +8182,10 @@ ModuleDeclaration = { Modifier } "module" Name Block .
 - 模块**不得**作为类型使用
 - **允许**模块声明嵌套
 
-有关类型中的模块：
+有关位置：
 
-- 类型声明体（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)、[3.8.3](#383-接口)）内的模块**仅**用于标识符整理
-- 类型声明体中的模块**不得**产生运行时实体
+- 模块**允许**出现在文件顶层、模块体**或**函数体中
+- 模块**不得**出现在类型声明体**或**扩展块中
 
 例如：
 
@@ -7947,17 +8209,17 @@ module MyModule
 
 ## 8. 函数
 
-### 8.1 函数定义语法糖
+### 8.1 函数定义
 
-**函数定义语法糖**是在常量定义中以 `Block` 替代 `= <函数字面量>` 的语法形式，其格式如下：
+**函数定义**是以函数类型与函数体声明函数的形式，其格式如下：
 
 ```ebnf
-FunctionDeclarationSugar = { Modifier } "fixed" Name [ GenericParameters ] ":" FunctionTypeConstructor ( Block | VerbatimBlock ) .
+FunctionDefinition = { Modifier } "fixed" Name [ GenericParameters ] ":" FunctionTypeConstructor ( Block | VerbatimBlock ) .
 ```
 
 其中：
 
-- **定义** `FunctionDeclarationSugar` 为函数定义语法糖
+- **定义** `FunctionDefinition` 为函数定义
 - **定义** `Name` 为名称（见 [2.4](#24-标识符)）
 - **定义** `FunctionTypeConstructor` 为函数类型（见 [3.7.3](#373-函数类型构造器)）
 - 有关 `GenericParameters`，见 [10.1](#101-泛型参数)
@@ -7967,12 +8229,11 @@ FunctionDeclarationSugar = { Modifier } "fixed" Name [ GenericParameters ] ":" F
 有关适用：
 
 - 常量类型**必须**携带参数名（见 [3.7.3](#373-函数类型构造器)）
-- 本语法糖**允许**用于所有自定义类型的函数成员
-- 本语法糖**仅**适用于 `fixed`
-- `linkable` 函数**必须**显式书写函数类型（见 [5.6](#56-linkable)）
-- 本语法糖**允许**用于扩展内的函数成员
-- 函数字段由字段定义规则管辖；本语法糖不适用于字段
-- **允许**使用函数简写；函数简写**必须**在类型检查前展开为本语法糖的形式（见 [2.5](#25-标识符定义简写)）
+- 本定义**允许**用于所有自定义类型的函数成员
+- 本定义**仅**适用于 `fixed`
+- `linkable` 函数**必须**显式书写函数类型（见 [5.8](#58-linkable)）
+- 本定义**允许**用于扩展内的函数成员
+- 函数字段由字段定义规则管辖；本定义不适用于字段
 
 有关展开：
 
@@ -7983,35 +8244,34 @@ FunctionDeclarationSugar = { Modifier } "fixed" Name [ GenericParameters ] ":" F
 
 有关方法：
 
--  `this` 参数**必须**显式书写，**不得**隐式插入（见 [8.4](#84-方法)）
+-  `this` 参数**允许**按方法规则省略（见 [8.4](#84-方法)）
 
 有关初始化：
-
 
 例如：
 
 ```novasharp
 // 合法：函数常量
-fixed Main: function() integer(4)
+fixed Main: () integer(4)
 {
     return 0;
 }
 
-// 合法：函数简写，展开为上述显式形式
-fixed Shorthand(): integer(4)
+// 合法：函数定义，展开为上述显式形式
+fixed Shorthand: () integer(4)
 {
     return 0;
 }
 
 // 合法：脱糖写法
-fixed Desugar: function() =
+fixed Desugar: () =
     () =>
     {
 
     };
 
 // 合法：泛型函数常量
-fixed Echo<T>: function(value: T) T
+fixed Echo<T>: (value: T) T
 {
     return value;
 }
@@ -8022,61 +8282,45 @@ class MyClass
     extension
     {
         // 合法：方法
-        public fixed Inc: function(this: MyClass)
+        public fixed Inc: (this: MyClass)
         {
 
         }
 
-        // 合法：普通函数常量
-        public fixed F: function()
+        // 合法：静态函数常量
+        public static fixed F: ()
         {
 
         }
     }
 
-    // 合法：函数字段，属于字段定义，不使用本语法糖
-    public Callback: function();
+    // 合法：函数字段，属于字段定义，不使用本定义
+    public Callback: ();
 }
 
-// 非法：省略 this 参数
-// class Bad
-// {
-//     extension
-//     {
-//         public fixed Inc: function() { }
-//         public fixed Wrong: function(this: Bad)
-//         {
-//             this.Inc();
-//         }
-//     }
-// }
-// 错误：this 参数必须显式书写
-
 // 非法：无 Block 且无赋值
-// fixed Bad: function();
+// fixed Bad: ();
 // 错误：常量必须被初始化
 
 // 非法：非函数类型使用该语法糖
 // fixed Bad: integer(4) { }
-// 错误：函数定义语法糖的常量类型必须为函数类型
+// 错误：函数定义的常量类型必须为函数类型
 ```
 
 ### 8.2 参数
 
-**参数**是声明函数所接受值的形式，其格式如下：
+**参数**是声明函数所接受值的语法形式。
 
 ```ebnf
 Parameters        = Parameter { "," Parameter } .
 
-Parameter         = [ "#" ] [ Name ":" ] [ "&" ] Type [ "=" Expression ]
-                  | [ "#" ] ArrayShorthand [ "=" Expression ]
-                  | [ "#" ] ArrayParameterExpansion [ "=" Expression ] .
+Parameter         = { Attribute } [ "#" ] ( [ "&" ] Name ":" ParameterType [ "=" Expression ] | ParameterType [ "=" Expression ] ) .
+
+ParameterType     = Type | ArrayParameterExpansion .
 
 LiteralParameters = LiteralParameter { "," LiteralParameter } .
 
-LiteralParameter  = [ "#" ] Name [ ":" [ "&" ] Type ]
-                  | [ "#" ] ArrayShorthand
-                  | [ "#" ] ArrayParameterExpansion .
+LiteralParameter  = { Attribute } [ "#" ] ( [ "&" ] Name [ ":" ParameterType ] | ParameterType ) .
 ```
 
 其中：
@@ -8088,7 +8332,9 @@ LiteralParameter  = [ "#" ] Name [ ":" [ "&" ] Type ]
 - **定义** `Name` 为参数名（见 [2.4](#24-标识符)）
     - **当**参数名为 `this` **时**，**判定**该参数为 this 参数（见 [8.4](#84-方法)）
     -  `this` 在参数列表中**最多**出现一次
+- **定义** `ParameterType` 为参数类型
 - **定义** `Type` 为参数类型（见 [3.1](#31-类型构造语法)）
+- **定义** `ArrayParameterExpansion` 为数组参数展开（见 [3.7.1](#371-数组类型构造器)）
 - **定义** `Expression` 为默认值表达式（见 [4](#4-表达式)）
 
 有关参数列表：
@@ -8098,19 +8344,33 @@ LiteralParameter  = [ "#" ] Name [ ":" [ "&" ] Type ]
 - 函数字面量的参数类型**允许**省略
     - **当**省略参数类型**时**，该参数的类型**必须**由期望的函数类型推断
     - **当**无法推断**时**，编译器**必须**报错
-- 函数字面量的参数**不得**携带默认值表达式（见 [2.7.12](#2712-函数)）
-- 参数类型**允许**使用 [2.5](#25-标识符定义简写) 替代 `Name ":" Type`
+- 函数字面量的参数**不得**携带默认值表达式（见 [2.6.12](#2612-函数)）
+
+有关参数作用域：
+
+- 参数列表**必须**构成整体作用域
+- 参数名**必须**在整个参数列表中可见
+- 参数**允许**引用位于其前面**或**后面的参数
+- 参数**不得**引用自身
+- 参数依赖**不得**形成无法解析的类型循环
+- 参数默认值表达式**不得**引用参数
+- 数组参数 `list: [length]` **必须**复用已有 `length` 参数
+- 上述复用**不得**新增数组对象、隐藏长度**或**描述符
 
 有关参数名：
 
-- 函数字面量的参数名**必须**出现
-- 函数类型构造器的参数名**必须**出现，**但**以下情况除外：
-    - 参数名在所在上下文中无用
-- **当**参数名省略**时**，参数**必须**仅由类型声明
-    - 默认值表达式**不得**在参数名省略时出现
+- 参数列表**必须**全部有名，**或**全部无名
+- 参数列表**不得**部分有名、部分无名
+- 无名参数的参数名**必须**由预期函数类型按位置提供
+- **当**不存在预期函数类型**时**，参数名**不得**省略
+- 无名参数**不得**在函数体中被引用
+- 无名参数**仅**可按位置传递
+- 参数名**必须**在参数列表中唯一
 - `#` 是编译期常量参数约定，不是参数名的一部分
 - **当**参数携带 `#` **时**，其名称**允许**省略；省略时写作 `#Type`
 - `this` 参数**不得**携带 `#`
+- `this` 参数**必须**命名
+- 引用参数**必须**命名
 
 有关编译期常量参数：
 
@@ -8123,10 +8383,11 @@ LiteralParameter  = [ "#" ] Name [ ":" [ "&" ] Type ]
 
 有关引用参数：
 
-- **当**类型前紧邻字符 `&` **时**，**判定**该参数为引用参数（见 [3.6](#36-引用)）
+- **当**参数名前紧邻字符 `&` **时**，**判定**该参数为引用参数（见 [3.6](#36-引用)）
 - 引用参数**必须**按引用传递
-- `&` **不是**独立类型
-- `&` 是参数传递契约的一部分，**必须**参与函数类型相等（见 [3.7.3](#373-函数类型构造器)）
+- 引用契约**不是**独立类型
+- 引用契约**必须**参与函数类型相等（见 [3.7.3](#373-函数类型构造器)）
+- `&T` 在类型位置**必须**为指针类型
 - `&` **不得**作为重载签名的唯一区分项（见 [8.5](#85-重载决议)）
 
 有关默认值表达式：
@@ -8139,43 +8400,47 @@ LiteralParameter  = [ "#" ] Name [ ":" [ "&" ] Type ]
 例如：
 
 ```novasharp
-// 合法：函数类型构造器，参数名可省略
-local Callback(integer(4));
-local Named(value: integer(4));
-local Ref(&integer(4));
-local NamedRef(value: &integer(4));
+// 合法：函数类型构造器，参数名完整
+local Callback: (value: integer(4));
+local Named: (value: integer(4));
+local Ref: (&value: integer(4));
+local NamedRef: (&value: integer(4));
 
 // 合法：编译期常量参数
-local CompileTime(#integer(4));
-local NamedCompileTime(#value: integer(4));
+local CompileTime: (#value: integer(4));
+local NamedCompileTime: (#value: integer(4));
 
 // 合法：携带默认值
-local WithDefault(value: integer(4) = 0): integer(4);
+local WithDefault: (value: integer(4) = 0) integer(4);
 
 // 合法：this 参数
-local WithThis(this: MyClass);
+// 定义：class MyClass
+class MyClass
+{
+}
+
+local WithThis: (this: MyClass);
 
 // 合法：函数字面量，参数类型推断
-local F(value: integer(4)): integer(4) =
+local F: (value: integer(4)) integer(4) =
     (value) integer(4) =>
     {
         return value;
     };
 
 // 合法：函数字面量，引用参数类型推断
-local G(value: &integer(4)): integer(4) =
-    (value: &integer(4)) integer(4) =>
+local G: (&value: integer(4)) integer(4) =
+    (&value: integer(4)) integer(4) =>
     {
         return value;
     };
 
-// 非法：函数字面量省略参数名
-// local Bad: function(integer(4)) integer(4) =
-//     (integer(4)) integer(4) => 0;
-// 错误：函数字面量的参数名必须出现
+// 非法：函数字面量省略参数名，且无预期函数类型补名
+// local Bad = (integer(4)) integer(4) => 0;
+// 错误：无名参数名必须由预期函数类型提供
 
 // 非法：函数字面量携带默认值
-// local Bad: function(value: integer(4)) integer(4) =
+// local Bad: (value: integer(4)) integer(4) =
 //     (value: integer(4) = 0) integer(4) => value;
 // 错误：函数字面量的参数不得携带默认值表达式
 ```
@@ -8208,7 +8473,7 @@ Argument = [ Name ":" ] Expression .
 - **若**实参携带实参名，**则**将其代入函数的对应参数（见 [8.2](#82-参数)）
 - 实参的返回值类型**必须为**对应参数的类型**或**可隐式转换为对应参数的类型
 - **当**对应参数携带 `#` 约定**时**，实参表达式**必须**为编译期常量（见 [11.5](#115-编译期常量参数)）
-- **当**多个实参被代入函数的同一个参数**时**，**则**编译器**必须**报错
+- **当**多个实参被代入函数的同一个参数**时**，编译器**必须**报错
 
 有关省略：
 
@@ -8222,13 +8487,13 @@ Argument = [ Name ":" ] Expression .
 
 ```novasharp
 // 定义：函数 Echo
-fixed Echo(value: integer(4)): integer(4)
+fixed Echo: (value: integer(4)) integer(4)
 {
     return value;
 }
 
 // 定义：函数 WithDefault
-fixed WithDefault(value: integer(4) = 0): integer(4)
+fixed WithDefault: (value: integer(4) = 0) integer(4)
 {
     return value;
 }
@@ -8253,7 +8518,8 @@ local c: integer(4) = WithDefault();
 
 其中：
 
-- **定义**方法为声明在扩展块内、`this` 参数的类型为扩展目标类型的函数常量（见 [5.4](#54-fixed)、[3.7.3](#373-函数类型构造器)）
+- **定义**方法为声明在扩展块内、`this` 参数的类型为扩展目标类型的函数常量（见 [5.5](#55-fixed)、[3.7.3](#373-函数类型构造器)）
+- **定义**方法契约为声明在接口声明体内的函数常量
 - **定义**目标类型为 `this` 参数的类型
 - **定义**扩展方法为在扩展块内声明的方法（见 [3.9.3](#393-扩展)）
 
@@ -8262,23 +8528,35 @@ local c: integer(4) = WithDefault();
 - **判定**函数常量为方法，**当且仅当**满足如下**所有**条件：
     - 该常量声明在扩展块内
     - 该常量的常量类型的参数列表中含有 `this` 参数
-    - 该常量不以 `static` 修饰（见 [9.14](#914-static-修饰符)）
+    - 该常量不以 `static` 修饰（见 [9.13](#913-static-修饰符)）
     - 该 `this` 参数的类型**必须为**扩展目标类型（见 [3.9.3](#393-扩展)）
-- **当**函数常量声明在扩展块之外**时**，其**不得**携带 `this` 参数
+- **当**函数常量声明在扩展块与接口声明体之外**时**，其**不得**携带 `this` 参数
 - 扩展块内携带其他类型 `this` 参数的函数常量**不得**被判定为方法
 
 有关 this 参数：
 
--  `this` 参数**必须**显式书写，**不得**隐式插入
 -  `this` 参数**允许**出现在参数列表的任意位置
-- **当**目标类型为值类型**时**，`this` 参数的类型前**必须**写 `&`（见 [3.6](#36-引用)）
-- **当**目标类型为引用类型**时**，`this` 参数的类型前**不得**写 `&`
+- **当**目标类型为值类型**时**，`this` 参数名前**必须**写 `&`（见 [3.6](#36-引用)）
+- **当**目标类型为引用类型**时**，`this` 参数名前**不得**写 `&`
 - `this` 参数的 `&` 契约**必须**参与方法类型相等
 - 方法**不得**仅以 `this` 参数的 `&` 契约差异作为重载区分
 -  `this` 参数**必须**允许访问目标类型的私有成员
 - 方法**必须**通过成员访问表达式调用（见 [4.4.1](#441-成员访问表达式)）
 - 方法**不得**以普通函数调用形式显式传入 `this` 参数
 - 方法**不得**进入目标类型的内存布局
+
+有关省略 this：
+
+- 扩展块中的非 `static` 方法**允许**省略 `this` 参数
+- 接口声明体中的方法契约**允许**省略 `this` 参数
+- 省略 `this` 的规范写法**必须为** `fixed Name: (P) R`
+- 省略形式**必须**在类型检查前插入 `this` 为首位参数
+- 省略的 `this` 参数**必须**由编译器插入为参数列表首位
+- 省略的 `this` 参数类型**必须**由扩展目标类型**或**接口类型推断
+- 省略形式与显式首位形式**必须**等价
+- 显式 `this` 参数仍**允许**出现在参数列表任意位置
+- `static fixed` 函数**不是**方法，**不得**使用省略形式
+- 访问器**不得**使用省略形式
 
 有关参数列表：
 
@@ -8298,12 +8576,12 @@ class Counter
 
     extension
     {
-        public fixed Construct(this: Counter)
+        public operate construct: (this: Counter)
         {
             this.Count = 0;
         }
 
-        public fixed Increment(this: Counter)
+        public fixed Increment: (this: Counter)
         {
             this.Count = this.Count + 1;
         }
@@ -8311,14 +8589,14 @@ class Counter
 }
 
 // 定义：结构体 ValueCounter
-// 合法：值类型方法，this 参数类型前必须写 &
+// 合法：值类型方法，this 参数名前必须写 &
 structure ValueCounter
 {
     public Count: integer(4);
 
     extension
     {
-        public fixed Increment(this: &ValueCounter)
+        public fixed Increment: (&this: ValueCounter)
         {
             this.Count = this.Count + 1;
         }
@@ -8328,14 +8606,14 @@ structure ValueCounter
 // 合法：扩展方法，声明在扩展块内
 extension for Counter
 {
-    public fixed Reset(this: Counter)
+    public fixed Reset: (this: Counter)
     {
         this.Count = 0;
     }
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local c: Counter = Counter();
     c.Increment();
@@ -8349,23 +8627,23 @@ fixed Main(): integer(4)
 // {
 //     extension
 //     {
-//         public fixed Increment: function(this: Bad) { }
+//         public fixed Increment: (this: Bad) { }
 //     }
 // }
-// 错误：值类型方法的 this 参数类型前必须写 &
+// 错误：值类型方法的 this 参数名前必须写 &
 
 // 非法：静态函数常量的参数列表含有 this 参数
 // class BadStatic
 // {
 //     extension
 //     {
-//         public static fixed F: function(this: BadStatic) { }
+//         public static fixed F: (this: BadStatic) { }
 //     }
 // }
 // 错误：静态函数常量的参数列表不得含有 this 参数
 
 // 非法：在扩展块之外携带 this 参数
-// fixed Reset: function(this: Counter) { }
+// fixed Reset: (this: Counter) { }
 // 错误：函数常量不得在扩展块之外携带 this 参数
 
 // 非法：以普通函数调用形式显式传入 this 参数
@@ -8379,7 +8657,7 @@ fixed Main(): integer(4)
 
 其中：
 
-- **定义**重载决议为从同名函数常量**或**运算符定义中选取被调用者的编译期过程
+- **定义**重载决议为从同名函数常量**或**操作定义中选取被调用者的编译期过程
 - **定义**参数列表为参数数量、顺序与类型的列表（见 [8.2](#82-参数)）
 - **定义**参数基础类型为参数类型中去除 `#` 与 `&` 契约标记后的类型
 - **定义**重载签名为参数数量、顺序与参数基础类型
@@ -8418,29 +8696,28 @@ fixed Main(): integer(4)
 
 有关适用：
 
-- 运算符定义**必须**按本章规则分派（见 [4.9.2](#492-运算符重载)）
+- 操作定义**必须**按本章规则分派（见 [4.9.2](#492-运算符重载)）
 - 方法的重载决议**必须**按参数列表的声明顺序进行，`this` 参数**不得**被移动到其它位置（见 [8.4](#84-方法)）
 - 泛型函数常量**必须**先单态化、再进行重载决议（见 [10.2](#102-单态化表达式)）
 
 例如：
 
-
 ```novasharp
 // 定义：函数常量 Calculate
-fixed Calculate(a: integer(4), b: integer(4)): integer(4)
+fixed Calculate: (a: integer(4), b: integer(4)) integer(4)
 {
     return a + b;
 }
 
 // 定义：函数常量 Calculate
 // 合法：同名但参数列表不同
-fixed Calculate(a: float(4), b: float(4)): float(4)
+fixed Calculate: (a: float(4), b: float(4)) float(4)
 {
     return a + b;
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：按实参类型决议到整数版本
     local i: integer(4) = Calculate(1, 2);
@@ -8456,26 +8733,26 @@ fixed Main(): integer(4)
 }
 
 // 非法：仅返回值类型不同
-// fixed Bad: function() integer(4) { return 0; }
-// fixed Bad: function() boolean { return false; }
+// fixed Bad: () integer(4) { return 0; }
+// fixed Bad: () boolean { return false; }
 // 错误：函数常量之间的参数列表不得重复
 
 // 非法：仅调用约定不同
-// fixed Bad: function() { }
-// fixed Bad: function(; CDeclaration) { }
+// fixed Bad: () { }
+// fixed Bad: (; CDeclaration) { }
 // 错误：函数常量之间的参数列表不得重复
 
 ```
 
 ```novasharp
 // 非法：仅 & 不同
-// fixed F(value: integer(4));
-// fixed F(value: &integer(4));
+// fixed F: (value: integer(4));
+// fixed F: (&value: integer(4));
 // 错误：同名函数常量的重载签名重复
 
 // 非法：仅 # 不同
-// fixed F(value: integer(4));
-// fixed F(value: #integer(4));
+// fixed F: (value: integer(4));
+// fixed F: (#value: integer(4));
 // 错误：同名函数常量的重载签名重复
 ```
 
@@ -8485,11 +8762,8 @@ fixed Main(): integer(4)
 
 ```ebnf
 Modifier = AccessibilityModifier
-         | BehaviorLimitingModifier
          | BehaviorEnablingModifier
          | OtherModifier .
-
-BehaviorLimitingModifier = ReadonlyModifier .
 
 BehaviorEnablingModifier = ImplicitableModifier .
 
@@ -8505,26 +8779,23 @@ OtherModifier = ManualModifier
 其中：
 
 - **定义** `Modifier` 为修饰符
-- **定义** `AccessibilityModifier` 为可访问性修饰符（见 [9.1](#91-可访问性修饰符)）
-- **定义** `BehaviorLimitingModifier` 为行为限定修饰符
+- **定义** `AccessibilityModifier` 为可访问性修饰符（见 [9.2](#92-可访问性修饰符)）
 - **定义** `BehaviorEnablingModifier` 为行为激活修饰符
 - **定义** `OtherModifier` 为其它修饰符
-- **定义** `ReadonlyModifier` 为 `readonly` 修饰符（见 [9.6](#96-readonly-修饰符)）
-- **定义** `AbstractModifier` 为 `abstract` 修饰符（见 [9.9](#99-abstract-修饰符)）
-- **定义** `SealedModifier` 为 `sealed` 修饰符（见 [9.10](#910-sealed-修饰符)）
-- **定义** `VirtualModifier` 为 `virtual` 修饰符（见 [9.11](#911-virtual-修饰符)）
-- **定义** `OverrideModifier` 为 `override` 修饰符（见 [9.12](#912-override-修饰符)）
-- **定义** `AlignedModifier` 为 `aligned(N)` 修饰符（见 [9.13](#913-alignedn-修饰符)）
-- **定义** `ManualModifier` 为 `manual` 修饰符（见 [9.8](#98-manual-修饰符)）
-- **定义** `StaticModifier` 为 `static` 修饰符（见 [9.14](#914-static-修饰符)）
-- **定义** `implicitable` 为关键字（见 [2.6](#26-关键字)）
+- **定义** `ManualModifier` 为 `manual` 修饰符（见 [9.1](#91-manual-修饰符)）
+- **定义** `AbstractModifier` 为 `abstract` 修饰符（见 [9.8](#98-abstract-修饰符)）
+- **定义** `SealedModifier` 为 `sealed` 修饰符（见 [9.9](#99-sealed-修饰符)）
+- **定义** `VirtualModifier` 为 `virtual` 修饰符（见 [9.10](#910-virtual-修饰符)）
+- **定义** `OverrideModifier` 为 `override` 修饰符（见 [9.11](#911-override-修饰符)）
+- **定义** `AlignedModifier` 为 `aligned(N)` 修饰符（见 [9.12](#912-alignedn-修饰符)）
+- **定义** `StaticModifier` 为 `static` 修饰符（见 [9.13](#913-static-修饰符)）
+- **定义** `implicitable` 为关键字（见 [2.5](#25-关键字)）
 
 有关类别：
 
-- 可访问性修饰符由 `public`、`private`、`protected` 和 `scoped` 组成（见 [9.1](#91-可访问性修饰符)）
-- 行为限定修饰符由 `readonly` 组成（见 [9.6](#96-readonly-修饰符)）
+- 可访问性修饰符由 `public`、`private`、`protected` 和 `scoped` 组成（见 [9.2](#92-可访问性修饰符)）
 - 行为激活修饰符由 `implicitable` 组成
-- 其它修饰符由 `manual`、`abstract`、`sealed`、`virtual`、`override`、`aligned(N)` 和 `static` 组成
+- 其它修饰符由 `abstract`、`sealed`、`virtual`、`override`、`aligned(N)` 和 `static` 组成
 
 有关语法：
 
@@ -8538,7 +8809,7 @@ OtherModifier = ManualModifier
 
 - 修饰符**必须仅**修饰其允许的目标
 - 有关各修饰符允许的目标，见其页面
-- 有关各修饰符的语义，见 [2.9](#29-语义映射表)
+- 有关各修饰符的语义，见 [2.8](#28-语义映射表)
 
 例如：
 
@@ -8547,9 +8818,6 @@ OtherModifier = ManualModifier
 // 合法：多个修饰符，顺序任意
 public sealed class Singleton
 {
-    // 定义：常量 Instance
-    // 合法：静态只读
-    public static readonly Instance: Singleton;
 }
 
 // 非法：同一修饰符重复出现
@@ -8561,7 +8829,25 @@ public sealed class Singleton
 // 错误：修饰符必须位于其目标之前
 ```
 
-### 9.1 可访问性修饰符
+### 9.1 manual 修饰符
+
+**manual 修饰符**是使堆分配单位不受 NOLAA 管辖的修饰符，其格式如下：
+
+```ebnf
+ManualModifier = "manual" .
+```
+
+其中：
+
+- **定义** `ManualModifier` 为 manual 修饰符
+- **定义** `manual` 为其关键字（见 [2.5](#25-关键字)）
+- `manual` **必须仅**修饰 `heap` 定义（见 [5.6](#56-heap)）
+- `manual` **必须**位于 `heap` 之前
+- `manual` 堆分配单位**不得**由 NOLAA 自动释放
+- `manual` 堆分配单位**必须**由 NOLAA 检查
+- 开发者**必须**以 `dispose` 释放该分配单位
+
+### 9.2 可访问性修饰符
 
 **可访问性修饰符**是限定标识符可被哪些作用域访问的修饰符（见 [6.2](#62-可访问性)），其格式如下：
 
@@ -8577,14 +8863,14 @@ BaseAccessibilityModifier = PublicAccessibilityModifier
 
 - **定义** `AccessibilityModifier` 为可访问性修饰符
 - **定义** `BaseAccessibilityModifier` 为基础可访问性修饰符
-- 有关 `PublicAccessibilityModifier`，见 [9.2](#92-public-修饰符)
-- 有关 `PrivateAccessibilityModifier`，见 [9.3](#93-private-修饰符)
-- 有关 `ProtectedAccessibilityModifier`，见 [9.4](#94-protected-修饰符)
-- 有关 `ScopedModifier`，见 [9.5](#95-scoped-修饰符)
+- 有关 `PublicAccessibilityModifier`，见 [9.3](#93-public-修饰符)
+- 有关 `PrivateAccessibilityModifier`，见 [9.4](#94-private-修饰符)
+- 有关 `ProtectedAccessibilityModifier`，见 [9.5](#95-protected-修饰符)
+- 有关 `ScopedModifier`，见 [9.6](#96-scoped-修饰符)
 
 有关位置：
 
-- 修饰符列表**必须**位于标识符种类之前（见 [2.6](#26-关键字)）
+- 修饰符列表**必须**位于标识符种类之前（见 [2.5](#25-关键字)）
 - 修饰符列表**必须仅**包含可访问性修饰符
 
 有关维度：
@@ -8599,7 +8885,7 @@ BaseAccessibilityModifier = PublicAccessibilityModifier
 有关组合：
 
 - **定义**标识符的最终可访问性为基础可访问性与裁剪范围的交集
-- **当**省略基础可访问性修饰符**时**，基础可访问性**必须为** `private`，**但**其种类另有规定者除外（见 [9.3](#93-private-修饰符)）
+- **当**省略基础可访问性修饰符**时**，基础可访问性**必须为** `private`，**但**其种类另有规定者除外（见 [9.4](#94-private-修饰符)）
 - 枚举成员、变体状态与共同体成员的基础可访问性**必须为** `public`
 - 可访问性裁剪**不得**放宽基础可访问性
 - 基础可访问性修饰符**最多**出现一个
@@ -8632,14 +8918,11 @@ BaseAccessibilityModifier = PublicAccessibilityModifier
 // 定义：类 Container
 class Container
 {
-    extension
-    {
-        private fixed Hidden(): integer(4) { return 0; }
+    private fixed hidden: () integer(4);
 
-        // 非法：把访问权更大的函数值存入可访问范围更大的位置
-        // public Exposed: function() integer(4) = Hidden;
-        // 错误：承载函数值的位置的可访问范围大于该函数值的访问权
-    }
+    // 非法：把访问权更大的函数值存入可访问范围更大的位置
+    // public Exposed: () integer(4) = hidden;
+    // 错误：承载函数值的位置的可访问范围大于该函数值的访问权
 }
 
 // 定义：类 Animal
@@ -8648,7 +8931,7 @@ class Animal
     extension
     {
         // 合法：基础可访问性与裁剪的组合
-        public scoped(Animal) fixed Shared()
+        public scoped(Animal) fixed Shared: (this: Animal)
         {
 
         }
@@ -8656,7 +8939,7 @@ class Animal
 }
 ```
 
-### 9.2 public 修饰符
+### 9.3 public 修饰符
 
 **public 修饰符**是声明可被所有作用域访问的基础可访问性修饰符，其格式如下：
 
@@ -8667,17 +8950,17 @@ PublicAccessibilityModifier = "public" .
 其中：
 
 - **定义** `PublicAccessibilityModifier` 为公共基础可访问性修饰符
-- **定义** `public` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `public` 为其关键字（见 [2.5](#25-关键字)）
 - **定义** `public` 标识符的可访问对象为所有作用域
 -  `public` 标识符**必须**可被任意作用域访问
 
 有关语法：
 
-- 有关修饰符位置，见 [9.1](#91-可访问性修饰符)
+- 有关修饰符位置，见 [9.2](#92-可访问性修饰符)
 
 有关作用域：
 
-- **当**出现在全局作用域**时**，`public` **不得**产生区分作用（见 [9.1](#91-可访问性修饰符)）
+- **当**出现在全局作用域**时**，`public` **不得**产生区分作用（见 [9.2](#92-可访问性修饰符)）
 
 例如：
 
@@ -8694,7 +8977,7 @@ class Cat: Animal
 {
     extension
     {
-        public fixed Read(this: Cat): integer(4)
+        public fixed Read: (this: Cat) integer(4)
         {
             // 合法：访问基类的 public 成员
             return this.Name;
@@ -8703,7 +8986,7 @@ class Cat: Animal
 }
 ```
 
-### 9.3 private 修饰符
+### 9.4 private 修饰符
 
 **private 修饰符**是声明仅在声明所在作用域内可访问的基础可访问性修饰符，其格式如下：
 
@@ -8714,20 +8997,20 @@ PrivateAccessibilityModifier = "private" .
 其中：
 
 - **定义** `PrivateAccessibilityModifier` 为私有基础可访问性修饰符
-- **定义** `private` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `private` 为其关键字（见 [2.5](#25-关键字)）
 - **定义** `private` 标识符的可访问对象为其声明所在作用域、其所属类型的成员以及携带该类型 `this` 参数的函数
 -  `private` 标识符**必须**仅可被声明所在作用域、其所属类型的成员以及携带该类型 `this` 参数的函数访问，**但**扩展成员的 `private` **必须仅**在该扩展块内可见
-- 有关默认可访问性，见 [9.1](#91-可访问性修饰符)
+- 有关默认可访问性，见 [9.2](#92-可访问性修饰符)
 
 有关语法：
 
-- 有关修饰符位置，见 [9.1](#91-可访问性修饰符)
+- 有关修饰符位置，见 [9.2](#92-可访问性修饰符)
 
 有关作用域：
 
 - **当**标识符出现在类型声明体中**时**，其可访问对象为该类型的类型作用域（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
     - 该类型的其余成员**必须**可访问该标识符
-- **当**出现在全局作用域**时**，`private` **不得**产生区分作用（见 [9.1](#91-可访问性修饰符)）
+- **当**出现在全局作用域**时**，`private` **不得**产生区分作用（见 [9.2](#92-可访问性修饰符)）
 
 例如：
 
@@ -8740,7 +9023,7 @@ class Counter
 
     extension
     {
-        public fixed Increment(this: Counter)
+        public fixed Increment: (this: Counter)
         {
             // 合法：同一类型作用域内可访问私有成员
             this.Count = this.Count + 1;
@@ -8753,17 +9036,19 @@ class Spy
 {
     extension
     {
-        public fixed Peek(target: Counter): integer(4)
+        public fixed Peek: (target: Counter) integer(4)
         {
             // 非法：类型作用域之外不可访问私有成员
             // return target.Count;
             // 错误：Count 在当前作用域中不可访问
+
+            return 0;
         }
     }
 }
 ```
 
-### 9.4 protected 修饰符
+### 9.5 protected 修饰符
 
 **protected 修饰符**是声明可被声明所在作用域及其派生作用域访问的基础可访问性修饰符，其格式如下：
 
@@ -8774,18 +9059,18 @@ ProtectedAccessibilityModifier = "protected" .
 其中：
 
 - **定义** `ProtectedAccessibilityModifier` 为受保护基础可访问性修饰符
-- **定义** `protected` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `protected` 为其关键字（见 [2.5](#25-关键字)）
 - **定义** `protected` 标识符的可访问对象为其声明所在作用域与其派生作用域
 - **定义** `protected` 标识符的派生作用域为所有直接或间接继承自声明所在类型的类型（见 [3.8.1](#381-类)、[3.8.8](#388-继承列表)）
 -  `protected` 标识符**必须**可被上述两类作用域访问
 
 有关语法：
 
-- 有关修饰符位置，见 [9.1](#91-可访问性修饰符)
+- 有关修饰符位置，见 [9.2](#92-可访问性修饰符)
 
 有关作用域：
 
-- **当**出现在全局作用域**或**模块作用域**时**，`protected` **不得**产生区分作用（见 [9.1](#91-可访问性修饰符)）
+- **当**出现在全局作用域**或**模块作用域**时**，`protected` **不得**产生区分作用（见 [9.2](#92-可访问性修饰符)）
 
 例如：
 
@@ -8802,7 +9087,7 @@ class Cat: Animal
 {
     extension
     {
-        public fixed Read(this: Cat): integer(4)
+        public fixed Read: (this: Cat) integer(4)
         {
             // 合法：派生作用域内可访问
             return this.Name;
@@ -8815,17 +9100,19 @@ class Stranger
 {
     extension
     {
-        public fixed Peek(target: Animal): integer(4)
+        public fixed Peek: (target: Animal) integer(4)
         {
             // 非法：既非本类型作用域，也非派生作用域
             // return target.Name;
             // 错误：Name 在当前作用域中不可访问
+
+            return 0;
         }
     }
 }
 ```
 
-### 9.5 scoped 修饰符
+### 9.6 scoped 修饰符
 
 **scoped 修饰符**是以具名目标裁剪可访问性的可访问性裁剪修饰符，其格式如下：
 
@@ -8833,7 +9120,7 @@ class Stranger
 ScopedModifier = "scoped" "(" ScopedTarget { "," ScopedTarget } ")" .
 
 ScopedTarget = [ "sealed" ] Identifier
-             | "operator" [ Identifier | OperatorSymbol ] .
+             | "operate" [ Identifier | OperatorSymbol ] .
 ```
 
 其中：
@@ -8841,16 +9128,16 @@ ScopedTarget = [ "sealed" ] Identifier
 - **定义** `ScopedModifier` 为 scoped 修饰符
 - **定义** `ScopedTarget` 为裁剪目标
 - **定义** `sealed` 为继承项取消标记
-    - `sealed` 是关键字（见 [2.6](#26-关键字)）
-- **定义** `operator` 为运算符作用域标记
-    - `operator` 是关键字（见 [2.6](#26-关键字)）
+    - `sealed` 是关键字（见 [2.5](#25-关键字)）
+- **定义** `operate` 为运算符作用域标记
+    - `operate` 是关键字（见 [2.5](#25-关键字)）
 - **定义** `Identifier` 为目标标识符（见 [2.4](#24-标识符)）
-- 有关 `OperatorSymbol`，见 [4.9](#49-运算符)
+- 有关 `OperatorSymbol`，见 [4.10.1](#4101-操作定义)
 
 有关裁剪：
 
 - **定义**裁剪范围为由全部裁剪目标构建的可访问对象集合
-- **定义**标识符的最终可访问性为基础可访问性与裁剪范围的交集（见 [9.1](#91-可访问性修饰符)）
+- **定义**标识符的最终可访问性为基础可访问性与裁剪范围的交集（见 [9.2](#92-可访问性修饰符)）
 - 单个 `scoped` 中的多个裁剪目标**必须**取并集
 -  `scoped` **不得**放宽基础可访问性
 -  `scoped` 的裁剪目标**必须**为具名目标，**不得**为作用域形式
@@ -8859,14 +9146,14 @@ ScopedTarget = [ "sealed" ] Identifier
 
 - **定义**目标 `X` 的自身项为 `X` 自身及其成员
 - **定义**目标 `X` 的继承项为所有直接或间接继承自 `X` 的对象及其成员
-    - **当** `X` 为成员**时**，上述继承项为 `X` 的 override（见 [9.12](#912-override-修饰符)）
+    - **当** `X` 为成员**时**，上述继承项为 `X` 的 override（见 [9.11](#911-override-修饰符)）
 - **当**目标为 `Identifier` 形式**时**，裁剪范围**必须**由自身项与继承项组成
 - **当**目标携带 `sealed` **时**，其继承项**必须**被取消，即裁剪范围**仅**包含自身项
-- **定义**类型 `X` 的运算符为参数列表中含 `X` 的运算符（见 [4.9](#49-运算符)）
--  `operator` 目标**必须**出现在类型声明体**或**扩展块内
-- **当**目标为 `operator` **时**，其裁剪范围为声明所在类型的运算符
-- **当**目标为 `operator` `OperatorSymbol` **时**，其裁剪范围为声明所在类型的该符号运算符
-- **当**目标为 `operator` `Identifier` **时**，其裁剪范围为转换目标类型为该 `Identifier` 的转换运算符
+- **定义**类型 `X` 的运算符为参数列表中含 `X` 的运算符（见 [4.10.1](#4101-操作定义)）
+-  `operate` 目标**必须**出现在类型声明体**或**扩展块内
+- **当**目标为 `operate` **时**，其裁剪范围为声明所在类型的运算符
+- **当**目标为 `operate` `OperatorSymbol` **时**，其裁剪范围为声明所在类型的该符号运算符
+- **当**目标为 `operate` `Identifier` **时**，其裁剪范围为转换目标类型为该 `Identifier` 的转换运算符
 
 有关解析：
 
@@ -8881,24 +9168,24 @@ class Animal
     extension
     {
         // 合法：自身项为 Animal 及其成员，继承项为继承自 Animal 的类型及其成员
-        protected scoped(Animal) fixed VisibleToAnimal()
+        protected scoped(Animal) fixed VisibleToAnimal: (this: Animal)
         {
 
         }
 
         // 合法：目标为成员，继承项即其 override
-        protected scoped(Speak) fixed VisibleToSpeak()
+        protected scoped(Speak) fixed VisibleToSpeak: (this: Animal)
         {
 
         }
 
         // 合法：sealed 取消继承项，仅对 Speak 自身可见
-        protected scoped(sealed Speak) fixed VisibleToSpeakOnly()
+        protected scoped(sealed Speak) fixed VisibleToSpeakOnly: (this: Animal)
         {
 
         }
 
-        public virtual fixed Speak(this: Animal)
+        public virtual fixed Speak: (this: Animal)
         {
             // 合法：自身项使上述三个常量均可见
         }
@@ -8906,7 +9193,7 @@ class Animal
 }
 
 // 非法：scoped 重复
-// protected scoped(Animal) scoped(Speak) fixed Visible()
+// protected scoped(Animal) scoped(Speak) fixed Visible
 // {
 // }
 // 错误：同一修饰符不得重复出现
@@ -8916,7 +9203,7 @@ class Cat: Animal
 {
     extension
     {
-        public override fixed Speak(this: Cat)
+        public override fixed Speak: (this: Cat)
         {
             // 合法：继承项使 VisibleToAnimal 与 VisibleToSpeak 可见
             // 非法：sealed 已取消继承项
@@ -8930,23 +9217,23 @@ class Cat: Animal
 structure A
 {
     // 合法：字段对 A 的运算符与 A 自身可见
-    public scoped(operator, A) Member: integer(4);
+    public scoped(operate, A) Member: integer(4);
 
     extension
     {
-        public fixed Construct(this: &A, member: integer(4))
+        public operate construct: (&this: A, member: integer(4))
         {
             this.Member = member;
         }
 
         // 合法：以 A 为参数的运算符，可访问 A.Member
-        operator +(a: A, b: A): A
+        operate +: (a: A, b: A) A
         {
             return A(a.Member + b.Member);
         }
 
         // 合法：参数列表含 A（位于第二个参数），故仍可访问 A.Member
-        operator +(a: B, b: A): integer(4)
+        operate +: (a: B, b: A) integer(4)
         {
             // 合法：b.Member 可访问
             return b.Member;
@@ -8958,17 +9245,17 @@ structure A
 structure B
 {
     // 合法：字段对 B 的运算符与 B 自身可见
-    public scoped(operator, B) Member: boolean;
+    public scoped(operate, B) Member: boolean;
 
     extension
     {
-        public fixed Construct(this: &B, member: boolean)
+        public operate construct: (&this: B, member: boolean)
         {
             this.Member = member;
         }
 
         // 合法：以 B 为参数的运算符，可访问 B.Member
-        operator ==(a: B, b: B): boolean
+        operate ==: (a: B, b: B) boolean
         {
             // 非法：A.Member 在此处不可访问
             // local bad: A = A(1);
@@ -8981,23 +9268,6 @@ structure B
 }
 ```
 
-### 9.6 readonly 修饰符
-
-**readonly 修饰符**是用于声明只读成员的修饰符，其格式如下：
-
-```ebnf
-ReadonlyModifier = "readonly" .
-```
-
-其中：
-
-- **定义** `ReadonlyModifier` 为只读成员修饰符
-- **定义** `readonly` 为其关键字（见 [2.6](#26-关键字)）
--  `readonly` **必须仅**修饰以下目标：
-    - `class` 与 `structure` 中的字段（见 [3.9.1](#391-字段)）
--  `readonly` **不得**与 `fixed` 同时出现（见 [5.4](#54-fixed)）
-- **仅允许** `readonly` 成员被初始化，**或**在构造函数中被赋值
-
 ### 9.7 implicitable 修饰符
 
 **implicitable 修饰符**是用于声明类型转换可隐式进行的修饰符，其格式如下：
@@ -9009,9 +9279,9 @@ ImplicitableModifier = "implicitable" .
 其中：
 
 - **定义** `ImplicitableModifier` 为 implicitable 修饰符
-- **定义** `implicitable` 为其关键字（见 [2.6](#26-关键字)）
--  `implicitable` **必须仅**修饰以下目标：
-    - 转换运算符（见 [4.9](#49-运算符)）
+- **定义** `implicitable` 为其关键字（见 [2.5](#25-关键字)）
+-  `implicitable` **必须仅**修饰如下目标：
+    - 转换运算符（见 [4.10.1](#4101-操作定义)）
 
 有关行为：
 
@@ -9029,9 +9299,9 @@ structure HSLColor
     {
         // 定义：转换运算符
         // 合法：允许隐式调用
-        implicitable operator HSLColor: function(from: RGBColor) HSLColor
+        implicitable operate HSLColor: (from: RGBColor) HSLColor
         {
-            // ...
+            return HSLColor();
         }
     }
 }
@@ -9043,15 +9313,15 @@ structure RGBColor
     {
         // 定义：转换运算符
         // 合法：需要显式调用
-        operator RGBColor: function(from: HSLColor) RGBColor
+        operate RGBColor: (from: HSLColor) RGBColor
         {
-            // ...
+            return RGBColor();
         }
     }
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     local rgb: RGBColor = RGBColor();
     local hsl: HSLColor = HSLColor();
@@ -9070,28 +9340,11 @@ fixed Main(): integer(4)
 }
 
 // 非法：修饰非转换运算符
-// implicitable operator +: function(left: RGBColor, right: RGBColor) RGBColor { }
+// implicitable operate +: (left: RGBColor, right: RGBColor) RGBColor { }
 // 错误：implicitable 的修饰目标必须为转换运算符
 ```
 
-### 9.8 manual 修饰符
-
-**manual 修饰符**是使堆分配单位不受 NOLAA 管辖的修饰符，其格式如下：
-
-```ebnf
-ManualModifier = "manual" .
-```
-
-其中：
-
-- **定义** `ManualModifier` 为 manual 修饰符
-- **定义** `manual` 为其关键字（见 [2.6](#26-关键字)）
-- `manual` **必须仅**修饰 `heap` 定义（见 [5.5](#55-heap)）
-- `manual` **必须**位于 `heap` 之前
-- `manual` 堆分配单位**不得**由 NOLAA 自动释放
-- 开发者**必须**以 `dispose` 释放该分配单位
-
-### 9.9 abstract 修饰符
+### 9.8 abstract 修饰符
 
 **abstract 修饰符**是用于声明抽象类的修饰符，其格式如下：
 
@@ -9102,14 +9355,14 @@ AbstractModifier = "abstract" .
 其中：
 
 - **定义** `AbstractModifier` 为抽象类修饰符
-- **定义** `abstract` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `abstract` 为其关键字（见 [2.5](#25-关键字)）
 -  `abstract` **必须仅**修饰 `class` 的声明（见 [3.8.1](#381-类)）
 - 抽象类**不得**被实例化
 - 抽象类**允许**携带继承列表
-- 抽象类的 `Construct`/`Destruct` **允许**被继承
-- **当**非抽象类继承抽象类的 `Construct`/`Destruct` **时**，它们**必须**被识别为该类的构造函数/析构函数
+- 抽象类的 `construct`/`destruct` **允许**被继承
+- **当**非抽象类继承抽象类的 `construct`/`destruct` **时**，它们**必须**被识别为该类的构造函数/析构函数
 
-### 9.10 sealed 修饰符
+### 9.9 sealed 修饰符
 
 **sealed 修饰符**是用于声明不可被继承的类或不可被重写的方法的修饰符，其格式如下：
 
@@ -9120,12 +9373,12 @@ SealedModifier = "sealed" .
 其中：
 
 - **定义** `SealedModifier` 为密封修饰符
-- **定义** `sealed` 为其关键字（见 [2.6](#26-关键字)）
--  `sealed` **必须仅**修饰以下目标：
+- **定义** `sealed` 为其关键字（见 [2.5](#25-关键字)）
+-  `sealed` **必须仅**修饰如下目标：
     - `class` 的声明（见 [3.8.1](#381-类)）
     - 重写方法（见 [8.4](#84-方法)）
 
-### 9.11 virtual 修饰符
+### 9.10 virtual 修饰符
 
 **virtual 修饰符**是用于声明可被重写的方法的修饰符，其格式如下：
 
@@ -9136,12 +9389,12 @@ VirtualModifier = "virtual" .
 其中：
 
 - **定义** `VirtualModifier` 为虚方法修饰符
-- **定义** `virtual` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `virtual` 为其关键字（见 [2.5](#25-关键字)）
 -  `virtual` **必须仅**修饰方法（见 [8.4](#84-方法)）
 -  `virtual` **不得**修饰 `structure` 的成员（见 [3.8.2](#382-结构体)）
-- 以 `virtual` 修饰的方法**必须**提供函数体（见 [8.1](#81-函数定义语法糖)）
+- 以 `virtual` 修饰的方法**必须**提供函数体（见 [8.1](#81-函数定义)）
 
-### 9.12 override 修饰符
+### 9.11 override 修饰符
 
 **override 修饰符**是用于声明重写方法的修饰符，其格式如下：
 
@@ -9152,12 +9405,12 @@ OverrideModifier = "override" .
 其中：
 
 - **定义** `OverrideModifier` 为方法重写修饰符
-- **定义** `override` 为其关键字（见 [2.6](#26-关键字)）
+- **定义** `override` 为其关键字（见 [2.5](#25-关键字)）
 -  `override` **必须仅**修饰满足类中方法重写要求的方法（见 [3.8.1](#381-类)、[8.4](#84-方法)）
 -  `override` **不得**修饰 `structure` 的成员（见 [3.8.2](#382-结构体)）
     - `this` 参数的目标类型**允许**协变替换（见 [3.8.1](#381-类)）
 
-### 9.13 aligned(N) 修饰符
+### 9.12 aligned(N) 修饰符
 
 **aligned(N) 修饰符**是用于声明结构体默认对齐、结构体字段对齐要求或共同体成员偏移的带参修饰符，其格式如下：
 
@@ -9168,8 +9421,8 @@ AlignedModifier = "aligned" "(" IntegerLiteral ")" .
 其中：
 
 - **定义** `AlignedModifier` 为对齐修饰符
-- **定义** `aligned` 为其关键字（见 [2.6](#26-关键字)）
-- **定义** `IntegerLiteral` 为对齐要求或偏移的字面量（见 [2.7.1](#271-整数)）
+- **定义** `aligned` 为其关键字（见 [2.5](#25-关键字)）
+- **定义** `IntegerLiteral` 为对齐要求或偏移的字面量（见 [2.6.1](#261-整数)）
 - **定义** N 为 `IntegerLiteral` 的值，单位为字节
 -  N **必须**为非负整数
 
@@ -9185,7 +9438,7 @@ AlignedModifier = "aligned" "(" IntegerLiteral ")" .
 - **当** `aligned(N)` 修饰共同体成员**时**：
     - N **必须**为该成员相对于共同体基础起始点的偏移（见 [3.8.7](#387-共同体)）
     - 该偏移**不得**按平台对齐能力调整
--  `aligned(N)` **必须仅**修饰以下目标：
+-  `aligned(N)` **必须仅**修饰如下目标：
     - `structure` 声明（见 [3.8.2](#382-结构体)）
     - `structure` 中的字段（见 [3.9.1](#391-字段)）
     - 共同体成员（见 [3.8.7](#387-共同体)）
@@ -9215,7 +9468,7 @@ aligned(8) structure Mixed
 }
 ```
 
-### 9.14 static 修饰符
+### 9.13 static 修饰符
 
 **static 修饰符**是用于声明与类型关联、但不与实例关联的成员的修饰符，其格式如下：
 
@@ -9226,35 +9479,26 @@ StaticModifier = "static" .
 其中：
 
 - **定义** `StaticModifier` 为静态成员修饰符
-- **定义** `static` 为其关键字（见 [2.6](#26-关键字)）
--  `static` **必须仅**修饰以下目标：
+- **定义** `static` 为其关键字（见 [2.5](#25-关键字)）
+-  `static` **必须仅**修饰如下目标：
     - `class` 的声明（见 [3.8.1](#381-类)）
-    - `class` 与 `structure` 中的字段（见 [3.9.1](#391-字段)）
-    - `class` 与 `structure` 的扩展块中不含 `this` 参数的常量（见 [5.4](#54-fixed)）
+    - `class` 与 `structure` 的扩展块中不含 `this` 参数的函数常量（见 [5.5](#55-fixed)）
     - `class` 与 `structure` 的扩展块中的访问器（见 [3.9.2](#392-访问器)）
--  `static` **不得**修饰以下目标：
-    - 含 `this` 参数的常量（见 [8.4](#84-方法)）
-    - 变量（见 [5.3](#53-local)）
-    - 接口成员（见 [3.8.3](#383-接口)）
-    - `structure`、`interface`、`union`、`variant`、`enumeration`、`module` 的声明
+    - `class` 中的静态构造操作定义（见 [3.8.1](#381-类)）
 
 有关常量函数：
 
-- `static fixed` 值常量**允许**为自定义类型成员
 - `static fixed` 函数常量**允许**为自定义类型成员
-- `static fixed` 方法**不得**存在
-- 接口值常量**不得**以 `static fixed` 实现
 
 有关成员：
 
 -  `static` 成员**不得**进入实例内存布局
 -  `static` 成员**必须**通过类型标识符经成员访问表达式访问，**不得**通过实例访问（见 [4.4.1](#441-成员访问表达式)）
 - **当** `static` 修饰泛型类型的成员**时**，该成员**必须**依附于单态化后的类型（见 [10.1](#101-泛型参数)）
-- **当**静态字段的初值在编译期可确定**时**，其**必须**编入可写段；**否则**由 Launcher 在运行期初始化（见 [14.2](#142-启动流程)）
 
 有关静态构造函数：
 
-- **定义**静态构造函数为名为 `Construct`、返回值类型为空类型**且**以 `static` 修饰的常量（见 [3.8.1](#381-类)）
+- **定义**静态构造函数为名为 `construct`、返回值类型为空类型、参数列表为空**且**以 `static` 修饰的构造操作定义（见 [3.8.1](#381-类)）
 - 静态构造函数**必须**在主函数（见 [14.1](#141-主函数)）调用前执行
 
 有关静态类：
@@ -9266,7 +9510,7 @@ StaticModifier = "static" .
 有关类型级访问器：
 
 - 类型级访问器的成员**必须**为不含 `this` 参数的常量（见 [3.9.2](#392-访问器)）
-- 类型级访问器的 Backing **必须**为同类型的 `static` 字段、全局变量**或**全局常量（见 [3.9.2](#392-访问器)、[3.9.1](#391-字段)）
+- 类型级访问器的 Backing **必须**为全局变量**或**全局常量（见 [3.9.2](#392-访问器)）
 
 > [!NOTE]
 > **静态类与模块的分工**
@@ -9285,61 +9529,46 @@ structure Vector2D
     extension
     {
         // 合法：静态函数常量，不含 this 参数
-        public static fixed GetX(v: Vector2D): float(4)
+        public static fixed GetX: (v: Vector2D) float(4)
         {
             return v.X;
         }
     }
-
-    // 合法：静态字段
-    public static InstanceCount: integer(4) = 0;
-}
-
-// 定义：类 Container
-// 合法：泛型类型的静态成员
-class Container<T>
-{
-    public static Count: integer(4) = 0;
 }
 
 // 定义：静态类 CounterSingleton
 // 合法：静态类
 static class CounterSingleton
 {
-    public static Count: integer(4);
-
     extension
     {
         // 合法：静态构造函数
-        public static fixed Construct()
+        public static operate construct: ()
         {
-            CounterSingleton.Count = 0;
         }
     }
 }
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：通过类型标识符访问
-    local v: Vector2D;
+    local v: Vector2D = Vector2D();
     local x: float(4) = Vector2D.GetX(v);
-    Container<integer(4)>.Count = 5;
-    CounterSingleton.Count = CounterSingleton.Count + 1;
 
     return 0;
 }
 
 // 非法：static 修饰结构体声明
 // static structure Bad { }
-// 错误：static 必须仅修饰类、字段、不含 this 参数的常量或访问器
+// 错误：static 必须仅修饰类、扩展中的函数常量或访问器
 
 // 非法：static 修饰含 this 参数的常量
 // class Bad
 // {
 //     extension
 //     {
-//         public static fixed F: function(this: Bad) { }
+//         public static fixed F: (this: Bad) { }
 //     }
 // }
 // 错误：static 不得修饰含 this 参数的常量
@@ -9378,7 +9607,7 @@ TypeKind = "class" | "structure" | "interface" | "enumeration" | "variant" | "un
     - 泛型参数名**必须**为名称（见 [2.4](#24-标识符)）
 - **定义** `Constraint` 为泛型参数约束
 - **定义** `Identifier` 为约束目标类型（见 [2.4](#24-标识符)）
-- **定义** `TypeKind` 为种类关键字（见 [2.6](#26-关键字)）
+- **定义** `TypeKind` 为种类关键字（见 [2.5](#25-关键字)）
 - **定义** `basic` 为基本类型种类关键字（见 [3.2](#32-基本类型)）
 
 有关语法：
@@ -9399,9 +9628,9 @@ TypeKind = "class" | "structure" | "interface" | "enumeration" | "variant" | "un
 
 有关约束：
 
-- 泛型参数**必须仅**出现在以下种类的名称之后：
-    - `fixed`（见 [5.4](#54-fixed)）
-    - `linkable`（见 [5.6](#56-linkable)）
+- 泛型参数**必须仅**出现在如下种类的名称之后：
+    - `fixed`（见 [5.5](#55-fixed)）
+    - `linkable`（见 [5.8](#58-linkable)）
     - `class`（见 [3.8.1](#381-类)）
     - `structure`（见 [3.8.2](#382-结构体)）
     - `interface`（见 [3.8.3](#383-接口)）
@@ -9409,13 +9638,7 @@ TypeKind = "class" | "structure" | "interface" | "enumeration" | "variant" | "un
     - `variant`（见 [3.8.6](#386-变体)）
     - 编译期函数名（见 [11.8](#118-编译期边界)）
     - `extension`（见 [3.9.3](#393-扩展)）
--  `enumeration`（见 [3.8.4](#384-枚举)）**不得**携带泛型参数
-- 字段定义（见 [3.9.1](#391-字段)）**不得**携带泛型参数
--  `local`（见 [5.3](#53-local)）**不得**携带泛型参数
--  `heap`（见 [5.5](#55-heap)）**不得**携带泛型参数
--  `operator`（见 [4.9](#49-运算符)）**不得**携带泛型参数
--  `accessor`（见 [3.9.2](#392-访问器)）**不得**声明泛型参数
-    - **允许**访问器借用其外层声明的泛型参数
+- **允许**访问器借用其外层声明的泛型参数
 
 有关单态化：
 
@@ -9463,7 +9686,7 @@ structure BasicBox<T: basic>
 
 // 定义：函数常量 Echo
 // 合法：泛型函数常量
-fixed Echo<T>(value: T): T
+fixed Echo<T>: (value: T) T
 {
     return value;
 }
@@ -9538,11 +9761,6 @@ MonomorphizationExpression = Identifier "<" [ Type ] { ";" [ Type ] } ">" .
 - `#` **不得**用作类型前缀
 - `#[]` 不属于本语言形式
 
-有关 NOLAA：
-
-- NOLAA **不得**参与编译期执行
-- 编译器**不得**为编译期代码自动插入 `dispose`
-
 有关错误：
 
 - **当**编译期执行遇到错误**时**，**必须**终止整个编译期执行
@@ -9564,7 +9782,7 @@ MonomorphizationExpression = Identifier "<" [ Type ] { ";" [ Type ] } ">" .
 
 - 所有源文件**必须**作为同一次编译的输入
 - 类型、函数、常量、模块以及 use 引入**必须**在该次编译中全部可见
-- `Type`、`Compiler`、`Environment`、`NOLAA` **必须**位于全局编译期作用域
+- `Type`、`Compiler`、`Environment`、`Collect` **必须**位于全局编译期作用域
 - 所有文件的编译期代码**必须**可访问上述模块
 - 运行期代码**不得**直接访问上述模块
 - `use` **不得**改变执行顺序；其**仅**影响名称解析
@@ -9625,7 +9843,7 @@ MonomorphizationExpression = Identifier "<" [ Type ] { ";" [ Type ] } ">" .
 - 函数体中的 `#{}` 与 `#()` **必须**在其所属函数体被编译时执行
 - **当**函数按编译期常量实参单态化**时**，每个实例的 `#{}` 与 `#()` **必须**分别执行
 - 运行期调用**不得**触发 `#{}` 或 `#()` 的求值
-- 顶层 `#{}` 调用函数**时**，函数体执行**必须**发生在该函数体编译时
+- **当**顶层 `#{}` 调用函数**时**，函数体执行**必须**发生在该函数体编译时
 
 有关残留：
 
@@ -9684,11 +9902,20 @@ CompileTimeExpression = "#" "(" Expression ")" .
 例如：
 
 ```novasharp
+// 定义：结构体 Vector3
+structure Vector3
+{
+    public X: float(4);
+    public Y: float(4);
+    public Z: float(4);
+}
+
 // 合法：编译期求值，结果保留到运行时
 local size: cardinal(8) = #(Type.SizeOf<Vector3>());
 
 // 非法：最终结果为 linkable 函数
-// local bad(): cardinal(8) = #(Type.SizeOf<Vector3>);
+// local bad: cardinal(8) = #(Type.SizeOf<Vector3>);
+// 错误：编译期表达式的结果必须为编译期常量
 ```
 
 ### 11.4 编译期块
@@ -9711,7 +9938,7 @@ CompileTimeBlock = "#" Block .
 - 块内可执行语句**必须**按普通控制流顺序执行
 - 块内模块、类型、接口、枚举、变体、共同体与扩展声明**不得**执行
 - 上述声明**必须**登记到外层编译期作用域
-- 块内 `local` 与 `heap` 等变量定义**必须**按普通语句执行
+- 块内 `local` 等变量定义**必须**按普通语句执行
 - 多个顶层 `#{}` 的执行顺序，见 [11.2](#112-编译期执行顺序)
 - 条件编译见 [11.6](#116-条件编译)；`#if` 选择分支，不执行代码
 
@@ -9728,7 +9955,7 @@ CompileTimeBlock = "#" Block .
 
 - `#{}` **不得**构成作用域
 - 其中的声明**必须**属于外层编译期作用域
-- 其中的 `use` **必须**在外层编译期作用域生效（见 [5.7](#57-use-语句)）
+- 其中的 `use` **必须**在外层编译期作用域生效（见 [5.9](#59-use-语句)）
 - 编译期变量**仅允许**在编译期赋值；运行期只保留其最终值（见 [11.8](#118-编译期边界)）
 
 有关固定值：
@@ -9752,13 +9979,12 @@ CompileTimeBlock = "#" Block .
 
 - 编译期代码**允许**构造 `class` 与 `structure` 实例
 - 构造函数**必须**完整执行
-- 构造函数中的方法调用、分支、异常与副作用**必须**按普通规则处理
+- 构造函数中的方法调用、分支、抛出值与副作用**必须**按普通规则处理
 - **当**构造函数抛出**时**，编译期执行**必须**终止
-- 显式 `dispose` **必须**调用析构函数
-- 未显式 `dispose` 的对象**必须**在编译期执行结束时按构造逆序调用析构函数
-- 两种路径**必须**释放存储
+- 编译期对象**必须**在编译期执行结束时按构造逆序调用析构函数
+- 上述路径**必须**释放存储
 - 每个对象**必须**恰好析构一次
-- 析构抛出**时**，编译期执行**必须**终止
+- **当**析构抛出**时**，编译期执行**必须**终止
 - 编译期对象**允许**包含指针字段与指针循环
 - 编译期对象**不得**包含非指针的直接自引用
 - 编译期对象本身**不得**进入运行时；可复制副本见 [11.8](#118-编译期边界)
@@ -9789,6 +10015,7 @@ local value: integer(4) = X;
 
 // 非法：运行期不得修改编译期变量
 // X = 3;
+// 错误：运行期不得修改编译期变量
 ```
 
 ### 11.5 编译期常量参数
@@ -9816,7 +10043,7 @@ local value: integer(4) = X;
 有关类型：
 
 - `#` 约定**必须**参与函数类型相等（见 [3.7.3](#373-函数类型构造器)）
-- `#` 约定**必须**参与重载签名（见 [8.5](#85-重载决议)）
+- 重载签名按 [8.5](#85-重载决议) 的组成构造
 
 有关单态化：
 
@@ -9835,7 +10062,7 @@ local value: integer(4) = X;
 
 ```novasharp
 // 定义：函数 Apply
-fixed Apply(#value: integer(4)): integer(4)
+fixed Apply: (#value: integer(4)) integer(4)
 {
     #{
         return value + 1;
@@ -9847,22 +10074,23 @@ local result: integer(4) = Apply(1);
 
 // 非法：实参不是编译期常量
 // local bad: integer(4) = Apply(RuntimeValue());
+// 错误：实参必须为编译期常量
 ```
 
 函数类型中可写作：
 
 ```novasharp
-function(#integer(4), #integer(4))
+local Add: (#left: integer(4), #right: integer(4)) integer(4);
 ```
 
 ### 11.6 条件编译
 
-**条件编译**是在编译期根据可在编译期求值的条件选择保留哪个分支的语法形式，其格式如下：
+**条件编译**是在编译期根据条件选择分支的语法形式。
 
 ```ebnf
-CompileTimeIf     = "#if" Expression CompileTimeBranch [ "else" CompileTimeBranch ] .
+CompileTimeIf     = "#if" Expression CompileTimeBranch { "else" "if" Expression CompileTimeBranch } [ "else" CompileTimeBranch ] .
 
-CompileTimeBranch = Block .
+CompileTimeBranch = "[" { Statement } "]" .
 ```
 
 其中：
@@ -9870,9 +10098,11 @@ CompileTimeBranch = Block .
 - **定义** `CompileTimeIf` 为条件编译
 - **定义** `Expression` 为条件表达式（见 [4.9.29](#4929-条件表达式)）
 - **定义** `CompileTimeBranch` 为条件编译分支
-- **定义** `Block` 为分支内容（见 [5.1](#51-代码块)）
+- **定义** `Statement` 为分支内容（见 [5](#5-语句)）
 - `#` 与 `if` 之间**不得**存在空白
 - `else` **不得**携带 `#`
+- `else if` **必须**写作两个词
+- `else if` **不得**写作 `elseif`
 
 有关条件：
 
@@ -9900,6 +10130,7 @@ CompileTimeBranch = Block .
 - `#if` **允许**出现在其它 `#if` 分支中
 - 顶层的 `#if` **不得**要求外层代码块
 - `#if` **不得**作为表达式使用
+- **当**类型体 `#if` 的条件依赖全局静态声明**时**，该条件**必须**在全程序声明收集完成后结算
 
 有关两相求值，见 [11.7](#117-条件编译求值)。
 
@@ -9927,22 +10158,30 @@ module PosixPlatform
 
 fixed UseWindows: boolean = true;
 
+// 定义：编译期条件
+fixed IsLinux: boolean = false;
+module FallbackPlatform { }
+
 // 合法：#if 条件直接调用编译期函数
 #if Environment.Current.PlatformIs("Windows")
-{
+[
     use WindowsPlatform;
-}
+]
 
-// 环境查询规则见 [11.9.3](#1193-环境查询)
+// 环境查询规则见环境查询页
 
 #if UseWindows
-{
+[
     use WindowsPlatform;
-}
-else
-{
+]
+else if IsLinux
+[
     use PosixPlatform;
-}
+]
+else
+[
+    use FallbackPlatform;
+]
 ```
 
 ### 11.7 条件编译求值
@@ -9953,6 +10192,8 @@ else
 
 有关依赖：
 
+- **定义**类型常量为在编译期表示类型的常量
+- **定义**平台常量为目标环境在编译期提供的常量
 - **定义**不可变编译期绑定为 `#{}` 中的 `fixed` 常量、`#` 编译期常量参数、泛型参数、类型常量与平台常量
 - **定义**前向依赖为 `#if` 条件引用尚未产生的不可变编译期绑定
 - **定义**待定条件为存在前向依赖且尚未结算的 `#if`
@@ -10021,6 +10262,7 @@ else
 - 两相求值**仅允许**用于文件顶层与模块顶层
 - 函数体与类型体中的 `#if` **必须**在所属声明编译时单次求值
 - 函数体与类型体中的 `#if` **不得**参与两相结算
+- **当**类型体 `#if` 依赖全局静态声明**时**，其**必须**在全程序声明收集完成后单次求值
 - `#{}` 内的 `#if` **必须**在该点可结算
 - **当** `#{}` 内的 `#if` 不可结算**时**，编译器**必须**报静态语义错误
 - 待定 `#{}` **不得**挂起后重放
@@ -10037,9 +10279,9 @@ else
 ```novasharp
 // 合法：前向依赖 #{} 中的 fixed 常量
 #if Enabled
-{
+[
     fixed Path: cardinal(4) = 1;
-}
+]
 
 #{
     fixed Enabled: boolean = true;
@@ -10051,20 +10293,20 @@ else
 // }
 //
 // #if Enabled
-// {
-// }
+// [
+// ]
 // 错误：local 不得作为前向依赖
 
 // 非法：两个条件互为前向依赖
 // #if A
-// {
+// [
 //     #{ fixed B: boolean = true; }
-// }
+// ]
 //
 // #if B
-// {
+// [
 //     #{ fixed A: boolean = true; }
-// }
+// ]
 // 错误：两个条件互为前向依赖
 ```
 
@@ -10085,7 +10327,7 @@ else
 - 编译期常量参数（见 [11.5](#115-编译期常量参数)）
 - `#{}` 中产生的值（见 [11.4](#114-编译期块)）
 - `#{}` 中的 `fixed` 常量（见 [11.4](#114-编译期块)）
-- 初始化可在编译期求值的常量（见 [5.4](#54-fixed)）
+- 初始化可在编译期求值的常量（见 [5.5](#55-fixed)）
 
 普通 `local` **不得**作为编译期常量。
 
@@ -10099,7 +10341,7 @@ else
 有关运行时到编译期：
 
 - 编译器**允许**读取运行时定义
-- 编译期代码引用运行期标识符**时**，该标识符**必须**为编译期常量
+- **当**编译期代码引用运行期标识符**时**，该标识符**必须**为编译期常量
 - 编译期代码**允许**在类型位置引用运行期类型
 - 类型位置引用**不得**视为运行时值引用
 - **当**引用不是编译期常量**时**，编译器**必须**报错
@@ -10139,7 +10381,6 @@ else
 
 - 编译期执行中的分配单位**必须**在编译期执行结束时释放
 - 编译期执行中的分配单位**不得**进入运行时
-- NOLAA **不得**管辖编译期执行中的分配单位（见 [12.2](#122-nolaa)）
 
 有关体积优化：
 
@@ -10147,19 +10388,18 @@ else
 
 有关内联汇编：
 
-- 有关内联汇编限制，见 [5.2](#52-内联汇编)
+- 有关内联汇编限制，见 [5.3](#53-内联汇编)
 
 有关编译器 API：
 
 - 有关编译器 API 规则，见 [11.9](#119-编译器-api)
-- `Type`、`Compiler`、`Environment`、`NOLAA` **必须**为编译期代码空间中的模块
-    - 有关环境查询，见 [11.9.3](#1193-环境查询)
+- `Type`、`Compiler`、`Environment`、`Collect` **必须**为编译期代码空间中的模块
+    - 有关环境查询，见 [11.9.4](#1194-环境查询)
 - `Type.SizeOf<T>()` **必须**返回 `T` 的内存大小
 - `Type` 的返回值**允许**进入运行时
-- `Compiler` 与 `NOLAA` 的返回值类型**必须**为空类型
+- `Compiler` 的返回值类型**必须**为空类型
 - `Environment` 的查询函数**必须**为 `linkable` 函数
 - `Environment` 的返回值**允许**进入运行时
-- `NOLAA` 的函数参数**必须**指向 NOLAA 可追踪的堆对象
 
 有关概念，见 [11.9](#119-编译器-api)；有关完整定义，见 [15.2](#152-built-in-library-完整内容)。
 
@@ -10176,9 +10416,11 @@ local value: integer(4) = X;
 
 // 非法：运行期不能修改编译期变量
 // X = 3;
+// 错误：运行期不得修改编译期变量
 
 // 非法：编译期定义的类型不能进入运行时
 // local bad: CompileTimeType;
+// 错误：编译期定义的类型不得进入运行时
 ```
 
 ### 11.9 编译器 API
@@ -10192,9 +10434,9 @@ local value: integer(4) = X;
 | 模块 | 职责 | 细则 |
 | --- | --- | --- |
 | `Type` | 类型查询 | [11.9.1](#1191-类型查询) |
-| `Compiler` | 编译期诊断 | [11.9.2](#1192-编译器诊断) |
-| `Environment` | 当前、宿主与目标环境查询 | [11.9.3](#1193-环境查询) |
-| `NOLAA` | 生命周期分析控制 | [11.9.4](#1194-nolaa-api) |
+| `Compiler` | 编译期诊断 | [11.9.3](#1193-编译器诊断) |
+| `Environment` | 当前、宿主与目标环境查询 | [11.9.4](#1194-环境查询) |
+| `Collect` | 编译期静态类查询 | [11.9.2](#1192-collect) |
 
 有关调用：
 
@@ -10232,7 +10474,69 @@ local value: integer(4) = X;
 
 有关运行时类型信息，见 [3.7](#37-类型构造器)。
 
-#### 11.9.2 编译器诊断
+#### 11.9.2 Collect
+
+**Collect**是查询编译期静态类声明的模块。
+
+有关模块：
+
+- `Collect` **必须**位于全局编译期作用域
+- `Collect` **仅允许**在编译期代码中使用
+- `Collect` 的查询结果**必须**在编译期结算
+
+有关查询：
+
+```novasharp
+// T 为静态值类型
+Collect.StaticClass<T>()
+```
+
+- **定义** `T` 为查询的静态值类型
+- `T` 只决定查询结果类型
+- `Collect.StaticClass<T>()` **必须**返回 `StaticClassQuery<T>`
+
+有关查询对象：
+
+| 成员 | 签名 | 作用 |
+| --- | --- | --- |
+| `Name` | `(this: StaticClassQuery<T>, name: [length: cardinal(4)] cardinal(1)) StaticClassQuery<T>` | 按名称筛选 |
+| `Module` | `(this: StaticClassQuery<T>, module: [length: cardinal(4)] cardinal(1)) StaticClassQuery<T>` | 按模块筛选 |
+| `Global` | `(this: StaticClassQuery<T>) StaticClassQuery<T>` | 按全局作用域筛选 |
+| `First` | `(this: StaticClassQuery<T>) Optional<T>` | 返回第一个可访问匹配项 |
+| `Exists` | `(this: StaticClassQuery<T>) boolean` | 判断是否存在可访问匹配项 |
+
+有关名称：
+
+- `Name` **必须**出现
+- `Name` **必须**按名称精确匹配
+- `Name` **必须**区分大小写
+- `Module` 与 `Global` **必须**出现一个，且**不得**同时出现
+- `First` **必须**返回第一个可访问匹配项
+- `Exists` **必须**判断是否存在可访问匹配项
+
+有关可访问性：
+
+- Collect **必须**遵守可访问性规则
+- 不可访问的静态声明**不得**进入候选集
+- 不可访问的静态声明**不得**由 `Exists` 报告存在
+- 不可访问的静态声明**不得**由 `First` 返回
+- `First` 与 `Exists` **必须**在查询终结时结算可访问性
+
+有关结果：
+
+- **当**有匹配**时**，`First` **必须**返回 `Optional<T>.Value`
+- **当**无匹配**时**，`First` **必须**返回 `Optional<T>.Null`
+- **当**有匹配**时**，`Exists` **必须**返回 `true`
+- **当**无匹配**时**，`Exists` **必须**返回 `false`
+- **当**存在多个匹配**时**，`First` **必须**返回声明顺序中的第一个
+
+有关限制：
+
+- Collect **仅**匹配静态类中的静态值
+- Collect 的匹配范围是非泛型静态类
+- Collect 的匹配范围是静态声明
+
+#### 11.9.3 编译器诊断
 
 **编译器诊断**是编译器 API `Compiler` 提供的诊断与断言能力。
 
@@ -10260,7 +10564,7 @@ local value: integer(4) = X;
 
 有关编译期条件，见 [11.6](#116-条件编译)。
 
-#### 11.9.3 环境查询
+#### 11.9.4 环境查询
 
 **环境查询**是编译器 API `Environment` 提供的当前、宿主与目标环境识别能力。
 
@@ -10274,6 +10578,7 @@ local value: integer(4) = X;
 - `Environment.Host` **必须**描述宿主环境
 - `Environment.Target` **必须**描述目标环境
 - `Environment.Kind` **必须**描述当前环境是 `Host` 还是 `Target`
+- **定义**冻结为环境事实在编译期确定并保持的状态
 - 宿主与目标的环境事实**必须**在编译前分别冻结
 - 宿主与目标**允许**具有相同平台与相同架构
 - 平台相同**不得**用于推断宿主与目标角色相同
@@ -10302,8 +10607,8 @@ local value: integer(4) = X;
 
 有关查询：
 
-- `Environment.Current.PlatformIs(name[length: cardinal(4)]: cardinal(1)): boolean` **必须**查询当前环境的平台名称
-- `Environment.Current.ArchitectureIs(name[length: cardinal(4)]: cardinal(1)): boolean` **必须**查询当前环境的架构名称
+- `Environment.Current.PlatformIs(name: [length: cardinal(4)] cardinal(1)): boolean` **必须**查询当前环境的平台名称
+- `Environment.Current.ArchitectureIs(name: [length: cardinal(4)] cardinal(1)): boolean` **必须**查询当前环境的架构名称
 - `Environment.Host.PlatformIs(...)` **必须**查询宿主环境的平台名称
 - `Environment.Host.ArchitectureIs(...)` **必须**查询宿主环境的架构名称
 - `Environment.Target.PlatformIs(...)` **必须**查询目标环境的平台名称
@@ -10337,27 +10642,33 @@ local value: integer(4) = X;
 例如：
 
 ```novasharp
+// 假设：平台与架构模块已定义
+module WindowsPlatform { }
+module PosixPlatform { }
+module X86_64Platform { }
+module GenericPlatform { }
+
 // 合法：按当前平台选择实现
 #if Environment.Current.PlatformIs("Windows")
-{
+[
     use WindowsPlatform;
-}
+]
 else
-{
+[
     use PosixPlatform;
-}
+]
 ```
 
 ```novasharp
 // 合法：按当前架构选择实现
 #if Environment.Current.ArchitectureIs("X86_64")
-{
+[
     use X86_64Platform;
-}
+]
 else
-{
+[
     use GenericPlatform;
-}
+]
 ```
 
 ```novasharp
@@ -10373,145 +10684,9 @@ else
 
 有关条件编译，见 [11.6](#116-条件编译)。
 
-#### 11.9.4 NOLAA API
-
-**NOLAA API**是编译器 API `NOLAA` 提供的生命周期分析控制函数集合。
-
-有关函数：
-
-- `NOLAA.Abandon(x)`：停止对 `x` 所指堆对象的自动分析
-- `NOLAA.Bind(required, requiredBy)`：要求 `required` 在 `requiredBy` 存在期间存在
-- `NOLAA.AssumeNoDemandNext(x)`：假定下一条语句不要求 `x` 所指堆对象
-
-有关 `NOLAA.Abandon`：
-
-- `Abandon` 后**不得**为该对象插入 dispose
-- `Abandon` 后**不得**产生 Never-Disposed Warning
-
-有关 `NOLAA.Bind`：
-
-- `requiredBy` 存在期间，`required` **不得**被释放
-- 上述需求**必须**参与强连通分量判定
-
-有关 `NOLAA.AssumeNoDemandNext`：
-
-- 仅作用于紧随其后的一个语句
-- 该语句**不得**对 `x` 所指堆对象产生新的存在性需求
-- **当**该语句为 linkable 调用**时**，NOLAA **不得**因该调用放弃分析
-- 该语句之后**必须**恢复正常分析
-
-有关参数：
-
-- 参数**必须**指向 NOLAA 可追踪的堆对象
-- **当**参数不是可追踪堆对象**时**，编译器**必须**报错
-
-有关调用：
-
-- 有关调用规则，见 [11.9](#119-编译器-api)
-- 分析行为**必须**遵循 [12.2](#122-nolaa)
-
-有关完整签名，见 [15.2](#152-built-in-library-完整内容)。
-
 ## 12. 内存模型
 
-### 12.1 内存分配
-
-**内存分配**是为实例取得内存空间的行为。由以下存储期组成：
-
-| 存储期 | 发起方式 | 生存期 |
-| --- | --- | --- |
-| 作用域存储期 | `local`（见 [5.3](#53-local)） | 由当前作用域决定 |
-| 自动堆存储期 | `heap`（见 [5.5](#55-heap)） | 由 [12.2](#122-nolaa) 决定 |
-| 手动堆存储期 | `manual heap`（见 [5.5](#55-heap)） | 由开发者决定 |
-
-其中：
-
-- **定义**内存分配为：为实例取得内存空间的行为
-- **定义**存储期为实例所占内存空间自分配到释放的时长
-- 内存分配方式**必须仅**由标识符定义指定
-- 内存分配**不得**成为表达式的组成部分
-- 内存分配**不得**出现在类型中
-- NovaSharp **不得**为任何类型指定默认内存分配方式
-
-有关类型：
-
-- 内存分配方式**必须**与类型无关
-- 值类型（见 [3.4](#34-值类型)）和引用类型（见 [3.5](#35-引用类型)）**必须**均可使用上表的任一存储期
-- **当**标识符的类型为引用类型**时**，标识符**必须**存储指向该存储的引用
-
-有关构造：
-
-- **当**实例的类型声明了构造函数**时**，实例**必须**经构造表达式构造（见 [4.6](#46-构造表达式)）
-- **当**实例的类型为变体**或**共同体**时**，实例**必须**经成员构造表达式构造（见 [4.7](#47-成员构造表达式)）
-- 上述两种构造**不得**指定内存分配方式
-- **当**上述两种构造位于定义或赋值的右侧**时**，实例**必须**被构造到该定义或赋值的目标存储中
-
-有关失败：
-
-- 内存分配失败**必须**产生 `AllocateFailedException` 运行时异常（见 [5.11.1](#5111-异常处理)）
-
-有关值：
-
-- 所有未被标识符定义绑定的值**必须**由编译器分配存储
-    - 上述分配**不得**产生危险行为
-    - 上述分配的生存期**必须**尽量短
-
-有关未初始化存储：
-
-- **定义**未初始化存储为尚未被写入的存储（见 [5.3](#53-local)、[3.9.1](#391-字段)、[5.5](#55-heap)）
-- 可能在赋值之前被读取的存储**必须**支持以 `uninitialized` 作为初始值（见 [2.7.13](#2713-未初始化)）
-- 未以 `uninitialized` 作为初始值的存储**仅允许**在被赋值之后被读取
-- 读取未初始化存储**必须**得到未初始化值（见 [2.7.13](#2713-未初始化)）
-- 编译器**不得**假定未初始化存储的值
-- **当**未初始化存储的类型为函数类型，**且**在该存储被赋值之前被调用**时**，编译器**必须**予以 Warning
-- **当**未初始化存储的类型为指针类型（见 [3.7.2](#372-指针类型构造器)），**且**在该存储被赋值之前被解引用**时**，编译器**必须**予以 Warning
-- **当**未初始化存储的类型为引用类型（见 [3.5](#35-引用类型)），**且**在该存储被赋值之前被用于成员访问**时**，编译器**必须**予以 Warning
-
-有关逃逸：
-
-- 作用域存储期的实例的引用**不得**逃出该实例的作用域，**但**以下情况除外：
-    - 上述引用为返回值，**且**该实例已被构造到调用方提供的存储中（见 [5.11.2](#5112-return-语句)）
-- 逃逸路径由以下组成：
-    - 返回值（见 [5.11.2](#5112-return-语句)）
-    - 写入全局存储**或**堆存储（见 [5.5](#55-heap)）
-    - 被函数字面量捕获（见 [2.7.12](#2712-函数)）
-    - 被 `throw`（见 [5.11.3](#5113-throw-语句)）
-
-有关释放：
-
-- 作用域存储期的实例**必须**在作用域结束时释放
-- 自动堆存储期的实例**必须**由对象生命周期分析算法判定释放（见 [12.2](#122-nolaa)）
-- 手动堆存储期的实例**不得**由对象生命周期分析算法管辖（见 [12.2](#122-nolaa)）
-- 对象生命周期分析算法的插入**必须**经 dispose 语句完成（见 [5.9](#59-dispose-语句)）
-- **允许**自动堆存储期和手动堆存储期的实例以 dispose 语句显式释放（见 [5.9](#59-dispose-语句)）
-- 作用域存储期的实例**不得**以 dispose 语句释放（见 [5.9](#59-dispose-语句)）
-
-例如：
-
-```novasharp
-// 定义：类 Cat
-class Cat
-{
-    public Legs: integer(4);
-}
-
-// 定义：函数 Main
-fixed Main(): integer(4)
-{
-    // 合法：作用域存储期
-    local cat: Cat = Cat();
-
-    // 合法：自动堆存储期
-    heap heapCat: Cat = Cat();
-
-    // 合法：手动堆存储期
-    manual heap rawCat: Cat = Cat();
-
-    return 0;
-}
-```
-
-### 12.2 NOLAA
+### 12.1 NOLAA
 
 **NOLAA**是分析堆分配单位生命周期的编译期工具。由以下职责组成：
 
@@ -10519,16 +10694,18 @@ fixed Main(): integer(4)
 | --- | --- | --- |
 | Double-Dispose 检查 | 全部堆分配单位 | Warning |
 | Early-Dispose 检查 | 全部堆分配单位 | Warning |
-| Never-Disposed 检查 | 非 `manual` 分配单位 | Warning |
-| 插入 dispose | 非 `manual` 分配单位 | 在其安全点插入 |
+| Never-Disposed 检查 | 全部堆分配单位 | Warning |
+| 插入 dispose | 非 `manual` 分配单位 | 在其安全点插入（如存在） |
 
 其中：
 
 - **定义** NOLAA 为运行期堆分配单位的编译期生命周期分析工具
-- NOLAA **不得**分析编译期分配单位
-- NOLAA **不得**为编译期代码插入 `dispose`
-- **定义**分配单位为一次 `heap` 取得的堆存储（见 [5.5](#55-heap)）
+- NOLAA **不得**分析或管辖编译期分配单位
+- **定义**分配单位为一次显式 `heap` 取得的堆存储，或一次未绑定构造实参落地产生的隐式堆存储（见 [5.6](#56-heap)、[4.6](#46-构造表达式)）
+- 隐式分配单位的分配点为构造表达式
+- 隐式分配单位的释放规则与显式 `heap` 相同
 - **定义**别名为指向同一分配单位的另一标识符（见 [3.5](#35-引用类型)）
+- **定义**可追踪存储为 NOLAA 能纳入需求图并确定引用关系的参数、局部变量、字段**或**堆分配标识符所用的存储
 - **定义**需求者为需要分配单位存在的程序点**或**标识符
     - 上述标识符包含别名
 - **定义**存在性需求为需求者需要分配单位存在这一事实
@@ -10536,25 +10713,30 @@ fixed Main(): integer(4)
 - **定义** Dispose 点为插入 dispose 的位置
 - NOLAA **必须**在编译期执行
 - NOLAA 的分析范围**必须**为整个程序，**不得**限定于某一作用域**或**函数
-- NOLAA **不得**管辖 `manual heap` 定义的分配单位
-- NOLAA **不得**管辖作用域存储期的实例（见 [5.3](#53-local)）
-- NOLAA **不得**管辖编译期执行中的分配单位（见 [11.8](#118-编译期边界)）
+- NOLAA **必须**分析 `manual heap` 定义的分配单位，**但**不得为其插入 `dispose`
+- NOLAA **不得**管辖作用域存储期的实例（见 [5.4](#54-local)）
 
 有关插入：
 
-- NOLAA **必须**为不带 `manual` 的分配单位寻找其安全点，**并**在该点插入 dispose（见 [5.9](#59-dispose-语句)）
+- NOLAA **必须**为不带 `manual` 的分配单位寻找其安全点，**并**在该点插入 dispose（见 [5.7](#57-dispose-语句)）
 - NOLAA **必须**保守：**当**无法断言某节点为安全点**时**，**必须**不插入 dispose
 - **禁止** NOLAA 在非安全点插入 dispose
 - **当**分配单位不存在安全点**时**，NOLAA **必须**不插入 dispose
-- **当**分配单位不存在可访问的标识符**时**，NOLAA **必须**不插入 dispose（见 [5.9](#59-dispose-语句)）
+- **当**分配单位不存在可访问的标识符**时**，NOLAA **必须**不插入 dispose（见 [5.7](#57-dispose-语句)）
 - **当**分配单位已存在显式 dispose **时**，NOLAA **必须**不插入 dispose
 
 有关外部调用：
 
 - **定义**放弃为 NOLAA 停止对某分配单位的安全点推理的行为
-- 分析到 linkable 函数的调用**时**，NOLAA **必须**放弃（见 [5.6](#56-linkable)）
+- 未声明 `Nolaa` Attribute 的 linkable 调用**必须**导致 NOLAA 放弃（见 [5.8](#58-linkable)）
     - 上述放弃**必须**不插入 dispose
     - **当**上述放弃发生**时**，该分配单位为 Never-Disposed
+- linkable 参数上的 `NoDemand` **必须**表示该参数不产生存在性需求
+- linkable 参数上的 `Borrow` **必须**表示该参数在调用期间存在，调用后需求结束
+- linkable 参数上的 `Retain` **必须**表示外部函数可能保留该参数
+- 语句上的 `NoDemand` **必须**仅取消紧随语句的需求
+- `NoDemand` 与 `Borrow` **不得**导致 NOLAA 放弃
+- `Retain` **必须**导致 NOLAA 放弃自动分析
 
 有关检查：
 
@@ -10562,16 +10744,33 @@ fixed Main(): integer(4)
     - **定义** Double-Dispose 为同一分配单位被销毁两次
 - NOLAA **必须**检查 Early-Dispose，**并**发出 Warning
     - **定义** Early-Dispose 为分配单位在非安全点被销毁
-        - **定义** Use-After-Dispose 为分配单位在被销毁后仍存在需求者的情形，该情形为 Early-Dispose
 - NOLAA **必须**检查 Never-Disposed，**并**发出 Warning
     - **定义** Never-Disposed 为从未被销毁的分配单位
-    - **当**分配单位已被 `NOLAA.Abandon` **时**，本检查**不得**适用
+    - **当**分配单位已携带 `[Nolaa(NolaaMode.Abandon)]` **时**，本检查**不得**适用
+- 使用 `Abandon` 模式时，NOLAA **必须**产生 NOLAA-Abandoned Warning
 - 上述 Warning **不得**阻止编译
 - 上述 Warning **必须**指明分配单位的标识符和所在程序位置
 
-有关 API：
+有关 Attribute：
 
-- 有关 NOLAA API 的函数与语义，见 [11.9.4](#1194-nolaa-api)
+- NOLAA **必须**经 `Nolaa` Attribute 表达
+- `Nolaa` 的模式与目标**必须**满足下表
+- `Bind` **必须**携带 target，其它模式**不得**携带 target
+
+| 模式 | Heap | 参数 | 语句 | Linkable |
+| --- | --- | --- | --- | --- |
+| `Abandon` | 允许 | 禁止 | 禁止 | 禁止 |
+| `Bind` | 允许 | 允许 | 禁止 | 禁止 |
+| `NoDemand` | 禁止 | 允许 | 允许 | 允许 |
+| `Borrow` | 禁止 | 允许 | 禁止 | 允许 |
+| `Retain` | 禁止 | 允许 | 禁止 | 允许 |
+
+有关 linkable 声明默认模式，见 [5.8](#58-linkable)。
+
+有关 `Bind`：
+
+- `Bind` 的 target **必须**指向参数**或**可追踪存储
+- `Bind` 的需求**必须**参与强连通分量判定
 
 有关循环引用：
 
@@ -10583,6 +10782,8 @@ fixed Main(): integer(4)
 
 - 插入的 dispose **必须**触发其目标的析构函数（见 [3.8.1](#381-类)、[3.8.2](#382-结构体)）
 - 析构函数**不得**依赖析构发生的精确时刻
+
+有关 Terminate 的终止规则，见 [14.2](#142-启动流程)。
 
 例如：
 
@@ -10597,7 +10798,7 @@ class Token
 local Global: Token;
 
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     // 合法：NOLAA 在 token 的最后一次使用之后插入 dispose
     heap token: Token = Token();
@@ -10618,6 +10819,107 @@ fixed Main(): integer(4)
 // dispose duplicated;
 ```
 
+### 12.2 内存管理
+
+**内存管理**是为实例取得内存空间的机制。由以下存储期组成：
+
+| 存储期 | 发起方式 | 生存期 |
+| --- | --- | --- |
+| 作用域存储期 | 函数体内的 `local`（见 [5.4](#54-local)） | 由当前作用域决定 |
+| 全局存储期 | 文件顶层或模块顶层的 `local` | 整个程序 |
+| 自动堆存储期 | `heap`（见 [5.6](#56-heap)） | 由 [12.1](#121-nolaa) 决定 |
+| 手动堆存储期 | `manual heap`（见 [5.6](#56-heap)、[9.1](#91-manual-修饰符)） | 由开发者决定 |
+| 编译期存储期 | `#{}` 内的分配 | 编译期执行结束 |
+
+其中：
+
+- **定义**内存管理为：为实例取得内存空间的机制
+- **定义**存储期为实例所占内存空间自分配到释放的时长
+- **定义**内存管理方式为实例使用的存储期
+- 内存管理方式**必须仅**由标识符定义指定
+- 全局存储期实例**必须**位于全局数据区
+
+有关类型：
+
+- 内存管理方式**必须**与类型无关
+- 值类型（见 [3.4](#34-值类型)）和引用类型（见 [3.5](#35-引用类型)）**必须**均可使用上表的任一存储期
+- **当**标识符的类型为引用类型**时**，标识符**必须**存储指向该存储的引用
+
+有关构造：
+
+- **当**实例的类型声明了构造函数**时**，实例**必须**经构造表达式构造（见 [4.6](#46-构造表达式)）
+- **当**实例的类型为变体**或**共同体**时**，实例**必须**经成员构造表达式构造（见 [4.7](#47-成员构造表达式)）
+- 上述两种构造使用目标存储的内存管理方式
+- **当**上述两种构造位于定义或赋值的右侧**时**，实例**必须**被构造到该定义或赋值的目标存储中
+
+有关失败：
+
+- 内存管理失败**必须**由 `IAllocator` 内部消化
+- **当** `IAllocator` 内部无法继续**时**，其**必须**调用 `Terminate`（见 [15.2](#152-built-in-library-完整内容)）
+- `Allocate` 与 `Deallocate` 失败**必须**在 `IAllocator` 内部消化
+- **当**`Allocate` 与 `Deallocate` 成功**时**，`IAllocator` **必须**返回有效结果
+
+有关值：
+
+- 所有未被标识符定义绑定的值**必须**由编译器分配存储
+    - 上述分配**不得**产生危险行为
+    - 上述分配的生存期**必须**在所在最外层表达式求值结束时终止
+
+有关未初始化存储：
+
+- **定义**未初始化存储为尚未被写入的存储（见 [5.4](#54-local)、[3.9.1](#391-字段)、[5.6](#56-heap)）
+- 可能在赋值之前被读取的存储**必须**支持以 `uninitialized` 作为初始值（见 [2.6.13](#2613-未初始化)）
+- 未以 `uninitialized` 作为初始值的存储**仅允许**在被赋值之后被读取
+- 读取未初始化存储**必须**得到未初始化值（见 [2.6.13](#2613-未初始化)）
+- 编译器**不得**假定未初始化存储的值
+- **当**未初始化存储的类型为函数类型，**且**在该存储被赋值之前被调用**时**，编译器**必须**予以 Warning
+- **当**未初始化存储的类型为指针类型（见 [3.7.2](#372-指针类型构造器)），**且**在该存储被赋值之前被解引用**时**，编译器**必须**予以 Warning
+- **当**未初始化存储的类型为引用类型（见 [3.5](#35-引用类型)），**且**在该存储被赋值之前被用于成员访问**时**，编译器**必须**予以 Warning
+
+有关逃逸：
+
+- 作用域存储期的实例的引用**不得**逃出该实例的作用域，**但**以下情况除外：
+    - 上述引用为返回值，**且**该实例已被构造到调用方提供的存储中（见 [5.12.2](#5122-return-语句)）
+- 逃逸路径由以下组成：
+    - 返回值（见 [5.12.2](#5122-return-语句)）
+    - 写入全局存储**或**堆存储（见 [5.4](#54-local)、[5.6](#56-heap)）
+    - 被函数字面量捕获（见 [2.6.12](#2612-函数)）
+    - 被 `throw`（见 [5.12.3](#5123-throw-语句)）
+
+有关释放：
+
+- 作用域存储期的实例**必须**在作用域结束时释放
+- 自动堆存储期的实例**必须**由 NOLAA 判定释放（见 [12.1](#121-nolaa)）
+- 手动堆存储期的实例**不得**由 NOLAA 管辖（见 [12.1](#121-nolaa)）
+- NOLAA 的插入**必须**经 dispose 语句完成（见 [5.7](#57-dispose-语句)）
+- **允许**自动堆存储期和手动堆存储期的实例以 dispose 语句显式释放（见 [5.7](#57-dispose-语句)）
+- 作用域存储期的实例**不得**以 dispose 语句释放（见 [5.7](#57-dispose-语句)）
+
+例如：
+
+```novasharp
+// 定义：类 Cat
+class Cat
+{
+    public Legs: integer(4);
+}
+
+// 定义：函数 Main
+fixed Main: () integer(4)
+{
+    // 合法：作用域存储期
+    local cat: Cat = Cat();
+
+    // 合法：自动堆存储期
+    heap heapCat: Cat = Cat();
+
+    // 合法：手动堆存储期
+    manual heap rawCat: Cat = Cat();
+
+    return 0;
+}
+```
+
 ## 13. ABI
 
 ### 13.1 NovaSharp ABI
@@ -10630,14 +10932,16 @@ fixed Main(): integer(4)
 - 有关调用约定，见 [15.2](#152-built-in-library-完整内容)
 - 有关基本类型，见 [3.2](#32-基本类型)、[3.7.2](#372-指针类型构造器)
 - 有关内存布局，见 [3.8.2](#382-结构体)、[3.8.1](#381-类)、[3.8.7](#387-共同体)、[3.8.6](#386-变体)、[3.8.4](#384-枚举)、[3.9.1](#391-字段)、[3.7.1](#371-数组类型构造器)
-- 有关对齐，见 [9.13](#913-alignedn-修饰符)
+- 有关对齐，见 [9.12](#912-alignedn-修饰符)
+- `decimal(4)`、`decimal(8)`、`decimal(16)` **必须**分别为 4、8、16 字节
+- 十进制浮点类型**必须**使用 BID 编码
 - 参数契约标记 `#` 与 `&` **必须**参与名称修饰
-- 接口值常量**必须**占据接口派发表中的常量槽位
-- 接口函数常量**必须**按方法派发
-- 自定义类型**不得**产生实例级函数常量符号
+- 接口方法契约**必须**按方法派发
+- 实例函数常量**必须**存储于实例布局中的函数值
+- 实例函数常量**必须**通过成员访问调用
 - `static fixed` 函数常量**必须**以类型级符号暴露
 - 有关名称修饰，见 [13.2](#132-名称修饰)
-- 有关外部符号名，见 [5.6](#56-linkable)
+- 有关外部符号名，见 [5.8](#58-linkable)
 - 有关体积优化，见 [14.3.3](#1433-体积优化)
 
 ### 13.2 名称修饰
@@ -10647,7 +10951,8 @@ fixed Main(): integer(4)
 有关组成：
 
 - **定义**符号名由以下成分按固定顺序组成：作用域路径、声明名、参数契约列表的哈希
-    - 方法的 `this` 类型与 `&` 契约**必须**计入参数契约列表的首位（见 [8.4](#84-方法)）
+    - 方法的 `this` 类型与 `&` 契约**必须**计入参数契约列表
+    - `this` 参数的位置**必须**按声明顺序计入参数契约列表
     - 泛型实参**必须**以单态化后的类型计入（见 [10.2](#102-单态化表达式)）
 - 符号名**不得**含返回值类型
 - 符号名**不得**含调用约定
@@ -10672,7 +10977,7 @@ fixed Main(): integer(4)
     - `#&` 参数的契约标记为 `#&`
     - 每个参数的编码为契约标记 + 「十进制长度 + 转义文本」，转义规则同上
 - 各成分**必须**依次相接，**不得**插入其它分隔符
-- 不同参数契约列表的哈希**允许**相同，**但****必须**为小概率事件
+- 不同参数契约列表的哈希**允许**相同
 
 > [!NOTE]
 > **算例如下**
@@ -10680,7 +10985,7 @@ fixed Main(): integer(4)
 
 有关外部符号：
 
-- **当**定义为 `linkable` **时**，符号名**必须**取该定义暴露的符号名（见 [5.6](#56-linkable)）
+- **当**定义为 `linkable` **时**，符号名**必须**取该定义暴露的符号名（见 [5.8](#58-linkable)）
 - **当** `linkable` 省略参数**时**，符号名**必须**为名称（见 [2.4](#24-标识符)）
 - **当** `linkable` 携带字符串参数**时**，符号名**必须**为该字符串的内容
 
@@ -10692,37 +10997,45 @@ fixed Main(): integer(4)
 
 其中：
 
-- **定义**主函数为名为 `Main` 的函数常量（见 [5.4](#54-fixed)）
+- **定义**主函数为名为 `Main` 的函数常量（见 [5.5](#55-fixed)）
     - 一个可执行产物**必须**恰有一个主函数
 
 有关调用：
 
 - 主函数**必须仅**由 Launcher 调用（见 [14.2](#142-启动流程)）
-- 主函数的返回值类型**允许**省略（见 [14.2](#142-启动流程)）
+- 主函数的返回值类型**必须为**空类型**或** `integer(4)`（见 [14.2](#142-启动流程)）
+- **当**主函数返回 `integer(4)` **时**，该返回值作为退出码
+- **当**主函数返回空类型**时**，退出码为 0
 
 例如：
 
 ```novasharp
-// 合法：返回值类型为 integer(4)，由 Launcher 原样交给入口点
-fixed Main(): integer(4)
+// 合法：返回值类型为 integer(4)，由 Launcher 作为退出码交给入口点
+fixed Main: () integer(4)
 {
     return 0;
 }
+```
 
+```novasharp
 // 合法：以平台实参为参数，由被调用方自行解释
-fixed Main(handle: pointer, table: pointer): integer(4)
+fixed Main: (handle: &, table: &) integer(4)
 {
     return 0;
 }
+```
 
-// 合法：返回值为空类型，入口点不传递任何值
-fixed Main()
+```novasharp
+// 合法：返回值为空类型，入口点以退出码 0 终止
+fixed Main: ()
 {
     return;
 }
+```
 
+```novasharp
 // 非法：一个可执行产物存在两个主函数
-// fixed Main: function() integer(4) { return 1; }
+// fixed Main: () integer(4) { return 1; }
 // 错误：一个可执行产物必须恰有一个主函数
 ```
 
@@ -10741,16 +11054,26 @@ fixed Main()
 有关次序：
 
 1. 入口点调用 Launcher
-2. Launcher **执行**全部静态构造函数（见 [9.14](#914-static-修饰符)）与全部运行期初始化，使程序进入已初始化状态
+2. Launcher **执行**全部静态构造函数（见 [9.13](#913-static-修饰符)）与全部运行期初始化，使程序进入已初始化状态
 3. Launcher 调用主函数（见 [14.1](#141-主函数)）
-4. **当**主函数的返回值类型不为空类型**时**，Launcher **必须**将返回值原样交给入口点，入口点以该返回值终止程序
-    - **当**主函数的返回值类型为空类型**时**，Launcher **不得**传递返回值
+4. **当**主函数返回 `integer(4)` **时**，Launcher **必须**将该返回值作为退出码交给入口点
+5. **当**主函数返回空类型**时**，Launcher **必须**使用退出码 0 终止程序
+
+有关 Terminate：
+
+- `Terminate` **必须**立即终止程序
+- `Terminate` **不得**执行析构函数
+- `Terminate` **不得**执行 `finally`
+- `Terminate` **不得**被 `trap` 拦截
+- **当**调用 `Terminate<T>(code)` **时**，`code` **必须**交给运行环境作为退出码
+- **当**调用 `Terminate()` **时**，退出码**必须**由运行环境决定
 
 有关段：
 
 - **当**模块级或静态存储的初值在编译期可确定**时**，编译器**必须**将其编入可执行文件的映像
     - 非函数常量的初值**必须**编入只读段
-    - 变量与静态字段的初值**必须**编入可写段
+    - 被直接取地址的字面量实例**必须**编入读写段
+    - 变量的初值**必须**编入可写段
     - 上述初值**必须**在入口点被调用前生效
 - **当**模块级或静态存储的初值在编译期不可确定**时**，其**必须**由 Launcher 在运行期初始化
 - 常量的运行期初始化完成后，其存储**不得**再被写入
@@ -10787,7 +11110,7 @@ fixed Main()
 
 ```novasharp
 // 定义：函数 Main
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 {
     return 0;
 }
@@ -10862,13 +11185,13 @@ VerbatimBlock = "@" Block .
 有关同名符号：
 
 - `@keyword` 中的 `@` 属于关键字解析（见 [2.4](#24-标识符)）
-- `@"..."` 中的 `@` 属于逐字字符串字面量（见 [2.7.8](#278-字符串)）
+- `@"..."` 中的 `@` 属于逐字字符串字面量（见 [2.6.8](#268-字符串)）
 - 上述两种用法不属于不优化标记
 
 例如：
 
 ```novasharp
-fixed Main(): integer(4)
+fixed Main: () integer(4)
 @{
     local sum: integer(4) = 1 + 2;
 
@@ -10893,18 +11216,17 @@ fixed Main(): integer(4)
 
 有关速率专项，见 [14.3.4](#1434-速率优化)。
 
-
 有关全程序死代码消除：
 
 - 编译器**允许**删除运行期不可达的声明、成员、泛型实例、接口实现与 Built-In 定义
 - 编译器**必须**保留 `linkable` 导出符号
-- 编译器**必须**保留异常拦截、类型判定与接口转换所需的元数据
+- 编译器**必须**保留抛出值拦截、类型判定与接口转换所需的元数据
 
 有关单态化去重与相同代码合并：
 
 - 编译器**允许**合并机器码相同的泛型实例与编译期实例
 - 编译器**允许**合并机器码相同的函数体
-- 编译器**必须**保留每个泛型实例的类型身份与静态字段
+- 编译器**必须**保留每个泛型实例的类型身份
 - 编译器**不得**合并 `linkable` 导出符号对应的函数地址
 
 有关元数据最小化：
@@ -10965,11 +11287,12 @@ fixed Main(): integer(4)
 
 **体积优化**是在 [14.3.2](#1432-编译优化总则) 约束下缩小产物的专项方案。
 
+有关字面量实例：
 
-有关字面量池化：
-
-- 相同的字符串、数组与常量字面量**允许**共享只读数据
-- 编译器**必须**保持值语义；赋值与传参仍按值复制
+- 每个字面量出现位置**必须**拥有独立实例
+- 不同字面量实例**不得**合并
+- 编译器**不得**共享字面量存储
+- 取地址字面量的存储**必须**位于读写段
 
 有关通过条件：
 
@@ -10983,11 +11306,10 @@ fixed Main(): integer(4)
 
 **速率优化**是在 [14.3.2](#1432-编译优化总则) 约束下提高运行速度的专项方案。
 
-
 有关 `trap` 快路径：
 
-- 编译器**允许**优化 `trap` 的无异常路径
-- 编译器**不得**改变 `catch` 匹配、`finally` 执行**或**未被捕获时的终止行为
+- 编译器**允许**优化 `trap` 的无抛出值路径
+- 编译器**不得**改变 `catch` 匹配、`finally` 执行**或**未被拦截时的终止行为
 
 有关小函数内联：
 
@@ -11012,7 +11334,6 @@ fixed Main(): integer(4)
 - 引用类型泛型共享
 - 接口表全局化**或**接口胖指针
 - 结构体布局调整
-- NOLAA 批量释放
 - 激进内联**或**循环展开
 - 以增加峰值内存换取速度
 
@@ -11039,25 +11360,39 @@ fixed Main(): integer(4)
 
 有关词法：
 
-- NovaSharp 中具有默认固定语义的上下文关键字（见 [2.6](#26-关键字)）
-- `FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] ")" [ Type ] "=>" ( Block | VerbatimBlock ) .` — 函数字面量实现被调用方的约定，是创建函数的唯一方式（见 [2.7.12](#2712-函数)）
-- `CharacterLiteral = "'" ( Character | EscapeSequence ) "'" [ ":" CharacterEncodingTag ] .` — 将字符映射为基数的字面量表示（见 [2.7.6](#276-字符)）
-- `StringLiteral = NormalStringLiteral | VerbatimStringLiteral . …` — 将字符串映射为基数类型数组的字面量表示（见 [2.7.8](#278-字符串)）
-- `Literal = IntegerLiteral …` — 表示常量的语法形式（见 [2.7](#27-字面量)）
-- `BooleanLiteral = "true" | "false" .` — 布尔类型的字面量表示（见 [2.7.5](#275-布尔值)）
-- `ArrayLiteral = "{" [ Element { "," Element } [ "," ] ] "}" . …` — 数组类型的字面量表示（见 [2.7.11](#2711-数组)）
-- `RangeElement  = "[" Expression [ ".." Expression ] RangeOperator Expression "]" .` — 数组字面量中的区间展开（见 [2.7.11](#2711-数组)）
-- `IntegerLiteral = DecimalLiteral | HexLiteral | BinaryLiteral . …` — 整数类型的字面量表示（见 [2.7.1](#271-整数)）
-- `UninitializedLiteral = "uninitialized" .` — 存储的未初始化表示（见 [2.7.13](#2713-未初始化)）
-- `FloatLiteral = DecimalLiteral "." DecimalLiteral [ Exponent ] . …` — 浮点类型的字面量表示（见 [2.7.4](#274-浮点数)）
-- `CharacterEncodingTag = "ascii" …` — 字符和字符串的字符集标注方式（见 [2.7.9](#279-编码与编码标注)）
-- `EscapeSequence = "\" ( "a" | "b" | "f" | "n" | "r" | "t" | "v" | "\" | '"' | "'" | "0" ) …` — 字符和字符串中表示特殊字符的字符组合（见 [2.7.10](#2710-转义序列)）
-- `Identifier       = Name | MemberAccessExpression . …` — 开发者自定义内容的名称或成员访问表达式（见 [2.4](#24-标识符)）
+- NovaSharp 中具有默认固定语义的上下文关键字（见 [2.5](#25-关键字)）
+- `FunctionLiteral = "(" [ LiteralParameters ] [ ";" CallingConventionExpression ] ")" [ Type ] "=>" ( Block | VerbatimBlock ) .` — 创建函数并实现被调用方约定的语法形式（见 [2.6.12](#2612-函数)）
+- `CharacterLiteral = "'" ( Character | EscapeSequence ) "'" [ ":" CharacterEncodingTag ] .` — 将字符映射为基数类型的值的字面量表示（见 [2.6.6](#266-字符)）
+- 字符字面量与字符串字面量共有的词法定义（见 [2.6.7](#267-字符与字符串)）
+- `StringLiteral = NormalStringLiteral | VerbatimStringLiteral .` — 将字符串映射为基数类型数组的字面量表示（见 [2.6.8](#268-字符串)）
+- `NormalStringLiteral = '"' { Character | EscapeSequence } '"' [ ":" CharacterEncodingTag ] .` — 将字符串映射为基数类型数组的字面量表示（见 [2.6.8](#268-字符串)）
+- `VerbatimStringLiteral = '@"' { Character | '""' } '"' [ ":" CharacterEncodingTag ] .` — 将字符串映射为基数类型数组的字面量表示（见 [2.6.8](#268-字符串)）
+- `Literal = IntegerLiteral | FloatLiteral | ArrayLiteral | CharacterLiteral | StringLiteral | FunctionLiteral | BooleanLiteral | UninitializedLiteral .` — 表示字面量实例的语法形式（见 [2.6](#26-字面量)）
+- 无默认类型字面量在无法推断目标类型时的处理规则（见 [2.6.3](#263-字面量推断失败)）
+- `BooleanLiteral = "true" | "false" .` — 布尔类型的字面量表示（见 [2.6.5](#265-布尔值)）
+- 整数字面量与浮点数字面量共有的类型推断规则（见 [2.6.2](#262-数值字面量推断)）
+- `ArrayLiteral = "{" [ Element { "," Element } [ "," ] ] "}" .` — 数组类型的字面量表示（见 [2.6.11](#2611-数组)）
+- `Element = Expression | RepeatElement | RangeElement .` — 数组类型的字面量表示（见 [2.6.11](#2611-数组)）
+- `RepeatElement = "[" Expression ":" Expression "]" .` — 数组类型的字面量表示（见 [2.6.11](#2611-数组)）
+- `RangeElement = "[" Expression [ ".." Expression ] RangeOperator Expression "]" .` — 数组类型的字面量表示（见 [2.6.11](#2611-数组)）
+- `IntegerLiteral = DecimalLiteral | HexLiteral | BinaryLiteral .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `DecimalLiteral = Digit { Digit | "_" } .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `HexLiteral = "0x" HexDigit { HexDigit | "_" } .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `BinaryLiteral = "0b" ("0" | "1") { ("0" | "1") | "_" } .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `Digit = "0" .. "9" .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `HexDigit = Digit | "A" .. "F" | "a" .. "f" .` — 整数类型的字面量表示（见 [2.6.1](#261-整数)）
+- `UninitializedLiteral = "uninitialized" .` — 存储的未初始化表示（见 [2.6.13](#2613-未初始化)）
+- `FloatLiteral = DecimalLiteral "." DecimalLiteral [ Exponent ] .` — 浮点类型的字面量表示（见 [2.6.4](#264-浮点数)）
+- `Exponent = ("e" | "E") [ "+" | "-" ] DecimalLiteral .` — 浮点类型的字面量表示（见 [2.6.4](#264-浮点数)）
+- `CharacterEncodingTag = "ascii" | "utf8" | "utf16" | "utf32" | "ucs2" | "ucs4" .` — 字符和字符串的字符集标注方式（见 [2.6.9](#269-编码与编码标注)）
+- `EscapeSequence = "\" ( "a" | "b" | "f" | "n" | "r" | "t" | "v" | "\" | '"' | "'" | "0" ) | "\x" HexDigit HexDigit | "\u" HexDigit HexDigit HexDigit HexDigit | "\U" HexDigit HexDigit HexDigit HexDigit HexDigit HexDigit HexDigit HexDigit .` — 字符和字符串中表示特殊字符的字符组合（见 [2.6.10](#2610-转义序列)）
+- `Identifier = Name | MemberAccessExpression .` — 开发者自定义内容的名称或成员访问表达式（见 [2.4](#24-标识符)）
+- `Name = ( "a" .. "z" | "A" .. "Z" | "_" ) { "a" .. "z" | "A" .. "Z" | "0" .. "9" | "_" } .` — 开发者自定义内容的名称或成员访问表达式（见 [2.4](#24-标识符)）
 - 编译器忽略的代码说明文本（见 [2.3](#23-注释)）
 - 承载 NovaSharp 代码的文本文件（见 [2.1](#21-源代码文本文件)）
 - 用于分隔 Token 的字符集合（见 [2.2](#22-空白与行终止)）
-- NovaSharp 中关键字与符号的语义对照表（见 [2.9](#29-语义映射表)）
-- 用于分隔语句的字符集合（见 [2.8](#28-语句终止)）
+- NovaSharp 中关键字与符号的语义对照表（见 [2.8](#28-语义映射表)）
+- 分隔语句的字符集合（见 [2.7](#27-语句终止)）
 
 有关名称：
 
@@ -11069,163 +11404,236 @@ fixed Main(): integer(4)
 有关类型：
 
 - 标识符直接持有实例本体的类型，（见 [3.4](#34-值类型)）
-- `BasicType = IntegerType …` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `BasicType = IntegerType | CardinalType | FloatType | DecimalType | BooleanType .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `IntegerType = "integer" [ "(" IntegerLiteral ")" ] .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `CardinalType = "cardinal" [ "(" IntegerLiteral ")" ] .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `FloatType = "float" [ "(" IntegerLiteral ")" ] .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `DecimalType = "decimal" [ "(" IntegerLiteral ")" ] .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
+- `BooleanType = "boolean" .` — NovaSharp 内置的基础数据类型（见 [3.2](#32-基本类型)）
 - 对实例本体的间接访问机制（见 [3.6](#36-引用)）
 - 标识符存储实例引用的类型，（见 [3.5](#35-引用类型)）
-- `FieldDefinition = { Modifier } Name [ ":" Type ] [ "=" Expression | Block ] .` — 类型声明体中的数据成员（见 [3.9.1](#391-字段)）
-- `IdentifierDefinitionShorthand = FunctionShorthand | ArrayShorthand .` — 标识符定义中以参数列表或维度列表替代类型标注的简写（见 [2.5](#25-标识符定义简写)）
-- `FunctionShorthand = Name [ GenericParameters ] "(" [ Parameters | "wildcard" ] [ ";" CallingConventionExpression ] ")" [ ":" Type ] .` — 函数简写（见 [2.5](#25-标识符定义简写)）
-- `ArrayShorthand = Name "[" ArrayDimension { "," ArrayDimension } "]" [ ":" Type ] .` — 数组简写（见 [2.5](#25-标识符定义简写)）
-- `ArrayDimension = Expression | Name ":" Type .` — 数组维度（见 [2.5](#25-标识符定义简写)）
-- `ExtensionDeclaration = "extension" [ "for" ExtensionTarget ] Block . …` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
-- `AccessorDefinition        = { Modifier } "accessor" Name ":" Type [ "=>" Backing ] [ AccessorMembers ] . …` — 封装读写行为的标识符种类（见 [3.9.2](#392-访问器)）
-- `AccessorMemberDefinition = { Modifier } ( "get" | "set" ) [ ":" Type ] [ "=" Expression ] | { Modifier } "get" "(" [ "this" ":" [ "&" ] Type ] ")" Block | { Modifier } "set" "(" [ "this" ":" [ "&" ] Type "," ] "value" [ ":" Type ] ")" Block . …` — 访问器成员定义与实现块简写（见 [3.9.2](#392-访问器)）
-- `FunctionTypeConstructor = "function" [ "(" [ ParameterList ] [ ";" CallingConventionExpression ] ")" ] . …` — 构造函数类型的语法形式，函数类型是引用类型，用于描述调用方的调用行为（见 [3.7.3](#373-函数类型构造器)）
-- `PointerTypeConstructor = "pointer" .` — 构造指针类型的语法形式，指针类型是值类型，用于表示对内存地址的引用（见 [3.7.2](#372-指针类型构造器)）
-- `ArrayTypeConstructor = "array(" Expression { "," Expression } ")" .` — 构造数组类型的语法形式，数组类型是值类型，用于表示固定长度的同类型元素序列（见 [3.7.1](#371-数组类型构造器)）
-- `ArrayParameterExpansion = "array" "(" Name ":" Type ")" Type .` — 数组参数展开的语法形式（见 [3.7.1](#371-数组类型构造器)）
-- `ConstructedType = TypeConstructor [ ConstructTargetType ] . …` — 构造复合类型的语法形式，用于将基本类型或已有类型扩展为新类型（见 [3.7](#37-类型构造器)）
+- `FieldDefinition = { Attribute } { Modifier } [ "fixed" ] Name [ ":" Type ] [ "=" Expression | Block ] .` — 类型声明体中的数据成员（见 [3.9.1](#391-字段)）
+- `ExtensionDeclaration = "extension" [ "for" ExtensionTarget ] Block .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
+- `ExtensionTarget = Type | GenericTarget | ArrayTarget .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
+- `GenericTarget = Identifier "<" GenericParameterDefinition { ";" GenericParameterDefinition } ">" .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
+- `ArrayTarget = "[" TargetBinding { "," TargetBinding } "]" GenericParameterDefinition .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
+- `TargetBinding = Name ":" Type .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
+- `AccessorDefinition = { Modifier } "accessor" Name ":" Type [ "=>" Backing ] [ AccessorMembers ] .` — 封装读写行为的标识符种类（见 [3.9.2](#392-访问器)）
+- `AccessorMembers = "{" [ AccessorMemberDefinition { ";" AccessorMemberDefinition } [ ";" ] ] "}" .` — 封装读写行为的标识符种类（见 [3.9.2](#392-访问器)）
+- `AccessorMemberDefinition = { Modifier } ( "get" | "set" ) [ ":" Type ] [ "=" Expression ] | { Modifier } "get" "(" [ [ "&" ] "this" ":" Type ] ")" Block | { Modifier } "set" "(" [ [ "&" ] "this" ":" Type "," ] "value" [ ":" Type ] ")" Block .` — 封装读写行为的标识符种类（见 [3.9.2](#392-访问器)）
+- `Backing = Identifier .` — 封装读写行为的标识符种类（见 [3.9.2](#392-访问器)）
+- `float(4)`、`float(8)`、`decimal(4)`、`decimal(8)` 与 `decimal(16)` 的类型成员（见 [3.3](#33-浮点特殊值)）
+- `FunctionTypeConstructor = "(" [ ParameterList ] [ ";" CallingConventionExpression ] ")" [ ConstructTargetType ] .` — 构造描述调用方调用行为的函数类型的语法形式（见 [3.7.3](#373-函数类型构造器)）
+- `ParameterList = Parameters [ "," "wildcard" ] | "wildcard" .` — 构造描述调用方调用行为的函数类型的语法形式（见 [3.7.3](#373-函数类型构造器)）
+- `CallingConventionExpression = Expression .` — 构造描述调用方调用行为的函数类型的语法形式（见 [3.7.3](#373-函数类型构造器)）
+- `PointerTypeConstructor = "&" [ ConstructTargetType ] .` — 构造指针类型的语法形式，指针类型是值类型，用于表示对内存地址的引用（见 [3.7.2](#372-指针类型构造器)）
+- `ArrayTypeConstructor = "[" Expression { "," Expression } "]" ConstructTargetType .` — 构造数组类型的语法形式，数组类型是引用类型，用于表示固定长度的同类型元素序列（见 [3.7.1](#371-数组类型构造器)）
+- `ArrayParameterExpansion = "[" Name ":" Type "]" ConstructTargetType .` — 构造数组类型的语法形式，数组类型是引用类型，用于表示固定长度的同类型元素序列（见 [3.7.1](#371-数组类型构造器)）
+- `ConstructedType = TypeConstructor .` — 构造复合类型的语法形式，用于将基本类型或已有类型扩展为新类型（见 [3.7](#37-类型构造器)）
+- `TypeConstructor = ArrayTypeConstructor | FunctionTypeConstructor | PointerTypeConstructor .` — 构造复合类型的语法形式，用于将基本类型或已有类型扩展为新类型（见 [3.7](#37-类型构造器)）
+- `ConstructTargetType = BasicType | Type .` — 构造复合类型的语法形式，用于将基本类型或已有类型扩展为新类型（见 [3.7](#37-类型构造器)）
 - `Type = ConstructedType | BasicType | Identifier | MonomorphizationExpression .` — 构造类型的形式（见 [3.1](#31-类型构造语法)）
-- `UnionDeclaration = { Modifier } "union" Name [ GenericParameters ] "{" { UnionMemberDeclaration | ExtensionDeclaration } "}" . …` — 值类型，用于以不同方式访问同一块内存，无默认内存分配方式；成员直接声明，可内嵌扩展块（见 [3.8.7](#387-共同体)）
-- `VariantDeclaration = { Modifier } "variant" Name [ GenericParameters ] "{" { VariantMemberDeclaration | ExtensionDeclaration } "}" . …` — 值类型，用于表示不同状态的值，无默认内存分配方式；状态直接声明，可内嵌扩展块（见 [3.8.6](#386-变体)）
-- `InterfaceDeclaration = { Modifier } "interface" Name [ GenericParameters ] [ BaseList ] Block .` — 对扩展内容的 API 契约，必须仅被 `class` 实现；成员直接声明，不含扩展块（见 [3.8.3](#383-接口)）
-- `EnumerationDeclaration = { Modifier } "enumeration" Name ":" BasicType "{" { EnumerationMemberDeclaration | ExtensionDeclaration } "}" . …` — 值类型，提供标识符与底层类型值的映射；成员直接声明，可内嵌扩展块（见 [3.8.4](#384-枚举)）
-- `ClassDeclaration = { Modifier } "class" Name [ GenericParameters ] [ BaseList ] Block .` — 引用类型，无默认内存分配方式，支持单继承、多接口实现、多态和方法重写；类型体直接包含字段、模块与扩展块（见 [3.8.1](#381-类)）
-- `StructureDeclaration = { Modifier } "structure" Name [ GenericParameters ] Block .` — 值类型，无默认内存分配方式；类型体直接包含字段、模块与扩展块（见 [3.8.2](#382-结构体)）
+- `UnionDeclaration = { Attribute } { Modifier } "union" Name [ GenericParameters ] "{" { UnionMemberDeclaration | ExtensionDeclaration } "}" .` — 值类型，用于以不同方式访问同一块内存，无默认内存管理方式（见 [3.8.7](#387-共同体)）
+- `UnionMemberDeclaration = { Modifier } Name ":" Type ";" .` — 值类型，用于以不同方式访问同一块内存，无默认内存管理方式（见 [3.8.7](#387-共同体)）
+- `VariantDeclaration = { Attribute } { Modifier } "variant" Name [ GenericParameters ] "{" { VariantMemberDeclaration | ExtensionDeclaration } "}" .` — 值类型，用于表示不同状态的值，无默认内存管理方式（见 [3.8.6](#386-变体)）
+- `VariantMemberDeclaration = Name [ ":" Type ] ";" .` — 值类型，用于表示不同状态的值，无默认内存管理方式（见 [3.8.6](#386-变体)）
+- `InterfaceDeclaration = { Attribute } { Modifier } "interface" Name [ GenericParameters ] [ BaseList ] Block .` — 对扩展内容的 API 契约，必须仅被 `class` 实现（见 [3.8.3](#383-接口)）
+- `EnumerationDeclaration = { Attribute } { Modifier } "enumeration" Name ":" BasicType "{" { EnumerationMemberDeclaration | ExtensionDeclaration } "}" .` — 值类型，提供标识符与底层类型值的映射（见 [3.8.4](#384-枚举)）
+- `EnumerationMemberDeclaration = Name "=" Expression ";" .` — 值类型，提供标识符与底层类型值的映射（见 [3.8.4](#384-枚举)）
+- `ClassDeclaration = { Attribute } { Modifier } "class" Name [ GenericParameters ] [ BaseList ] Block .` — 引用类型，无默认内存管理方式，支持单继承、多接口实现、多态和方法重写（见 [3.8.1](#381-类)）
+- 在目标类型由上下文给出时省略类型名的语法糖（见 [3.8.5](#385-类型名省略语法糖)）
+- `StructureDeclaration = { Attribute } { Modifier } "structure" Name [ GenericParameters ] Block .` — 值类型，无默认内存管理方式（见 [3.8.2](#382-结构体)）
 - `BaseList = ":" ( Identifier | MonomorphizationExpression ) { "," ( Identifier | MonomorphizationExpression ) } .` — 被继承或被实现目标的列表（见 [3.8.8](#388-继承列表)）
 
 有关表达式：
 
-- `IsExpression = Expression "is" IsTarget . …` — 判定形态的表达式（见 [4.8](#48-is-表达式)）
-- `ValueExpression = Identifier …` — 表示值的表达式（见 [4.1](#41-值表达式)）
+- `IsExpression = Expression "is" IsTarget .` — 判定形态的表达式（见 [4.8](#48-is-表达式)）
+- `IsTarget = Identifier | FloatSpecialTarget | DecimalSpecialTarget .` — 判定形态的表达式（见 [4.8](#48-is-表达式)）
+- `FloatSpecialTarget = "float" [ "(" IntegerLiteral ")" ] "." "NotANumber" .` — 判定形态的表达式（见 [4.8](#48-is-表达式)）
+- `DecimalSpecialTarget = "decimal" [ "(" IntegerLiteral ")" ] "." "NotANumber" .` — 判定形态的表达式（见 [4.8](#48-is-表达式)）
+- `ValueExpression = Identifier | Literal | MemberAccessExpression | PointerMemberAccessExpression | MonomorphizationExpression | IndexAccessExpression .` — 表示值的表达式（见 [4.1](#41-值表达式)）
 - `FunctionCallExpression = Expression "(" Arguments ")" .` — 调用函数的表达式（见 [4.5](#45-函数调用表达式)）
 - `MemberConstructionExpression = ConstructedTypeName "." Name "(" Expression ")" .` — 以成员构造宿主实例的表达式（见 [4.7](#47-成员构造表达式)）
 - `ParenthesisExpression = "(" Expression ")" .` — 改变求值优先级的表达式（见 [4.2](#42-括号表达式)）
-- `ConstructionExpression = ConstructedTypeName "(" Arguments ")" . …` — 构造实例的表达式（见 [4.6](#46-构造表达式)）
+- `OperationDefinition = { Modifier } "operate" OperationHead [ "=" Expression | Block | AccessorMembers ] .` — 为操作提供行为的标识符种类（见 [4.10.1](#4101-操作定义)）
+- `OperationHead = OperationNotation [ ":" Type ] .` — 为操作提供行为的标识符种类（见 [4.10.1](#4101-操作定义)）
+- `OperationNotation = OperatorSymbol | IndexerNotation | ConstructedTypeName | "construct" | "destruct" .` — 为操作提供行为的标识符种类（见 [4.10.1](#4101-操作定义)）
+- `OperatorSymbol = "+" | "-" | "*" | "/" | "%" | "==" | ">" | "<" | "??" | "&" | "|" | "^" | "~" .` — 为操作提供行为的标识符种类（见 [4.10.1](#4101-操作定义)）
+- `IndexerNotation = "[" Parameters "]" .` — 为操作提供行为的标识符种类（见 [4.10.1](#4101-操作定义)）
+- `ConstructionExpression = ConstructedTypeName "(" Arguments ")" .` — 构造实例的表达式（见 [4.6](#46-构造表达式)）
+- `ConstructedTypeName = Type | MonomorphizationExpression .` — 构造实例的表达式（见 [4.6](#46-构造表达式)）
 - `TypeConversionExpression = Expression "as" Type .` — 以显式转换将值转换为目标类型的表达式（见 [4.3](#43-类型转换表达式)）
-- `Expression = ValueExpression …` — 一类带有返回值的语法形式，用于计算和求值（见 [4](#4-表达式)）
-- `VerbatimExpression = "@" "(" Expression ")" .` — 禁止优化的表达式（见 [14.3.1](#1431-不优化标记)）
-- `MemberAccessExpression = ( Identifier | Expression ) "." Name .` — 获取标识符、类型或实例的成员的表达式（见 [4.4.1](#441-成员访问表达式)）
+- `Expression = ValueExpression | ParenthesisExpression | TypeConversionExpression | AddExpression | MinusExpression | MultiplyExpression | DivideExpression | RemainderExpression | LogicalNotExpression | LogicalAndExpression | LogicalOrExpression | EqualExpression | NotEqualExpression | GreaterExpression | LessExpression | GreaterEqualExpression | LessEqualExpression | BitwiseNotExpression | BitwiseAndExpression | BitwiseOrExpression | BitwiseXorExpression | LogicalRightShiftExpression | LogicalLeftShiftExpression | CircularRightShiftExpression | CircularLeftShiftExpression | ReferenceExpression | DereferenceExpression | NegateExpression | FunctionCallExpression | ConstructionExpression | MemberConstructionExpression | IsExpression | AccessExpression | ConditionalExpression | DecisionExpression | CompileTimeExpression | VerbatimExpression .` — 一类带有返回值的语法形式，用于计算和求值（见 [4](#4-表达式)）
+- `MemberAccessExpression = ( Identifier | Expression | ConstructedTypeName ) "." Name .` — 获取标识符、类型或实例的成员的表达式（见 [4.4.1](#441-成员访问表达式)）
 - `PointerMemberAccessExpression = ( Identifier | Expression ) "->" Name .` — 获取标识符或实例所承载指针的目标实例的成员的表达式（见 [4.4.2](#442-指针成员访问表达式)）
 - `IndexAccessExpression = ( Identifier | Expression ) "[" Expression "]" .` — 通过索引获取标识符或实例的内容的表达式（见 [4.4.3](#443-索引访问表达式)）
-- `AccessExpression = MemberAccessExpression …` — 描述对标识符或实例进行访问的表达式（见 [4.4](#44-访问表达式)）
+- `AccessExpression = MemberAccessExpression | PointerMemberAccessExpression | MonomorphizationExpression | IndexAccessExpression .` — 描述对标识符或实例进行访问的表达式（见 [4.4](#44-访问表达式)）
 - `NotEqualExpression = Expression "!=" Expression .` — 对判断两个值是否不等的表达式（见 [4.9.22](#4922-不等表达式)）
 - `MultiplyExpression = Expression "*" Expression .` — 对两个值进行求积的表达式（见 [4.9.8](#498-乘法表达式)）
+- `DecisionExpression = Expression "??" [ DecisionAlternative ] .` — 以 `??` 对左操作数进行决策的表达式（见 [4.9.28](#4928-决策表达式)）
+- `DecisionAlternative = Expression | "throw" [ Expression ] | "return" [ Expression ] | "continue" [ Name ] | "break" [ Name ] .` — 以 `??` 对左操作数进行决策的表达式（见 [4.9.28](#4928-决策表达式)）
 - `MinusExpression = Expression "-" Expression .` — 对两个值进行求差的表达式（见 [4.9.12](#4912-减法表达式)）
 - `AddExpression = Expression "+" Expression .` — 对两个值进行求和的表达式（见 [4.9.11](#4911-加法表达式)）
 - `NegateExpression = "-" Expression .` — 对操作数取算术负值的表达式（见 [4.9.3](#493-取负表达式)）
+- `CircularRightShiftExpression = Expression ">>>" Expression .` — 对两个值进行循环右移操作的表达式（见 [4.9.16](#4916-回环右移表达式)）
+- `CircularLeftShiftExpression = Expression "<<<" Expression .` — 对两个值进行循环左移操作的表达式（见 [4.9.15](#4915-回环左移表达式)）
 - `GreaterEqualExpression = Expression ">=" Expression .` — 对判断两个值是否大于等于的表达式（见 [4.9.20](#4920-大于等于表达式)）
 - `GreaterExpression = Expression ">" Expression .` — 对判断两个值是否大于的表达式（见 [4.9.18](#4918-大于表达式)）
 - `LessEqualExpression = Expression "<=" Expression .` — 对判断两个值是否小于等于的表达式（见 [4.9.19](#4919-小于等于表达式)）
 - `LessExpression = Expression "<" Expression .` — 对判断两个值是否小于的表达式（见 [4.9.17](#4917-小于表达式)）
 - `ReferenceExpression = "&" Expression .` — 获取实例地址的表达式（见 [4.9.6](#496-引用表达式)）
 - `BitwiseAndExpression = Expression "&" Expression .` — 对两个值进行按位 AND 操作的表达式（见 [4.9.23](#4923-按位与表达式)）
-- `BitwiseNotExpression = "^" Expression .` — 对一个值进行按位 NOT 操作的表达式（见 [4.9.5](#495-按位取反表达式)）
+- `BitwiseNotExpression = "~" Expression .` — 对一个值进行按位 NOT 操作的表达式（见 [4.9.5](#495-按位取反表达式)）
 - `BitwiseXorExpression = Expression "^" Expression .` — 对两个值进行按位 XOR 操作的表达式（见 [4.9.24](#4924-按位异或表达式)）
 - `BitwiseOrExpression = Expression "|" Expression .` — 对两个值进行按位 OR 操作的表达式（见 [4.9.25](#4925-按位或表达式)）
 - `ConditionalExpression = Expression "?" Expression ":" Expression .` — 根据条件在两个值之间选取的表达式（见 [4.9.29](#4929-条件表达式)）
 - `RemainderExpression = Expression "%" Expression .` — 对两个值进行求余的表达式（见 [4.9.10](#4910-求余表达式)）
 - `EqualExpression = Expression "==" Expression .` — 对判断两个值是否相等的表达式（见 [4.9.21](#4921-相等表达式)）
-- `NullCoalescingExpression = Expression "??" CoalescingAlternative . …` — 以 `??` 对左操作数进行决策，并在决策为 `Alternative` 时执行右侧续体的表达式（见 [4.9.28](#4928-空值合并表达式)）
 - `DereferenceExpression = "*" Expression .` — 获取指针所指向实例的表达式（见 [4.9.7](#497-解引用表达式)）
-- `OperatorDefinition = { Modifier } "operator" OperatorHead [ "=" Expression | Block | AccessorMembers ] . …` — 为运算符提供运算行为的标识符种类（见 [4.9](#49-运算符)）
-- `OperatorHead = OperatorShorthand | OperatorNotation [ ":" Type ] . …` — 运算符头部（见 [4.9](#49-运算符)）
-- `OperatorShorthand = OperatorSymbol "(" [ Parameters ] ")" [ ":" Type ] . …` — 运算符简写（见 [4.9](#49-运算符)）
 - 表达式结合次序的规范（见 [4.9.1](#491-运算符优先级)）
 - 为运算符提供符合自定义类型的运算行为的机制（见 [4.9.2](#492-运算符重载)）
 - `LogicalRightShiftExpression = Expression ">>" Expression .` — 对两个值进行逻辑右移操作的表达式（见 [4.9.14](#4914-逻辑右移表达式)）
 - `LogicalAndExpression = Expression "&&" Expression .` — 对两个布尔值进行 AND 操作的表达式（见 [4.9.26](#4926-逻辑和表达式)）
 - `LogicalLeftShiftExpression = Expression "<<" Expression .` — 对两个值进行逻辑左移操作的表达式（见 [4.9.13](#4913-逻辑左移表达式)）
-- `CircularLeftShiftExpression = Expression "<<<" Expression .` — 对两个值进行回环左移操作的表达式（见 [4.9.15](#4915-回环左移表达式)）
-- `CircularRightShiftExpression = Expression ">>>" Expression .` — 对两个值进行回环右移操作的表达式（见 [4.9.16](#4916-回环右移表达式)）
 - `LogicalOrExpression = Expression "||" Expression .` — 对两个布尔值进行 OR 操作的表达式（见 [4.9.27](#4927-逻辑或表达式)）
 - `LogicalNotExpression = "!" Expression .` — 对一个布尔值进行取反的表达式（见 [4.9.4](#494-逻辑非表达式)）
 - `DivideExpression = Expression "/" Expression .` — 对两个值进行求商的表达式（见 [4.9.9](#499-除法表达式)）
 
 有关语句：
 
-- `DisposeStatement = "dispose" ( Identifier | PointerMemberAccessExpression ) .` — 销毁堆存储的语句（见 [5.9](#59-dispose-语句)）
+- `Attribute = "[" AttributeName [ "(" [ AttributeArgument { "," AttributeArgument } ] ")" ] "]" .` — 标记存储、自定义类型、参数或 `assembly` 的编译期标签（见 [5.2](#52-attribute)）
+- `AttributeName = Identifier .` — 标记存储、自定义类型、参数或 `assembly` 的编译期标签（见 [5.2](#52-attribute)）
+- `AttributeArgument = Expression .` — 标记存储、自定义类型、参数或 `assembly` 的编译期标签（见 [5.2](#52-attribute)）
+- `DisposeStatement = "dispose" ( Identifier | PointerMemberAccessExpression ) .` — 销毁堆存储的语句（见 [5.7](#57-dispose-语句)）
+- `FixedDefinition = { Modifier } "fixed" [ "@" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] .` — 构造完成后不可被赋值的标识符种类（见 [5.5](#55-fixed)）
+- `HeapDefinition = { Attribute } { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ "=" Expression ] .` — 在堆上取得实例存储的标识符种类（见 [5.6](#56-heap)）
+- `LinkableDefinition = { Attribute } { Modifier } "linkable" [ "(" StringLiteral ")" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] .` — 保证标识符以外部符号暴露的标识符种类（见 [5.8](#58-linkable)）
+- `LocalDefinition = { Attribute } { Modifier } "local" [ "@" ] LocalItem { "," LocalItem } .` — 在当前作用域内取得实例存储的标识符种类（见 [5.4](#54-local)）
+- `LocalItem = Name [ ":" Type ] [ "=" Expression ] .` — 在当前作用域内取得实例存储的标识符种类（见 [5.4](#54-local)）
+- `UseStatement = "use" Identifier { "," Identifier } .` — 将目标标识符的成员引入当前作用域的语句（见 [5.9](#59-use-语句)）
 - `Block = "{" { Statement | Block } "}" .` — 包含语句序列的作用域（见 [5.1](#51-代码块)）
-- `VerbatimBlock = "@" Block .` — 禁止优化的代码块（见 [14.3.1](#1431-不优化标记)）
-- `AssemblyStatement = "assembly" [ "with" AssemblyClobbers ] AssemblyBlock . …` — 在函数体中嵌入目标架构汇编文本（见 [5.2](#52-内联汇编)）
-- `CompileTimeIf = "#if" Expression CompileTimeBranch [ "else" CompileTimeBranch ] . …` — 编译期条件选择（见 [11.6](#116-条件编译)）
-- `LocalDefinition = { Modifier } "local" [ "@" ] LocalItem { "," LocalItem } . …` — 在当前作用域内取得实例存储的标识符种类（见 [5.3](#53-local)）
-- `LocalItem = Name [ ":" Type ] [ "=" Expression ] . …` — 局部变量定义项（见 [5.3](#53-local)）
-- `HeapDefinition = { Modifier } "heap" [ "(" Expression ")" ] Name [ ":" Type ] [ "=" Expression ] .` — 在堆上取得实例存储的标识符种类（见 [5.5](#55-heap)）
-- `FixedDefinition = { Modifier } "fixed" [ "@" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] .` — 初始化后不可被赋值的标识符种类（见 [5.4](#54-fixed)）
-- `LinkableDefinition = { Modifier } "linkable" [ "(" StringLiteral ")" ] FunctionShorthand | { Modifier } "linkable" [ "(" StringLiteral ")" ] Name [ GenericParameters ] [ ":" Type ] [ "=" Expression | Block ] . …` — 保证标识符以外部符号暴露的标识符种类（见 [5.6](#56-linkable)）
-- `ReturnStatement = "return" [ Expression ] .` — 通过传递返回值直接退出函数的语句（见 [5.11.2](#5112-return-语句)）
-- `ThrowStatement = "throw" Expression .` — 在 `trap` 或 `catch` 中抛出一个值、交由 `trap` 拦截的本地控制流语句（见 [5.11.3](#5113-throw-语句)）
-- `TrapStatement  = "trap" TrapBody { "catch" CatchCondition CatchBlock } [ "finally" FinallyBlock ] . …` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.11.4](#5114-trap-语句)）
-- 程序处理错误和意外情况的方式（见 [5.11.1](#5111-异常处理)）
-- `Statement = LocalDefinition …` — 代码块或文件体中可独立出现的语法单位（见 [5](#5-语句)）
-- `ExpressionStatement = FunctionCallExpression .` — 只求值函数调用并丢弃返回值的语句（见 [5](#5-语句)）
-- `FileBody = { Statement } .` — 文件顶层的语句序列（见 [5](#5-语句)）
-- `ExtensionDeclaration = "extension" [ "for" ExtensionTarget ] Block .` — 为类型追加成员的声明（见 [3.9.3](#393-扩展)）
-- `SetStatement          = AssignmentTarget "=" Expression . …` — 以目标值表达式覆盖赋值目标所占内存的语句（见 [5.8](#58-赋值语句)）
-- `CompoundSetStatement  = AssignmentTarget ( "+=" | "-=" | "*=" | "/=" | "%=" | "&=" | "|=" | "^=" | "<<=" | ">>=" | "<<<=" | ">>>=" ) Expression .` — 复合赋值语句（见 [5.8](#58-赋值语句)）
-- `BreakStatement = "break" [ Name ] .` — 退出控制流的逻辑控制流语句（见 [5.10.8](#5108-break-语句)）
-- `ContinueStatement = "continue" [ Name ] .` — 继续控制流的逻辑控制流语句（见 [5.10.9](#5109-continue-语句)）
-- `DoWhileStatement = "do" [ ":" Name ] Block "while" Expression .` — 根据条件选择是否继续执行代码块的逻辑控制流语句（见 [5.10.5](#5105-do-while-语句)）
-- `ForStatement = "for" [ "&" ] Name [ ":" Type ] "in" TraverseTarget [ ":" Name ] Block | "for" TraverseTarget [ ":" Name ] Block . …` — 遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句（见 [5.10.6](#5106-for-语句)）
-- `Range = Expression [ ".." Expression ] RangeOperator Expression .` — 区间（见 [5.10.6](#5106-for-语句)）
-- `RangeOperator = ".." | "..!" | "..<" | "..<=" | "..>" | "..>=" .` — 区间运算符（见 [5.10.6](#5106-for-语句)）
-- `IfStatement = "if" Expression Block { "else" "if" Expression Block } [ "else" Block ] .` — 根据条件选择执行代码块的逻辑控制流语句（见 [5.10.3](#5103-if-语句)）
-- `MatchStatement  = "match" Expression [ ":" Name ] "{" { MatchCase } "}" . …` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.10.7](#5107-match-语句)）
-- `WhileStatement = "while" Expression [ ":" Name ] Block .` — 根据条件选择是否继续执行代码块的逻辑控制流语句（见 [5.10.4](#5104-while-语句)）
-- 用于标识逻辑控制流语句的名称（见 [5.10.1](#5101-逻辑控制流名称)）
+- `AssemblyStatement = { Attribute } "assembly" AssemblyBlock .` — 在函数体中嵌入目标架构汇编文本的语句（见 [5.3](#53-内联汇编)）
+- `AssemblyBlock = "{" AssemblyContent "}" .` — 在函数体中嵌入目标架构汇编文本的语句（见 [5.3](#53-内联汇编)）
+- `AssemblyContent = ? 目标架构词法驱动的汇编文本，其中的占位符按 AssemblyPlaceholder 解析 ? .` — 在函数体中嵌入目标架构汇编文本的语句（见 [5.3](#53-内联汇编)）
+- `AssemblyPlaceholder = "@" "[" Expression [ ":" AssemblyDirection ] "]" .` — 在函数体中嵌入目标架构汇编文本的语句（见 [5.3](#53-内联汇编)）
+- `AssemblyDirection = "in" | "out" .` — 在函数体中嵌入目标架构汇编文本的语句（见 [5.3](#53-内联汇编)）
+- `Statement = LocalDefinition | OperationDefinition | FunctionDefinition | FixedDefinition | LinkableDefinition | FieldDefinition | AccessorDefinition | SetStatement | CompoundSetStatement | UseStatement | ModuleDeclaration | ClassDeclaration | StructureDeclaration | InterfaceDeclaration | EnumerationDeclaration | VariantDeclaration | UnionDeclaration | ExtensionDeclaration | CompileTimeBlock | VerbatimBlock | AssemblyStatement | CompileTimeIf | IfStatement | WhileStatement | DoWhileStatement | ForStatement | MatchStatement | BreakStatement | ContinueStatement | ReturnStatement | ThrowStatement | TrapStatement | ExpressionStatement | AttributedStatement | HeapDefinition | DisposeStatement .` — 构成代码块或文件体的语法单位（见 [5](#5-语句)）
+- `FileBody = { Statement } .` — 构成代码块或文件体的语法单位（见 [5](#5-语句)）
+- `ExpressionStatement = FunctionCallExpression | DecisionExpression .` — 构成代码块或文件体的语法单位（见 [5](#5-语句)）
+- `AttributedStatement = { Attribute } ( SetStatement | CompoundSetStatement | IfStatement | WhileStatement | DoWhileStatement | ForStatement | MatchStatement | BreakStatement | ContinueStatement | ReturnStatement | ThrowStatement | TrapStatement | ExpressionStatement ) .` — 构成代码块或文件体的语法单位（见 [5](#5-语句)）
+- `SetStatement = AssignmentTarget "=" Expression .` — 以目标值表达式覆盖赋值目标所占内存的语句（见 [5.10](#510-赋值语句)）
+- `CompoundSetStatement = AssignmentTarget ( "+=" | "-=" | "*=" | "/=" | "%=" | "&=" | "|=" | "^=" | "<<=" | ">>=" | "<<<=" | ">>>=" ) Expression .` — 以目标值表达式覆盖赋值目标所占内存的语句（见 [5.10](#510-赋值语句)）
+- `AssignmentTarget = Identifier | IndexAccessExpression | PointerMemberAccessExpression .` — 以目标值表达式覆盖赋值目标所占内存的语句（见 [5.10](#510-赋值语句)）
+- `BreakStatement = "break" [ Name ] .` — 退出控制流的逻辑控制流语句（见 [5.11.8](#5118-break-语句)）
+- `ContinueStatement = "continue" [ Name ] .` — 继续控制流的逻辑控制流语句（见 [5.11.9](#5119-continue-语句)）
+- `DoWhileStatement = "do" [ LogicalControlFlowName ] Block "while" Expression .` — 根据条件选择是否继续执行代码块的逻辑控制流语句（见 [5.11.5](#5115-do-while-语句)）
+- `ForStatement = "for" [ "&" ] Name [ ":" Type ] "in" TraverseTarget [ LogicalControlFlowName ] Block | "for" TraverseTarget [ LogicalControlFlowName ] Block .` — 遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句（见 [5.11.6](#5116-for-语句)）
+- `TraverseTarget = Expression | Range .` — 遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句（见 [5.11.6](#5116-for-语句)）
+- `Range = Expression [ ".." Expression ] RangeOperator Expression .` — 遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句（见 [5.11.6](#5116-for-语句)）
+- `RangeOperator = ".." | "..!" | "..<" | "..<=" | "..>" | "..>=" .` — 遍历数组、可迭代对象或区间并执行代码块的逻辑控制流语句（见 [5.11.6](#5116-for-语句)）
+- `IfStatement = "if" Expression Block { "else" "if" Expression Block } [ "else" Block ] .` — 根据条件选择执行代码块的逻辑控制流语句（见 [5.11.3](#5113-if-语句)）
+- `MatchStatement = "match" Expression [ ":" Name ] "{" { MatchCase } "}" .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `MatchCase = "case" ( Pattern [ Guard ] | Guard ) Block .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `Pattern = EqualPattern | ComparisonPattern | IsPattern | WildcardPattern .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `EqualPattern = Expression .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `ComparisonPattern = ComparisonOperator Expression .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `ComparisonOperator = "!=" | ">" | "<" | ">=" | "<=" .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `IsPattern = "is" [ Name ":" ] IsTarget .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `WildcardPattern = "wildcard" .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `Guard = "when" Expression .` — 根据模式选择执行代码块的逻辑控制流语句（见 [5.11.7](#5117-match-语句)）
+- `WhileStatement = "while" Expression [ LogicalControlFlowName ] Block .` — 根据条件选择是否继续执行代码块的逻辑控制流语句（见 [5.11.4](#5114-while-语句)）
+- `LogicalControlFlowName = ":" Name .` — 用于标识逻辑控制流语句的名称（见 [5.11.1](#5111-逻辑控制流名称)）
+- 条件表达式与循环、分支语句共有的规则（见 [5.11.2](#5112-逻辑控制流规则)）
+
+有关控制流：
+
+- `ReturnStatement = "return" [ Expression ] .` — 通过传递返回值直接退出函数的语句（见 [5.12.2](#5122-return-语句)）
+- `ThrowStatement = "throw" Expression .` — 在 `trap` 或 `catch` 中抛出一个值、交由 `trap` 拦截的本地控制流语句（见 [5.12.3](#5123-throw-语句)）
+- `TrapStatement = "trap" TrapBody { "catch" CatchCondition CatchBlock } [ "finally" FinallyBlock ] .` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.12.4](#5124-trap-语句)）
+- `TrapBody = Block .` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.12.4](#5124-trap-语句)）
+- `CatchBlock = Block .` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.12.4](#5124-trap-语句)）
+- `FinallyBlock = Block .` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.12.4](#5124-trap-语句)）
+- `CatchCondition = [ Name ":" ] Type | "wildcard" .` — 拦截本块及内层 `trap` 中产生的抛出值的本地控制流语句（见 [5.12.4](#5124-trap-语句)）
+- 程序通过 `trap` 与 `throw` 传递和处理抛出值的规则（见 [5.12.1](#5121-抛出值处理)）
 
 有关函数：
 
-- `FunctionDeclarationSugar = { Modifier } "fixed" Name [ GenericParameters ] ":" FunctionTypeConstructor ( Block | VerbatimBlock ) .` — 在标识符定义中以 `Block` 替代 `= <函数字面量>` 的语法形式（见 [8.1](#81-函数定义语法糖)）
-- `Parameters = Parameter { "," Parameter } . …` — 声明函数类型构造器的参数（见 [8.2](#82-参数)）
-- `LiteralParameters = LiteralParameter { "," LiteralParameter } . …` — 声明函数字面量的参数（见 [8.2](#82-参数)）
-- `ParameterList = Parameters [ "," "wildcard" ] | "wildcard" . …` — 函数类型构造器的参数列表（见 [3.7.3](#373-函数类型构造器)）
-- `Parameter = [ "#" ] [ Name ":" ] [ "&" ] Type [ "=" Expression ] . …` — 函数类型构造器的参数（见 [8.2](#82-参数)）
-- `LiteralParameter = [ "#" ] Name [ ":" [ "&" ] Type ] . …` — 函数字面量的参数（见 [8.2](#82-参数)）
-- `Arguments = [ Argument { "," Argument } ] . …` — 调用方传入函数的值（见 [8.3](#83-实参)）
+- `FunctionDefinition = { Modifier } "fixed" Name [ GenericParameters ] ":" FunctionTypeConstructor ( Block | VerbatimBlock ) .` — 以函数类型与函数体声明函数的形式（见 [8.1](#81-函数定义)）
+- `Parameters = Parameter { "," Parameter } .` — 声明函数所接受值的语法形式（见 [8.2](#82-参数)）
+- `Parameter = { Attribute } [ "#" ] ( [ "&" ] Name ":" ParameterType [ "=" Expression ] | ParameterType [ "=" Expression ] ) .` — 声明函数所接受值的语法形式（见 [8.2](#82-参数)）
+- `ParameterType = Type | ArrayParameterExpansion .` — 声明函数所接受值的语法形式（见 [8.2](#82-参数)）
+- `LiteralParameters = LiteralParameter { "," LiteralParameter } .` — 声明函数所接受值的语法形式（见 [8.2](#82-参数)）
+- `LiteralParameter = { Attribute } [ "#" ] ( [ "&" ] Name [ ":" ParameterType ] | ParameterType ) .` — 声明函数所接受值的语法形式（见 [8.2](#82-参数)）
+- `Arguments = [ Argument { "," Argument } ] .` — 调用方传入函数的值（见 [8.3](#83-实参)）
+- `Argument = [ Name ":" ] Expression .` — 调用方传入函数的值（见 [8.3](#83-实参)）
 - 声明在扩展块内、`this` 参数的类型为扩展目标类型的函数常量，用于直接操作实例及实例成员（见 [8.4](#84-方法)）
-- `CompileTimeExpression = "#" "(" Expression ")" .` — 在编译期求值表达式并把结果保留到运行时的形式（见 [11.3](#113-编译期表达式)）
-- `CompileTimeBlock = "#" Block .` — 在编译期执行代码并把终产物保留到运行时的形式（见 [11.4](#114-编译期块)）
 - 从同名函数常量中选取被调用者的编译期过程（见 [8.5](#85-重载决议)）
 
 有关泛型：
 
 - `MonomorphizationExpression = Identifier "<" [ Type ] { ";" [ Type ] } ">" .` — 对泛型标识符进行单态化的表达式（见 [10.2](#102-单态化表达式)）
-- `GenericParameters = "<" GenericParameterDefinition { ";" GenericParameterDefinition } ">" . …` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
+- `GenericParameters = "<" GenericParameterDefinition { ";" GenericParameterDefinition } ">" .` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
+- `GenericParameterDefinition = GenericParameter [ ":" Constraint { "," Constraint } ] .` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
+- `GenericParameter = Identifier .` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
+- `Constraint = TypeKind | Identifier .` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
+- `TypeKind = "class" | "structure" | "interface" | "enumeration" | "variant" | "union" | "basic" .` — 声明中的类型占位符，用于编译期单态化（见 [10.1](#101-泛型参数)）
 
 有关修饰符：
 
-- `AbstractModifier = "abstract" .` — 用于声明抽象类的修饰符（见 [9.9](#99-abstract-修饰符)）
-- `AlignedModifier = "aligned" "(" IntegerLiteral ")" .` — 用于声明结构体默认对齐、结构体字段对齐或共同体成员偏移的带参修饰符（见 [9.13](#913-alignedn-修饰符)）
+- `AbstractModifier = "abstract" .` — 用于声明抽象类的修饰符（见 [9.8](#98-abstract-修饰符)）
+- `AlignedModifier = "aligned" "(" IntegerLiteral ")" .` — 用于声明结构体默认对齐、结构体字段对齐要求或共同体成员偏移的带参修饰符（见 [9.12](#912-alignedn-修饰符)）
 - `ImplicitableModifier = "implicitable" .` — 用于声明类型转换可隐式进行的修饰符（见 [9.7](#97-implicitable-修饰符)）
-- `ManualModifier = "manual" .` — 使堆分配单位不受 NOLAA 管辖的修饰符（见 [9.8](#98-manual-修饰符)）
-- `OverrideModifier = "override" .` — 用于声明重写方法的修饰符（见 [9.12](#912-override-修饰符)）
-- `PrivateAccessibilityModifier = "private" .` — 声明仅在声明所在作用域内可访问的基础可访问性修饰符（见 [9.3](#93-private-修饰符)）
-- `ProtectedAccessibilityModifier = "protected" .` — 声明可被声明所在作用域及其派生作用域访问的基础可访问性修饰符（见 [9.4](#94-protected-修饰符)）
-- `PublicAccessibilityModifier = "public" .` — 声明可被所有作用域访问的基础可访问性修饰符（见 [9.2](#92-public-修饰符)）
-- `ReadonlyModifier = "readonly" .` — 用于声明只读成员的修饰符（见 [9.6](#96-readonly-修饰符)）
-- `ScopedModifier = "scoped" "(" ScopedTarget { "," ScopedTarget } ")" . …` — 以具名目标裁剪可访问性的可访问性裁剪修饰符（见 [9.5](#95-scoped-修饰符)）
-- `SealedModifier = "sealed" .` — 用于声明不可被继承的类或不可被重写的方法的修饰符（见 [9.10](#910-sealed-修饰符)）
-- `StaticModifier = "static" .` — 用于声明与类型关联、但不与实例关联的成员的修饰符（见 [9.14](#914-static-修饰符)）
-- `VirtualModifier = "virtual" .` — 用于声明可被重写的方法的修饰符（见 [9.11](#911-virtual-修饰符)）
-- `Modifier = AccessibilityModifier …` — 位于标识符种类之前、用于限定标识符行为的语法形式（见 [9](#9-修饰符)）
-- `AccessibilityModifier = BaseAccessibilityModifier | ScopedModifier . …` — 限定标识符可被哪些作用域访问的修饰符（见 [9.1](#91-可访问性修饰符)）
+- `ManualModifier = "manual" .` — 使堆分配单位不受 NOLAA 管辖的修饰符（见 [9.1](#91-manual-修饰符)）
+- `OverrideModifier = "override" .` — 用于声明重写方法的修饰符（见 [9.11](#911-override-修饰符)）
+- `PrivateAccessibilityModifier = "private" .` — 声明仅在声明所在作用域内可访问的基础可访问性修饰符（见 [9.4](#94-private-修饰符)）
+- `ProtectedAccessibilityModifier = "protected" .` — 声明可被声明所在作用域及其派生作用域访问的基础可访问性修饰符（见 [9.5](#95-protected-修饰符)）
+- `PublicAccessibilityModifier = "public" .` — 声明可被所有作用域访问的基础可访问性修饰符（见 [9.3](#93-public-修饰符)）
+- `ScopedModifier = "scoped" "(" ScopedTarget { "," ScopedTarget } ")" .` — 以具名目标裁剪可访问性的可访问性裁剪修饰符（见 [9.6](#96-scoped-修饰符)）
+- `ScopedTarget = [ "sealed" ] Identifier | "operate" [ Identifier | OperatorSymbol ] .` — 以具名目标裁剪可访问性的可访问性裁剪修饰符（见 [9.6](#96-scoped-修饰符)）
+- `SealedModifier = "sealed" .` — 用于声明不可被继承的类或不可被重写的方法的修饰符（见 [9.9](#99-sealed-修饰符)）
+- `StaticModifier = "static" .` — 用于声明与类型关联、但不与实例关联的成员的修饰符（见 [9.13](#913-static-修饰符)）
+- `VirtualModifier = "virtual" .` — 用于声明可被重写的方法的修饰符（见 [9.10](#910-virtual-修饰符)）
+- `Modifier = AccessibilityModifier | BehaviorEnablingModifier | OtherModifier .` — 位于标识符种类之前、用于限定标识符行为的语法形式（见 [9](#9-修饰符)）
+- `BehaviorEnablingModifier = ImplicitableModifier .` — 位于标识符种类之前、用于限定标识符行为的语法形式（见 [9](#9-修饰符)）
+- `OtherModifier = ManualModifier | AbstractModifier | SealedModifier | VirtualModifier | OverrideModifier | AlignedModifier | StaticModifier .` — 位于标识符种类之前、用于限定标识符行为的语法形式（见 [9](#9-修饰符)）
+- `AccessibilityModifier = BaseAccessibilityModifier | ScopedModifier .` — 限定标识符可被哪些作用域访问的修饰符（见 [9.2](#92-可访问性修饰符)）
+- `BaseAccessibilityModifier = PublicAccessibilityModifier | PrivateAccessibilityModifier | ProtectedAccessibilityModifier .` — 限定标识符可被哪些作用域访问的修饰符（见 [9.2](#92-可访问性修饰符)）
 
 有关模块：
 
-- `UseStatement = "use" Identifier { "," Identifier } . …` — 将目标标识符的成员引入当前作用域的语句（见 [5.7](#57-use-语句)）
 - `ModuleDeclaration = { Modifier } "module" Name Block .` — 组织标识符的命名空间（见 [7](#7-模块)）
+
+有关编译期：
+
+- `CompileTimeIf = "#if" Expression CompileTimeBranch { "else" "if" Expression CompileTimeBranch } [ "else" CompileTimeBranch ] .` — 在编译期根据条件选择分支的语法形式（见 [11.6](#116-条件编译)）
+- `CompileTimeBranch = "[" { Statement } "]" .` — 在编译期根据条件选择分支的语法形式（见 [11.6](#116-条件编译)）
+- 条件编译的惰性两相求值模式（见 [11.7](#117-条件编译求值)）
+- 查询编译期静态类声明的模块（见 [11.9.2](#1192-collect)）
+- 编译器 API `Environment` 提供的当前、宿主与目标环境识别能力（见 [11.9.4](#1194-环境查询)）
+- 编译器 API `Type` 提供的类型信息查询（见 [11.9.1](#1191-类型查询)）
+- 编译器在编译期代码空间中提供的 `linkable` 函数集合（见 [11.9](#119-编译器-api)）
+- 编译器 API `Compiler` 提供的诊断与断言能力（见 [11.9.3](#1193-编译器诊断)）
+- `CompileTimeBlock = "#" Block .` — 在编译期执行代码、并把被需要的终产物保留到运行时的代码块（见 [11.4](#114-编译期块)）
+- 以 `#` 标记、要求调用方传入编译期常量的函数参数（见 [11.5](#115-编译期常量参数)）
+- 以 `#` 为前缀、由编译器求值的执行形式（见 [11.1](#111-编译期执行)）
+- 多文件编译时顶层编译期代码与函数体编译期代码的执行次序（见 [11.2](#112-编译期执行顺序)）
+- `CompileTimeExpression = "#" "(" Expression ")" .` — 在编译期求值、并把最终结果保留到运行时的表达式（见 [11.3](#113-编译期表达式)）
+- 编译期与运行时之间值、定义与副作用的可见性边界（见 [11.8](#118-编译期边界)）
 
 有关内存模型：
 
-- 分析堆分配单位生命周期的编译期工具（见 [12.2](#122-nolaa)）
-- 为实例取得内存空间的行为（见 [12.1](#121-内存分配)）
+- 分析堆分配单位生命周期的编译期工具（见 [12.1](#121-nolaa)）
+- 为实例取得内存空间的机制（见 [12.2](#122-内存管理)）
 
 有关程序：
 
 - 程序启动时被调用的函数常量（见 [14.1](#141-主函数)）
 - 程序从入口点开始、直到终止的执行次序（见 [14.2](#142-启动流程)）
+- `VerbatimExpression = "@" "(" Expression ")" .` — 用于禁止编译期优化与编译期求值的上下文标记（见 [14.3.1](#1431-不优化标记)）
+- `VerbatimBlock = "@" Block .` — 用于禁止编译期优化与编译期求值的上下文标记（见 [14.3.1](#1431-不优化标记)）
+- 在 [14.3.2](#1432-编译优化总则) 约束下缩小产物的专项方案（见 [14.3.3](#1433-体积优化)）
+- 体积优化与速率优化共同遵守的约束（见 [14.3.2](#1432-编译优化总则)）
+- 在 [14.3.2](#1432-编译优化总则) 约束下提高运行速度的专项方案（见 [14.3.4](#1434-速率优化)）
 
 有关 ABI：
 
@@ -11240,7 +11648,7 @@ fixed Main(): integer(4)
 
 有关附录：
 
-- Built-In Library 强制附带的所有定义，包括运行时定义与编译器 API 定义（见 [15.2](#152-built-in-library-完整内容)）
+- Built-In Library 强制附带的全部定义，包括运行时定义与编译器 API 定义（见 [15.2](#152-built-in-library-完整内容)）
 
 ### 15.2 Built-In Library 完整内容
 
@@ -11254,6 +11662,7 @@ abstract class Object
 }
 
 /// @brief Identifies the calling convention of a function type.
+// 定义：enumeration CallingConvention
 enumeration CallingConvention: integer(4)
 {
     /// @brief The platform's default calling convention.
@@ -11275,6 +11684,7 @@ enumeration CallingConvention: integer(4)
 }
 
 /// @brief Identifies the target platform.
+// 定义：enumeration PlatformKind
 enumeration PlatformKind: cardinal(4)
 {
     /// @brief The target is not one of the named platforms.
@@ -11290,6 +11700,7 @@ enumeration PlatformKind: cardinal(4)
 }
 
 /// @brief Identifies an instruction set architecture.
+// 定义：enumeration ArchitectureKind
 enumeration ArchitectureKind: cardinal(4)
 {
     /// @brief The architecture is not one of the named architectures.
@@ -11328,110 +11739,222 @@ extension for float(8)
     public linkable Infinite: float(8);
 }
 
-/// @brief Serves as the base class of all exceptions.
-class Exception
+/// @brief Exposes special values of 32-bit decimal floating point.
+extension for decimal(4)
 {
-    /// @brief Holds the exception that caused this exception, if any.
-    public InnerException: Optional<Exception>;
+    /// @brief IEEE 754 non-number.
+    public linkable NotANumber: decimal(4);
+
+    /// @brief IEEE 754 positive infinity.
+    public linkable Infinite: decimal(4);
+}
+
+/// @brief Exposes special values of 64-bit decimal floating point.
+extension for decimal(8)
+{
+    /// @brief IEEE 754 non-number.
+    public linkable NotANumber: decimal(8);
+
+    /// @brief IEEE 754 positive infinity.
+    public linkable Infinite: decimal(8);
+}
+
+/// @brief Exposes special values of 128-bit decimal floating point.
+extension for decimal(16)
+{
+    /// @brief IEEE 754 non-number.
+    public linkable NotANumber: decimal(16);
+
+    /// @brief IEEE 754 positive infinity.
+    public linkable Infinite: decimal(16);
+}
+
+/// @brief Marks targets that may carry one Attribute kind.
+// 定义：enumeration AttributeTargetKind
+enumeration AttributeTargetKind: cardinal(4)
+{
+    Local       = 1;
+    Heap        = 2;
+    Field       = 4;
+    Class       = 8;
+    Structure   = 16;
+    Interface   = 32;
+    Enumeration = 64;
+    Variant     = 128;
+    Union       = 256;
+    Parameter   = 512;
+    Statement   = 1024;
+    Linkable    = 2048;
+    Assembly    = 4096;
+    All         = 8191;
 
     extension
     {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        /// @param innerException The exception that caused this exception.
-        public fixed Construct(this: Exception, innerException: Optional<Exception> = Optional<Exception>.Null)
+        operate |: (left: AttributeTargetKind, right: AttributeTargetKind) AttributeTargetKind
         {
-            this.InnerException = innerException;
+            return (left as cardinal(4) | right as cardinal(4)) as AttributeTargetKind;
+        }
+    }
+}
+
+/// @brief Base class of all compile-time Attribute types.
+abstract class Attribute
+{
+}
+
+/// @brief Limits the targets of one Attribute class.
+// 定义：class AttributeTarget
+class AttributeTarget: Attribute
+{
+    public fixed Targets: AttributeTargetKind;
+
+    extension
+    {
+        public operate construct: (this: AttributeTarget, targets: AttributeTargetKind)
+        {
+            this.Targets = targets;
+        }
+    }
+}
+
+/// @brief Selects the NOLAA behavior of one Attribute target.
+// 定义：enumeration NolaaMode
+enumeration NolaaMode: cardinal(4)
+{
+    Abandon  = 1;
+    Bind     = 2;
+    NoDemand = 4;
+    Borrow   = 8;
+    Retain   = 16;
+}
+
+/// @brief Controls NOLAA for heap storage, a parameter, a linkable declaration, or the next statement.
+[AttributeTarget(
+    AttributeTargetKind.Heap
+    | AttributeTargetKind.Parameter
+    | AttributeTargetKind.Statement
+    | AttributeTargetKind.Linkable)]
+// 定义：class Nolaa
+class Nolaa: Attribute
+{
+    public fixed Mode: NolaaMode;
+    public fixed Target: &;
+
+    extension
+    {
+        public operate construct: (this: Nolaa, mode: NolaaMode)
+        {
+            this.Mode = mode;
+        }
+
+        public operate construct: (this: Nolaa, mode: NolaaMode, target: &)
+        {
+            this.Mode = mode;
+            this.Target = target;
+        }
+    }
+}
+
+/// @brief Declares one resource clobbered by an assembly statement.
+[AttributeTarget(AttributeTargetKind.Assembly)]
+// 定义：class Clobber
+class Clobber: Attribute
+{
+    public fixed Resource: &cardinal(1);
+    public fixed Length: cardinal(4);
+
+    extension
+    {
+        public operate construct: (this: Clobber, resource: [length: cardinal(4)] cardinal(1))
+        {
+            this.Resource = resource;
+            this.Length = length;
+        }
+    }
+}
+
+/// @brief Serves as the base class of all thrown errors.
+// 定义：class Error
+class Error
+{
+    /// @brief Holds the error that caused this error, if any.
+    public InnerError: Optional<Error>;
+
+    extension
+    {
+        /// @brief Initializes the error.
+        /// @param this The error being initialized.
+        /// @param innerError The error that caused this error.
+        public operate construct: (this: Error, innerError: Optional<Error> = Optional<Error>.Null)
+        {
+            this.InnerError = innerError;
         }
     }
 }
 
 /// @brief Thrown when a requested operation is not implemented.
-class NotImplementedException: Exception
+// 定义：class NotImplementedError
+class NotImplementedError: Error
 {
     extension
     {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        public fixed Construct(this: NotImplementedException)
+        /// @brief Initializes the error.
+        /// @param this The error being initialized.
+        public operate construct: (this: NotImplementedError)
         {
-            base.Construct(innerException: Optional<Exception>.Null);
+            base(innerError: Optional<Error>.Null);
         }
     }
 }
 
 /// @brief Thrown when an integer division or remainder has a zero divisor.
-class DivideByZeroException: Exception
+// 定义：class DivideByZeroError
+class DivideByZeroError: Error
 {
     extension
     {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        /// @param innerException The exception that caused this exception.
-        public fixed Construct(this: DivideByZeroException, innerException: Optional<Exception> = Optional<Exception>.Null)
+        /// @brief Initializes the error.
+        /// @param this The error being initialized.
+        /// @param innerError The error that caused this error.
+        public operate construct: (this: DivideByZeroError, innerError: Optional<Error> = Optional<Error>.Null)
         {
-            base.Construct(innerException: innerException);
+            base(innerError: innerError);
         }
     }
 }
 
 /// @brief Thrown when an index is outside the bounds of an array.
-class OutOfRangeException: Exception
+// 定义：class OutOfRangeError
+class OutOfRangeError: Error
 {
     extension
     {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        /// @param innerException The exception that caused this exception.
-        public fixed Construct(this: OutOfRangeException, innerException: Optional<Exception> = Optional<Exception>.Null)
+        /// @brief Initializes the error.
+        /// @param this The error being initialized.
+        /// @param innerError The error that caused this error.
+        public operate construct: (this: OutOfRangeError, innerError: Optional<Error> = Optional<Error>.Null)
         {
-            base.Construct(innerException: innerException);
-        }
-    }
-}
-
-/// @brief Thrown when memory allocation fails.
-class AllocateFailedException: Exception
-{
-    extension
-    {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        public fixed Construct(this: AllocateFailedException)
-        {
-            base.Construct(innerException: Optional<Exception>.Null);
-        }
-    }
-}
-
-/// @brief Thrown when memory deallocation fails.
-class DeallocateFailedException: Exception
-{
-    extension
-    {
-        /// @brief Initializes the exception.
-        /// @param this The exception being initialized.
-        public fixed Construct(this: DeallocateFailedException)
-        {
-            base.Construct(innerException: Optional<Exception>.Null);
+            base(innerError: innerError);
         }
     }
 }
 
 /// @brief Iterates over the elements of a sequence.
 /// @tparam T The type of the elements.
+// 定义：interface IIterator
 interface IIterator<T>
 {
     /// @brief Advances to the next element.
     /// @return The next element, or Null when there are no more elements.
-    public fixed Next(this: IIterator<T>): Optional<T>;
+    public fixed Next: (this: IIterator<T>) Optional<T>;
 
     /// @brief Returns the iterator to its initial position.
-    public fixed Reset(this: IIterator<T>);
+    public fixed Reset: (this: IIterator<T>);
 }
 
 /// @brief Exposes an iterator over the elements of a sequence.
 /// @tparam T The type of the elements.
+// 定义：interface IIterable
 interface IIterable<T>
 {
     /// @brief Gets an iterator over the elements.
@@ -11439,23 +11962,75 @@ interface IIterable<T>
 }
 
 /// @brief Provides heap allocation and deallocation.
+// 定义：interface IAllocator
 interface IAllocator
 {
     /// @brief Allocates memory.
     /// @param this The allocator.
     /// @param size The requested size in bytes.
     /// @param alignment The requested alignment in bytes.
-    /// @return The allocated pointer, or an allocation failure.
-    public fixed Allocate(this: IAllocator, size: cardinal(8), alignment: cardinal(8)): Result<pointer; AllocateFailedException>;
+    /// @return The allocated pointer.
+    public fixed Allocate: (this: IAllocator, size: cardinal(8), alignment: cardinal(8)) &;
 
     /// @brief Deallocates memory.
     /// @param this The allocator.
     /// @param block The block to deallocate.
-    /// @return An empty result, or a deallocation failure.
-    public fixed Deallocate(this: IAllocator, block: pointer): Result<; DeallocateFailedException>;
+    public fixed Deallocate: (this: IAllocator, block: &);
+}
+
+/// @brief The default allocator.
+linkable DefaultAllocator: IAllocator;
+
+/// @brief Terminates the program immediately without an explicit exit code.
+public linkable Terminate: ();
+
+/// @brief Terminates the program immediately with an exit code.
+/// @tparam T The exit code type.
+/// @param code The exit code.
+public linkable Terminate<T>: (code: T);
+
+#{
+    /// @brief Exposes compile-time static class queries.
+    module Collect
+    {
+        /// @brief Starts a static-class query whose result type is T.
+        /// @tparam T The static value type.
+        /// @return A query object.
+        public linkable StaticClass<T>: () StaticClassQuery<T>;
+    }
+
+    /// @brief Queries static classes by name and scope.
+    // 定义：class StaticClassQuery
+    class StaticClassQuery<T>
+    {
+        extension
+        {
+            /// @brief Filters by exact name.
+            public linkable Name: (this: StaticClassQuery<T>, name: [length: cardinal(4)] cardinal(1))
+                StaticClassQuery<T>;
+
+            /// @brief Filters by module path.
+            public linkable Module: (this: StaticClassQuery<T>, module: [length: cardinal(4)] cardinal(1))
+                StaticClassQuery<T>;
+
+            /// @brief Filters by global scope.
+            public linkable Global: (this: StaticClassQuery<T>)
+                StaticClassQuery<T>;
+
+            /// @brief Returns the first accessible match.
+            public linkable First: (this: StaticClassQuery<T>)
+                Optional<T>;
+
+            /// @brief Tests whether an accessible match exists.
+            public linkable Exists: (this: StaticClassQuery<T>)
+                boolean;
+        }
+    }
+
 }
 
 /// @brief Represents an optional value.
+// 定义：variant Optional
 variant Optional<T>
 {
     Value: T;
@@ -11466,7 +12041,7 @@ variant Optional<T>
         /// @brief Maps Optional to Result for ??.
         /// @param value The optional value.
         /// @return A Result whose Value carries T, or whose Alternative is empty.
-        operator ??(value: Optional<T>): Result<T;>
+        operate ??: (value: Optional<T>) Result<T;>
         {
             match value
             {
@@ -11486,6 +12061,7 @@ variant Optional<T>
 /// @brief Represents a primary value or an alternative.
 /// @tparam TValue The primary value type.
 /// @tparam TAlternative The alternative type.
+// 定义：variant Result
 variant Result<TValue; TAlternative>
 {
     Value: TValue;
@@ -11496,7 +12072,7 @@ variant Result<TValue; TAlternative>
         /// @brief Returns the result itself as the ?? decision.
         /// @param value The result to decide on.
         /// @return The same result.
-        operator ??(value: Result<TValue; TAlternative>): Result<TValue; TAlternative>
+        operate ??: (value: Result<TValue; TAlternative>) Result<TValue; TAlternative>
         {
             return value;
         }
@@ -11509,7 +12085,7 @@ variant Result<TValue; TAlternative>
     {
         /// @brief Returns the size of T in bytes.
         /// @return A 64-bit unsigned value.
-        public linkable SizeOf<T>(): cardinal(8);
+        public linkable SizeOf<T>: () cardinal(8);
     }
 
     /// @brief Exposes compile-time diagnostics.
@@ -11518,30 +12094,31 @@ variant Result<TValue; TAlternative>
         /// @brief Emits a compile-time note.
         /// @param message The message bytes.
         /// @param length The message byte length.
-        public linkable LogNote(message[length: cardinal(4)]: cardinal(1));
+        public linkable LogNote: (message: [length: cardinal(4)] cardinal(1));
 
         /// @brief Emits a compile-time warning.
         /// @param message The message bytes.
         /// @param length The message byte length.
-        public linkable LogWarning(message[length: cardinal(4)]: cardinal(1));
+        public linkable LogWarning: (message: [length: cardinal(4)] cardinal(1));
 
         /// @brief Emits a compile-time error.
         /// @param message The message bytes.
         /// @param length The message byte length.
-        public linkable LogError(message[length: cardinal(4)]: cardinal(1));
+        public linkable LogError: (message: [length: cardinal(4)] cardinal(1));
 
         /// @brief Asserts a compile-time condition.
         /// @param condition The condition to assert.
-        public linkable Assert(condition: boolean);
+        public linkable Assert: (condition: boolean);
 
         /// @brief Asserts a compile-time condition with a message.
         /// @param condition The condition to assert.
         /// @param message The message bytes.
         /// @param length The message byte length.
-        public linkable Assert(condition: boolean, message[length: cardinal(4)]: cardinal(1));
+        public linkable Assert: (condition: boolean, message: [length: cardinal(4)] cardinal(1));
     }
 
     /// @brief Identifies the execution world of the current code.
+    // 定义：enumeration EnvironmentKind
     enumeration EnvironmentKind: cardinal(4)
     {
         /// @brief The compiler host environment.
@@ -11551,6 +12128,7 @@ variant Result<TValue; TAlternative>
     }
 
     /// @brief Describes a frozen execution environment.
+    // 定义：structure EnvironmentFacts
     structure EnvironmentFacts
     {
         /// @brief The operating-system platform.
@@ -11566,14 +12144,14 @@ variant Result<TValue; TAlternative>
             /// @param name The platform name bytes.
             /// @param length The name byte length.
             /// @return True when the environment has this platform name.
-            public linkable PlatformIs(this: EnvironmentFacts, name[length: cardinal(4)]: cardinal(1)): boolean;
+            public linkable PlatformIs: (&this: EnvironmentFacts, name: [length: cardinal(4)] cardinal(1)) boolean;
 
             /// @brief Tests an architecture name.
             /// @param this The environment facts.
             /// @param name The architecture name bytes.
             /// @param length The name byte length.
             /// @return True when the environment has this architecture name.
-            public linkable ArchitectureIs(this: EnvironmentFacts, name[length: cardinal(4)]: cardinal(1)): boolean;
+            public linkable ArchitectureIs: (&this: EnvironmentFacts, name: [length: cardinal(4)] cardinal(1)) boolean;
         }
     }
 
@@ -11593,22 +12171,6 @@ variant Result<TValue; TAlternative>
         public linkable Target: EnvironmentFacts;
     }
 
-    /// @brief Exposes heap lifetime analysis controls.
-    module NOLAA
-    {
-        /// @brief Stops automatic analysis of the pointed heap object.
-        /// @param x The heap object pointer.
-        public linkable Abandon(x: pointer);
-
-        /// @brief Requires required to exist while requiredBy exists.
-        /// @param required The heap object that must exist.
-        /// @param requiredBy The heap object that needs required.
-        public linkable Bind(required: pointer, requiredBy: pointer);
-
-        /// @brief Assumes the next statement does not require x.
-        /// @param x The heap object pointer.
-        public linkable AssumeNoDemandNext(x: pointer);
-    }
 }
 ```
 
